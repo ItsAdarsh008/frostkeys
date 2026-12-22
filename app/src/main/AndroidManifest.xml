@@ -13,7 +13,7 @@
         </intent>
     </queries>
     <application android:label="Frostkeys" android:icon="@mipmap/ic_launcher" android:theme="@style/App"
-        android:allowBackup="true" android:enableOnBackInvokedCallback="true" android:usesCleartextTraffic="false" android:appCategory="game">
+        android:allowBackup="false" android:enableOnBackInvokedCallback="true" android:usesCleartextTraffic="false" android:appCategory="game">
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="portrait"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|fontScale|locale">
             <intent-filter>

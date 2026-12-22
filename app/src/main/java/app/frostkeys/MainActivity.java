@@ -446,6 +446,13 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> MainActivity.this.hear(on));
         }
 
+        /** The beat is found: keep listening the same way from here on. */
+        @JavascriptInterface
+        public void settle() {
+            Hearing h = hearing;
+            if (h != null) h.settled = true;
+        }
+
         @JavascriptInterface
         public boolean active() {
             return getSystemService(AudioManager.class).isMusicActive();
