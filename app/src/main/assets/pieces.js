@@ -1,7 +1,7 @@
 // Built-in piano pieces (public-domain scores, plus one original) and the builder that turns a score into tiles.
 // Notation: NOTE[+NOTE][/length in units]; "r" is a rest; length carries over; "|" checks bar length.
 const PIECES = [
-  { id: 'first-snow', title: 'First Snow', by: 'Frostkeys', bpm: 92, upq: 4, bar: 16, parts: [
+  { id: 'first-snow', title: 'First Snow', by: 'Frostkeys', bpm: 76, upq: 4, bar: 16, parts: [
     { grid: 2, soft: 1, r: 'E5/6 D5/2 C5/8 | B4/6 C5/2 A4/8 | C5/6 D5/2 E5/8 | D5/6 C5/2 B4/8', l: 'A2/2 E3 A3 B3 C4 B3 A3 E3 | F2 C3 F3 G3 A3 G3 F3 C3 | C3 G3 C4 D4 E4 D4 C4 G3 | G2 D3 G3 A3 B3 A3 G3 D3' },
     { grid: 2, r: 'E5/4 A5/2 G5 E5/4 D5/2 C5 | A5/4 G5/2 E5 C5/8 | G5/4 E5/2 D5 E5/4 G5/2 E5 | D5/4 B4/2 D5 B4/8', l: 'A2/2 E3 A3 E3 C4 A3 E3 A3 | F2 C3 F3 C3 A3 F3 C3 F3 | C3 G3 C4 G3 E4 C4 G3 C4 | G2 D3 G3 D3 B3 G3 D3 G3' },
     { grid: 2, r: 'E5+A5/4 E5+C6/2 D5+B5 C5+A5/4 B4+G5/2 A4+E5 | A4+F5/4 A4+E5/2 A4+C5 F4+A4/8 | G4+E5/4 G4+D5/2 E4+C5 G4+D5/4 G4+E5/4 | D5+G5/6 B4+D5/2 G#4+E5/8', l: 'A2/2 E3 A3 E3 C4 A3 E3 C3 | F2 C3 F3 C3 A3 F3 C3 A2 | C3 G3 C4 G3 E4 C4 G3 E3 | G2 D3 G3 D3 E3 B3 E3 G#3' },
@@ -29,15 +29,15 @@ const PIECES = [
     { grid: 2, r: 'D4/2 B4 A4 G4 | D4/8 | D4/2 B4 A4 G4 | E4/6 E4/2 | E4 C5 B4 A4 | D5 D5 D5 D5 | E5 D5 C5 A4 | G4/4 D5', l: 'G2/2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | C3 E3+G3 G2 E3+G3 | A2 C4+E4 E3 C4+E4 | D3 F#3+A3 A2 F#3+A3 | D3 F#3+C4 A2 F#3+C4 | G2 B3+D4 D3/4' },
     { grid: 2, loud: 1, r: 'B4/2 B4 B4/4 | B4/2 B4 B4/4 | B4/2 D5 G4/3 A4/1 | B4/8 | C5/2 C5 C5/3 C5/1 | C5/2 B4 B4 B4/1 B4 | B4/2 A4 A4 B4 | A4/4 D5', l: 'G2/2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | C3 E3+G3 G2 E3+G3 | G2 B3+D4 D3 B3+D4 | A2 C#4+E4 E3 C#4+G4 | D3 F#3+A3 A2 F#3+C4' },
     { grid: 2, loud: 1, r: 'G4+B4/2 G4+B4 G4+B4/4 | G4+B4/2 G4+B4 G4+B4/4 | B4/2 D5 G4/3 A4/1 | G4+B4/8 | C5/2 C5 C5/3 C5/1 | C5/2 B4 B4 B4/1 B4 | F#4+D5/2 F#4+D5 E4+C5 D4+A4 | B3+G4/8', l: 'G2/2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | C3 E3+G3 G2 E3+G3 | G2 B3+D4 D3 B3+D4 | D3 F#3+C4 A2 F#3+C4 | G2/4 G1' },
-    { grid: 1, loud: 1, r: 'B4/1 D5 B4 D5 B4 G4 D5 G5 | B4 D5 B4 D5 B4 G4 D5 G5 | B4 D5 D5 G5 G4 B4 A4 D5 | B4 A4 G4 A4 B4 D5 G5 B5 | C5 E5 C5 E5 C5 G5 C5 E5 | C5 E5 B4 D5 B4 G4 B4 D5 | B4 D5 A4 C#5 A4 E5 B4 E5 | A4 F#4 A4 C5 D5 F#5 A5 D6', l: 'G2/2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | C3 E3+G3 G2 E3+G3 | G2 B3+D4 D3 B3+D4 | A2 C#4+E4 E3 C#4+G4 | D3 F#3+A3 A2 F#3+C4' },
-    { grid: 1, loud: 1, r: 'B4/1 D5 B4 D5 B4 G4 D5 G5 | B4 D5 B4 D5 B4 G4 D5 G5 | B4 D5 D5 G5 G4 B4 A4 D5 | B4 A4 G4 A4 B4 D5 G5 B5 | C5 E5 C5 E5 C5 G5 C5 E5 | C5 E5 B4 D5 B4 G4 B4 D5 | D5 F#5 D5 A5 C5 F#5 A4 D5 | G4+B4+G5/8', l: 'G2/2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | C3 E3+G3 G2 E3+G3 | G2 B3+D4 D3 B3+D4 | D3 F#3+C4 A2 F#3+C4 | G2/4 G1' } ] },
+    { grid: 2, loud: 1, r: 'B4/1 D5 B4 D5 B4 G4 D5 G5 | B4 D5 B4 D5 B4 G4 D5 G5 | B4 D5 D5 G5 G4 B4 A4 D5 | B4 A4 G4 A4 B4 D5 G5 B5 | C5 E5 C5 E5 C5 G5 C5 E5 | C5 E5 B4 D5 B4 G4 B4 D5 | B4 D5 A4 C#5 A4 E5 B4 E5 | A4 F#4 A4 C5 D5 F#5 A5 D6', l: 'G2/2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | C3 E3+G3 G2 E3+G3 | G2 B3+D4 D3 B3+D4 | A2 C#4+E4 E3 C#4+G4 | D3 F#3+A3 A2 F#3+C4' },
+    { grid: 2, loud: 1, r: 'B4/1 D5 B4 D5 B4 G4 D5 G5 | B4 D5 B4 D5 B4 G4 D5 G5 | B4 D5 D5 G5 G4 B4 A4 D5 | B4 A4 G4 A4 B4 D5 G5 B5 | C5 E5 C5 E5 C5 G5 C5 E5 | C5 E5 B4 D5 B4 G4 B4 D5 | D5 F#5 D5 A5 C5 F#5 A4 D5 | G4+B4+G5/8', l: 'G2/2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | G2 B3+D4 D3 B3+D4 | C3 E3+G3 G2 E3+G3 | G2 B3+D4 D3 B3+D4 | D3 F#3+C4 A2 F#3+C4 | G2/4 G1' } ] },
   { id: 'mountain', title: 'Hall of the Mountain King', by: 'Grieg', bpm: 132, upq: 2, bar: 8, parts: [
-    { grid: 1, soft: 1, r: '%A %A', l: '%x %x', tr: 12 }, { grid: 1, tempo: 1.08, r: '%B %B', l: '%y %y', tr: 12 }, { grid: 1, tempo: 1.18, r: '%A %A', l: '%p %p', tr: 24 },
-    { grid: 1, tempo: 1.30, r: '%B %B', l: '%q %q', tr: 24 }, { grid: 1, tempo: 1.45, loud: 1, r: '%A %A', l: '%p %p', tr: 24, oct: 1 }, { grid: 1, tempo: 1.62, loud: 1, r: '%B %B', l: '%q %q', tr: 24, oct: 1 },
-    { grid: 1, tempo: 1.80, loud: 1, r: '%A %A', l: '%p %p', tr: 24, oct: 1 }, { grid: 2, tempo: 1.5, loud: 1, r: 'B4+D5+F#5+B5/2 r r r | B4+D5+F#5+B5 r r r | B4+D5+F#5+B5/2 r B4+D5+F#5+B5 r | B4+D5+F#5+B5/8', l: 'B1+B2/2 r r r | B1+B2 r r r | B1+B2/2 r B1+B2 r | B1+B2/8' } ],
+    { grid: 1, soft: 1, r: '%A %A', l: '%x %x', tr: 12 }, { grid: 1, tempo: 1.05, r: '%B %B', l: '%y %y', tr: 12 }, { grid: 1, tempo: 1.12, r: '%A %A', l: '%p %p', tr: 24 },
+    { grid: 1, tempo: 1.18, r: '%B %B', l: '%q %q', tr: 24 }, { grid: 1, tempo: 1.26, loud: 1, r: '%A %A', l: '%p %p', tr: 24, oct: 1 }, { grid: 1, tempo: 1.34, loud: 1, r: '%B %B', l: '%q %q', tr: 24, oct: 1 },
+    { grid: 1, tempo: 1.44, loud: 1, r: '%A %A', l: '%p %p', tr: 24, oct: 1 }, { grid: 2, tempo: 1.3, loud: 1, r: 'B4+D5+F#5+B5/2 r r r | B4+D5+F#5+B5 r r r | B4+D5+F#5+B5/2 r B4+D5+F#5+B5 r | B4+D5+F#5+B5/8', l: 'B1+B2/2 r r r | B1+B2 r r r | B1+B2/2 r B1+B2 r | B1+B2/8' } ],
     mac: { A: 'B2/1 C#3 D3 E3 F#3 D3 F#3/2 | F3/1 C#3 F3/2 E3/1 C3 E3/2 | B2/1 C#3 D3 E3 F#3 D3 F#3 B3 | A3 F#3 D3 F#3 A3/4 |', B: 'F#3/1 G#3 A#3 B3 C#4 A#3 C#4/2 | D4/1 A#3 D4/2 C#4/1 A#3 C#4/2 | F#3/1 G#3 A#3 B3 C#4 A#3 C#4/2 | D4/1 A#3 D4/2 C#4/4 |',
       x: 'B1/4 F#2 | B1 F#2 | B1 F#2 | D2 A2 |', y: 'F#2/4 C#3 | F#2 C#3 | F#2 C#3 | F#2 C#3 |', p: 'B1/2 F#3+B3 F#2 F#3+B3 | B1 F3+B3 C2 E3+C4 | B1 F#3+B3 F#2 F#3+B3 | D2 F#3+A3 A2 F#3+A3 |', q: 'F#2/2 A#3+C#4 C#3 A#3+C#4 | F#2 A#3+D4 C#3 A#3+C#4 | F#2 A#3+C#4 C#3 A#3+C#4 | F#2 A#3+D4 C#3 A#3+C#4 |' } },
-  { id: 'turkish', title: 'Turkish March', by: 'Mozart', bpm: 88, upq: 4, bar: 8, parts: [
+  { id: 'turkish', title: 'Turkish March', by: 'Mozart', bpm: 80, upq: 4, bar: 8, parts: [
     { grid: 1, free: 1, r: 'B4/1 A4 G#4 A4', l: 'r/4' },
     { grid: 1, r: '%A E5/4 B4/1 A4 G#4 A4 | %A E5/4 E5/2 F5', l: '%a E3/4 r | %a E3/4 r' },
     { grid: 1, r: '%B B4/4 B4/1 A4 G#4 A4 | %C A4/4 E5/2 F5', l: '%b E3/4 r | %c A2/4 r' },
@@ -65,6 +65,7 @@ const PIECES = [
       v: 'C3/1 G3 E3 G3 C3 G3 E3 G3 | F3 A3 C4 A3 C3 G3 E3 G3 | D3 B3 G3 B3 C3 G3 E3 G3 | G2 F3 B2 F3 C3 G3 E3 G3 |', w: 'C3/1 G3 E3 G3 G2 F3 B2 F3 | C3 G3 E3 G3 G2 D3 B2 D3 | C3 G3 E3 G3 G2 F3 B2 F3 | C3 G3 E3 G3 G2 D3 B2 D3 |',
       X: 'C5/1 B4 C5 E5 G5 F#5 G5 E5 | A5 G#5 A5 C6 G5 E5 C5 G4 | F5 E5 F5 A5 E5 D5 E5 G5 | D5 C5 D5 B4 C5/4 |' } }
 ];
+PIECES.sort((a, b) => ['first-snow', 'star', 'silent', 'canon', 'ode', 'jingle', 'elise', 'turkish', 'mountain'].indexOf(a.id) - ['first-snow', 'star', 'silent', 'canon', 'ode', 'jingle', 'elise', 'turkish', 'mountain'].indexOf(b.id));
 const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const midiOf = s => { const m = /^([A-G])(#|b)?(\d)$/.exec(s); if (!m) throw new Error('bad note ' + s); return NOTE[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + 12 * (+m[3] + 1); };
 function voice(text, mac, bar, warn) { // -> [{u, d, n:[midi]}], total
@@ -94,7 +95,7 @@ function buildPiece(p, seed = 5) {
       const free = len; if (main && sus >= 3 && a.r.length === 1) { let k = 1; while (k < sus && i + k < nr && !at[i + k].r.length) k++; len = Math.max(free, Math.min(k, 8)); }   // melody holds over the left hand
       const e = []; a.r.forEach(x => e.push(...ev(x, base, vR))); a.l.forEach(x => e.push(...ev(x, base, main ? vL : vL * 1.35)));
       if (len > free) for (let k = 1; k < len; k++) at[i + k].l.forEach(x => e.push(...ev(x, base, vL)));
-      const top = Math.max(...(main ? main.n : a.l[0].n)), dbl = main && len === 1 && main.n.length > 1 && (main.u % p.bar === 0 || main.n.length > 2) && rows[r0 + i].d > .19;
+      const top = Math.max(...(main ? main.n : a.l[0].n)), bn = main ? Math.floor(main.u / p.bar) : 0, dbl = main && len === 1 && rows[r0 + i].d > .18 && (main.n.length > 1 ? main.u % (p.bar / 2) === 0 || main.n.length > 2 : pt.loud && a.l.length > 0 && main.u % p.bar === 0 && bn % 2 === 1);
       const n = { r: r0 + i, len: len >= 2 ? len : 1, ev: e.sort((x, y) => x[0] - y[0]), m: top }; n.lanes = lane(n, dbl, rows[r0 + i].d * n.len); notes.push(n); if (len > free) i += len - 1;
     }
     time += ru * us;

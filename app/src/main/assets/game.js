@@ -13,7 +13,7 @@ const Game = (() => {
   const ring = (x, y, z, a = .8) => parts.push({ k: 2, x, y, vx: 0, vy: 0, r: 0, vr: 0, f: 0, z, z1: z * 2.1, a, l: .55, c: [.88, .95, 1], b: 1 }), glow = (x, y, z, a, c = [.62, .78, 1]) => parts.push({ k: 1, x, y, vx: 0, vy: 0, r: 0, vr: 0, f: 0, z, a, l: .38, c, b: 1 });
   // ---- game state
   function open(src, o = {}) { // shows the lanes with a start tile
-    const n0 = src.first(); G = { src, o, st: 'ready', u: -1, tiles: [], head: 0, got: 0, score: 0, hits: 0, perfect: 0, streak: 0, best: 0, run: 0, stars: 0, crowns: 0, hold: new Map(), top: o.top || 0, conts: 0, relax: settings.relax, t0: 0, lastLane: -1, lastT: 0, el: 0 };
+    const n0 = src.first(); G = { src, o, st: 'ready', u: -1, tiles: [], head: 0, got: 0, score: 0, hits: 0, perfect: 0, streak: 0, best: 0, run: 0, stars: 0, crowns: 0, hold: new Map(), top: o.top || 0, conts: 0, relax: settings.relax, t0: 0, lastLane: -1, lastT: 0, el: 0, lag: 0 };
     G.start = { r: -1, len: 1, lane: n0 === undefined ? 1 : [0, 1, 2, 3].filter(l => l !== n0)[Math.floor(Math.random() * 3)], st: 0, kind: 2, seed: .3, th: 0, n: { ev: [] } }; G.tiles.push(G.start); fill(); reds.length = 0; const g = geo(); hud.reset(G, (G.start.lane + .5) * g.lw, g.yb - g.rowH / 2); return G;
   }
   function fill() { const g = G.src.pull(G.u + 5.5); for (const n of g) n.lanes.forEach((l, i) => G.tiles.push({ r: n.r, len: n.len, lane: l, n, i, st: 0, kind: n.hold ? 1 : 0, seed: Math.random(), th: 0, f: 0 })); }
@@ -27,8 +27,8 @@ const Game = (() => {
     if (hit) return tap(hit, id, x, y, g); if (!first || over || (lane === G.lastLane && T - G.lastT < .13)) { V.lit[lane] = Math.max(V.lit[lane], .4); return; } wrong(lane, y, g);
   }
   function tap(t, id, x, y, g) {
-    t.th = T; G.lastLane = t.lane; G.lastT = T; const d = G.src.rowDur(), late = (G.u - t.r) * d + (G.src.lag || 0), P = Math.abs(late) < Math.max(.07, d * .26); G.hits++; G.got += t.len; G.streak++; G.best = Math.max(G.best, G.streak); if (P) { G.perfect++; G.run++; } else G.run = 0;
-    G.score += P ? 2 : 1; hud.score(G.score); hud.word(P ? 'Perfect' : late < 0 ? 'Early' : 'Good', P ? G.run : 0); const cx = (t.lane + .5) * g.lw, cy = clamp(y, visTop(t, g) + 24, visBot(t, g) - 24), col = at5(WORLD.petal, V.tod);
+    t.th = T; G.lastLane = t.lane; G.lastT = T; const d = G.src.rowDur(), late = (G.u - t.r) * d, P = G.hits > 1 && Math.abs(late - G.lag) < Math.max(.055, d * .22); G.lag = clamp(G.hits ? G.lag + (late - G.lag) * .16 : late, -.5, .4); G.hits++; G.got += t.len; G.streak++; G.best = Math.max(G.best, G.streak); if (P) { G.perfect++; G.run++; } else G.run = 0;
+    G.score += P ? 2 : 1; hud.score(G.score); hud.word(P ? 'Perfect' : '', G.run); const cx = (t.lane + .5) * g.lw, cy = clamp(y, visTop(t, g) + 24, visBot(t, g) - 24), col = at5(WORLD.petal, V.tod);
     V.lit[t.lane] = 1; V.pulse = Math.min(1.6, V.pulse + (t.kind === 1 ? .62 : .46)); glow(cx, cy, g.lw * 1.05, .55); ring(cx, cy, g.lw * .34, P ? .95 : .55); spark(cx, cy, P ? 6 : 3, col); buzz(t.kind === 1 ? 14 : 8); G.src.play(t, d);
     if (t.kind === 1) { t.st = 1; t.u0 = G.u; t.u1 = Math.max(t.r + t.len - .22, G.u + t.len * .45); t.y0 = clamp(y - visTop(t, g), 30, t.len * g.rowH); G.hold.set(id, t); } else t.st = 2;
     if (G.streak % 50 === 0) { V.flash = .10; for (let i = 0; i < 22; i++) parts.push({ k: 0, x: rnd(0, g.W), y: g.H + rnd(0, 60), vx: rnd(-50, 50), vy: rnd(-520, -220), r: rnd(0, 6), vr: rnd(-4, 4), f: rnd(0, 6), z: rnd(6, 13), a: 1, l: rnd(1.6, 2.6), c: col }); }
@@ -41,7 +41,7 @@ const Game = (() => {
   function over(win) { G.win = win; G.st = 'over'; hud.over(G); }
   function win() { if (G.st !== 'play') return; G.st = 'won'; G.stars = 3; hud.stars(G); V.flash = .16; chime(3); V.pulse = 1.6; setTimeout(() => G && G.st === 'won' && over(true), 1500); }
   function again() { // carry on from the mistake
-    if (!G || G.st !== 'over' || G.win) return; G.conts++; const f = G.bad || G.tiles.slice(G.head).find(t => t.st === 0), r = f ? f.r : G.u; if (G.bad) { G.bad.st = 0; G.bad = null; } reds.length = 0; G.u = r - 2.3; G.src.seek(G.u); G.st = 'count'; count(() => { G.st = 'play'; G.src.begin(); });
+    if (!G || G.st !== 'over' || G.win) return; G.conts++; const f = G.bad || G.tiles.slice(G.head).find(t => t.st === 0), r = f ? f.r : G.u; if (G.bad) { G.bad.st = 0; G.bad = null; } reds.length = 0; G.lag = 0; G.u = r - 2.3; G.src.seek(G.u); G.st = 'count'; count(() => { G.st = 'play'; G.src.begin(); });
   }
   function count(fn) { const me = G; let n = 3; const tick = () => { if (G !== me || me.st !== 'count') return hud.count(''); if (n) { hud.count(n--); setTimeout(tick, 520); } else { hud.count(''); fn(); } }; tick(); }
   function pause() { if (!G || (G.st !== 'play' && G.st !== 'count')) return false; G.hold.forEach((t, id) => lift(id)); if (G.st === 'play') G.src.stop(false); G.st = 'pause'; hud.pause(G); return true; }
