@@ -101,8 +101,8 @@ precision highp float;in vec2 p;flat in vec4 S,C;out vec4 o;void main(){float a=
   function setImage(k, im) { quietTill = performance.now() + 1500; imgs[k] = im; if (gl && !gl.isContextLost()) up(k); ready = !!(imgs.mask && ['k0', 'k1', 'k2', 'k3', 'k4'].some(n => imgs[n])); }
   const CAP = [[3, 2.25], [2, 1.6], [1.5, 1.1], [1, .8], [.75, .5]]; let q = 0, win = null, low = 0, was = 0, settled = false, quietTill = 0;
   function pace() { // frames a second, a window at a time
-    const n = performance.now(); if (settled || n < quietTill) { win = null; return; } if (!win || n - win.p > 2500) { win = { t: n, p: n, k: 0 }; return; } win.p = n; win.k++; if (n - win.t < 1300 || win.k < 3) return; const fps = win.k * 1000 / (n - win.t); win = null;
-    if (was) { if (fps < was * 1.12) { q--; settled = true; } was = 0; quietTill = n + 900; if (settled) { size(); return; } } if (fps >= 40) { low = 0; return; } if (++low < 2) return; low = 0; if (q < CAP.length - 1) { was = fps; q++; quietTill = n + 700; size(); }
+    const n = performance.now(); if (settled || n < quietTill) { win = null; return; } if (!win || n - win.p > 2500) { win = { t: n, p: n, k: 0 }; return; } win.p = n; win.k++; if (n - win.t < 1300 || win.k < 2) return; const fps = win.k * 1000 / (n - win.t); win = null;
+    if (was) { if (fps < was * 1.12) { q--; settled = true; } was = 0; quietTill = n + 900; if (settled) { size(); return; } } if (fps >= 40) { low = 0; return; } if (fps < 10 && q < 3) { q += 2; quietTill = n + 700; size(); return; } if (++low < 2) return; low = 0; if (q < CAP.length - 1) { was = fps; q++; quietTill = n + 700; size(); }
   }
   function size() {
     const w = innerWidth, h = innerHeight, d = Math.min(window.devicePixelRatio || 1, CAP[q][0]); if (!w || !h || !gl) return; if (w === W && h === H && d === D && F.bg) return; W = w; H = h; D = d; cv.width = Math.round(w * d); cv.height = Math.round(h * d);
@@ -130,5 +130,5 @@ precision highp float;in vec2 p;flat in vec4 S,C;out vec4 o;void main(){float a=
     s.tiles(push); if (ni) { const u = P.tile.u; gl.useProgram(P.tile.p); bind(u.A, 0, F.bg.t); bind(u.B, 1, F.b4.t); gl.uniform2f(u.res, W, H); gl.uniform2f(u.sheen, s.tilt[0], s.tilt[1]); gl.uniform1f(u.t, s.t); gl.uniform1f(u.night, s.night); gl.uniform1f(u.unit, s.unit || 150); gl.uniform3f(u.ink, ...s.ink); flush(P.tile); }
     s.parts(push); if (ni) { gl.useProgram(P.part.p); gl.uniform2f(P.part.u.res, W, H); flush(P.part); } gl.disable(gl.SCISSOR_TEST);
   }
-  return { init, setImage, size, draw, get w() { return W; }, get h() { return H; }, get ok() { return ready && !!gl; }, get q() { return q; }, set q(v) { q = clamp(v, 0, CAP.length - 1); settled = true; size(); }, custom(on) { custom = on; }, drop(k) { delete imgs[k]; if (T[k]) { gl.deleteTexture(T[k]); delete T[k]; } } };
+  return { init, setImage, size, draw, get w() { return W; }, get h() { return H; }, get ok() { return ready && !!gl; }, get q() { return q; }, get dev() { return { gl, P, T, F, BG, VS, VSF, prog, quad, imgs }; }, set q(v) { q = clamp(v, 0, CAP.length - 1); settled = true; size(); }, custom(on) { custom = on; }, drop(k) { delete imgs[k]; if (T[k]) { gl.deleteTexture(T[k]); delete T[k]; } } };
 })();

@@ -22,7 +22,7 @@ public class Hop extends Activity {
         boolean sent = false;
         if (!title.isEmpty()) {
             Intent i = new Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH);
-            if (getPackageManager().getLaunchIntentForPackage(SPOTIFY) != null) i.setPackage(SPOTIFY);
+            if (getPackageManager().resolveActivity(new Intent(i).setPackage(MainActivity.player), 0) != null) i.setPackage(MainActivity.player);
             i.putExtra(MediaStore.EXTRA_MEDIA_FOCUS, "vnd.android.cursor.item/audio");
             i.putExtra(MediaStore.EXTRA_MEDIA_TITLE, title);
             i.putExtra(MediaStore.EXTRA_MEDIA_ARTIST, artist);

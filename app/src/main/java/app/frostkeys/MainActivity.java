@@ -69,6 +69,8 @@ public class MainActivity extends Activity {
     private int pickId, micId;
     private boolean pickImage;
     private volatile String selfTest = "";
+    /** The music app songs are sent to. */
+    static String player = Hop.SPOTIFY;
     private volatile boolean front;
     private volatile long musicAt;
 
@@ -167,6 +169,7 @@ public class MainActivity extends Activity {
     private void take(Intent i) {
         if (i != null && i.hasExtra("selftest")) {
             selfTest = String.valueOf(i.getStringExtra("selftest"));
+            if (i.hasExtra("player")) player = i.getStringExtra("player");
             js("window.__selftest&&__selftest()");
         }
         if (i == null || !Intent.ACTION_SEND.equals(i.getAction())) return;
@@ -458,7 +461,7 @@ public class MainActivity extends Activity {
         public void openMusic(String title, String artist, String track) {
             runOnUiThread(() -> {
                 PackageManager pm = getPackageManager();
-                boolean has = pm.getLaunchIntentForPackage(Hop.SPOTIFY) != null || pm.resolveActivity(new Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH), 0) != null;
+                boolean has = pm.resolveActivity(new Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH), 0) != null;
                 if (!has && track.isEmpty()) {
                     js("toast('Spotify isn’t installed')");
                     return;

@@ -36,9 +36,10 @@ function add(text, sh) {
 function pickFile(accept, op) { if (N) return call(op).then(r => r ? JSON.parse(r) : null); return new Promise(ok => { const i = el('input'); i.type = 'file'; i.accept = accept; i.onchange = async () => { const f = i.files[0]; ok(f ? { name: f.name, data: await f.arrayBuffer(), blob: f } : null); }; i.click(); }); }
 function removeSong(s) { songs = songs.filter(x => x.id !== s.id); if (N) { if (s.key) N.del(s.key); if (s.artKey) N.del(s.artKey); } kv.del('an-' + s.id); kv.del('ear-' + s.id); delete best[s.id]; kv.set('best2', best); saveSongs(); renderList(); }
 // ---- starting a run
+let resting = false; const rest = on => { resting = on; ctx.onstatechange = () => { if (resting && ctx.state === 'running') ctx.suspend(); }; if (!on) ctx.resume(); else if (ctx.state === 'running') ctx.suspend(); }; // our own sound is off until a song is heard, so "is music playing" means the song
 async function play(s = cur) {
   work(async alive => {
-    audio(); ctx.resume(); if (!samples.h60) busy(s.title, artOf(s)); await loadPiano(); alive(); let src, top = 0;
+    audio(); rest(!!(s.live || s.along)); if (!samples.h60) busy(s.title, artOf(s)); await loadPiano(); alive(); let src, top = 0;
     if (s.piece) src = PieceSource(chartOf(s.piece), { easy: .8, normal: 1, hard: 1.2 }[settings.diff]);
     else if (s.live || s.along) [src, top] = await liveSource(s, alive);
     else { if (!s.mem) { busy(s.title, artOf(s)); const b = await ctx.decodeAudioData(await (await fetch('/media/' + s.key)).arrayBuffer()); let an = kv.get('an-' + s.id, null); if (!an || an.v !== 2) { an = await chartFor(b); kv.set('an-' + s.id, an); } songs.forEach(x => delete x.mem); s.mem = { b, an }; } src = SongSource(s.mem.b, openChart(s.mem.an, settings.diff)); }
@@ -50,12 +51,12 @@ async function liveSource(s, alive) {
   const poll = fn => { const d = N.hear(); if (!d) return; const n = performance.now() / 1000, act = via !== 'yt' || ytState === 1; const L = 1026, hz = N.rate(); for (let i = 0; i + L <= d.length; i += L) { const age = d.charCodeAt(i) | d.charCodeAt(i + 1) << 8; fn(act ? k => d.charCodeAt(i + 2 + k) : () => 128, n - age / 1000 - 512 / (hz || 44100), hz); } };
   const wait = t => { const need = t > 3.2 && src.ear.t0 === null; if (need && !hint) { hint = 1; $('#ht').textContent = via === 'yt' ? 'Press play on the video' : via === 'sp' ? 'Press play in Spotify' : 'No music playing'; $('#hb').textContent = via === 'yt' ? '' : 'Open Spotify'; $('#hb').style.display = via === 'yt' ? 'none' : ''; show('hint'); } else if (!need && hint) { hint = 0; show('hint', false); } };
   let known = null; const mem = s.along ? null : kv.get('ear-' + s.id, null); if (mem) try { const X = unpackEar(mem); known = { X, an: buildSong(X, s.bpm || 0) }; if (known.an.charts[settings.diff].notes.length < 20) known = null; } catch (e) { }
-  const src = LiveSource({ heard: () => ctx.resume(), known, prior: s.bpm || 0, dur: s.dur || 0, diff: settings.diff, poll, wait, locked: () => { hint = 0; show('hint', false); }, skip: () => src.hop ? clamp(N.playedFor() / 1000, 0, 60) : 0, begin() {
+  const src = LiveSource({ heard: () => rest(false), known, prior: s.bpm || 0, dur: s.dur || 0, diff: settings.diff, poll, wait, locked: () => { hint = 0; show('hint', false); }, skip: () => src.hop ? clamp(N.playedFor() / 1000, 0, 60) : 0, begin() {
       const t = performance.now(); N.listen(true); if (via === 'yt') return N.ytPlay(true); if (src.ear.t0 !== null) return N.media('play'); if (via === 'any') return N.active() ? 0 : N.media('play');
       if (N.active() && fresh.id === s.id && t - fresh.at < 24e4) N.media('restart'); // just shared, so it is the song that is on
       else if (spot.id === s.id && t - spot.at < 9e5) { if (spot.pos > 4) N.media('restart'); setTimeout(() => N.media('play'), 220); } // another go: Spotify still has it
       else { src.sent = src.hop = t; N.openMusic(s.title, s.artist, s.sp || ''); }
-    }, stop() { if (via === 'yt') N.ytPlay(false); else N.media('pause'); if (via === 'sp') spot = { id: s.id, at: performance.now(), pos: src.pos }; }, end(ear) { if (!s.along && ear.n > 4500 && (!mem || ear.n > mem.n * 2.15)) kv.set('ear-' + s.id, packEar(ear)); N.listen(false); if (via === 'yt') N.yt('', 0); show('hint', false); } }); src.via = via; ctx.suspend(); return [src, top];
+    }, stop() { if (via === 'yt') N.ytPlay(false); else N.media('pause'); if (via === 'sp') spot = { id: s.id, at: performance.now(), pos: src.pos }; }, end(ear) { if (!s.along && ear.n > 4500 && (!mem || ear.n > mem.n * 2.15)) kv.set('ear-' + s.id, packEar(ear)); N.listen(false); if (via === 'yt') N.yt('', 0); show('hint', false); } }); src.via = via; return [src, top];
 }
 let fresh = { id: '', at: 0 }, spot = { id: '', at: 0, pos: 0 }, ytState = -1; window.__yt = state => { ytState = state; if (state <= -1000) { leave(); toast(cur && cur.sp ? 'That video can’t play here. Switch to Spotify.' : 'That video can’t play outside YouTube'); } };
 // ---- in-game display

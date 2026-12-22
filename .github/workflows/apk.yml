@@ -1,12 +1,12 @@
 name: APK
 on:
   push:
-    branches: [main, signed]
+    branches: [main, signed, probe]
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: apk
+  group: apk-${{ github.ref_name }}
   cancel-in-progress: true
 jobs:
   build:
@@ -28,7 +28,7 @@ jobs:
           $T/aapt2 dump badging out/Frostkeys.apk > out/badging.txt
           CI_PLAYER=1 gradle --no-daemon -q :player:assembleDebug
       - name: Build
-        if: github.ref == 'refs/heads/main'
+        if: github.ref != 'refs/heads/signed'
         run: |
           CI_PLAYER=1 gradle --no-daemon -q :app:assembleRelease :player:assembleDebug
           mkdir -p out && cp app/build/outputs/apk/release/app-release.apk out/Frostkeys.apk
@@ -51,7 +51,7 @@ jobs:
           heap-size: 1024M
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
-          script: bash ci/device-test.sh
+          script: bash ci/device-${{ github.ref_name == 'probe' && 'probe' || 'test' }}.sh
       - name: Publish results
         if: always()
         run: |

@@ -21,7 +21,7 @@ adb shell input keyevent BACK; sleep 2; shot 04-list
 # the self test plays pieces, a song file and the video player by itself and logs what happened
 adb shell am force-stop $P; sleep 1; adb shell am start -W -n $A --es selftest basic; for i in 1 2 3 4 5 6 7 8 9; do sleep 8; shot 1$i-basic; done; alive basic
 # a whole song through another music app: opens it, comes back by itself, hears it, follows it
-adb shell am force-stop $P; sleep 1; adb shell am start -W -n $A --es selftest music; for i in $(seq 1 24); do sleep 2; top $i; case $i in 6|10|14|18|22) shot 2$i-music;; esac; done; alive music
+adb shell am force-stop $P; sleep 1; adb shell am start -W -n $A --es selftest music --es player app.frostkeys.player; for i in $(seq 1 24); do sleep 2; top $i; case $i in 6|10|14|18|22) shot 2$i-music;; esac; done; alive music
 adb logcat -d -v time | grep -E "SELFTEST|PLAYER" > $O/selftest.txt
 adb logcat -d -v time | grep -iE "frostkeys|chromium|AndroidRuntime|FATAL|Visualizer|AudioRecord|BackgroundStart|Background activity" | grep -v SELFTEST | tail -500 > $O/log.txt
 adb logcat -d -v time | grep -E "FATAL EXCEPTION|ANR in app.frostkeys" -A 25 > $O/crashes.txt
