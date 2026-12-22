@@ -1,17 +1,25 @@
 package app.frostkeys;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.SearchManager;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Insets;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.provider.MediaStore;
 import android.provider.OpenableColumns;
+import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -22,6 +30,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 
 import org.json.JSONObject;
 
@@ -41,18 +50,24 @@ import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** Hosts the game page, and gives it the few things a web page can't do itself. */
+/** Hosts the game page and gives it what a web page can't do itself. */
 public class MainActivity extends Activity {
-    private static final String ORIGIN = "https://app.frostkeys.local/";
-    private static final int PICK = 7;
-    /** The only hosts the app talks to. */
+    static final String ORIGIN = "https://app.frostkeys/";
+    private static final int PICK = 7, MIC = 9;
+    private static final String SPOTIFY = "com.spotify.music";
+    /** The only hosts the app fetches from. */
     private static final String[] HOSTS = {"open.spotify.com", "spotify.link", "spotify.app.link", "www.youtube.com",
-            "itunes.apple.com", "api.deezer.com", ".itunes.apple.com", ".mzstatic.com", ".dzcdn.net", ".deezer.com"};
+            "itunes.apple.com", "api.deezer.com", "api.song.link", ".itunes.apple.com", ".mzstatic.com", ".dzcdn.net",
+            ".deezer.com", ".spotifycdn.com", ".scdn.co", ".ytimg.com"};
 
     private final ExecutorService io = Executors.newFixedThreadPool(4);
+    private FrameLayout root;
     private WebView web;
+    private Video video;
+    private volatile Hearing hearing;
     private String shared = "";
-    private int pickId;
+    private int pickId, micId;
+    private boolean pickImage, selfTest;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -67,11 +82,13 @@ public class MainActivity extends Activity {
         lp.preferredRefreshRate = 120f;
         w.setAttributes(lp);
         w.setDecorFitsSystemWindows(false);
+        setVolumeControlStream(AudioManager.STREAM_MUSIC);
 
-        media().mkdirs();
+        mediaDir().mkdirs();
         store().mkdirs();
+        root = new FrameLayout(this);
         web = new WebView(this);
-        web.setBackgroundColor(0xFF9CC0DA);
+        web.setBackgroundColor(0xFF1B2350);
         web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -79,20 +96,24 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(false);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setTextZoom(100);
-        web.setWebViewClient(new Client());
+        web.setWebViewClient(new Pages());
         web.addJavascriptInterface(new Bridge(), "Native");
-        web.setOnApplyWindowInsetsListener((v, in) -> {
+        root.setOnApplyWindowInsetsListener((v, in) -> {
             Insets i = in.getInsetsIgnoringVisibility(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
-            float d = getResources().getDisplayMetrics().density;
-            js("window.__insets&&__insets(" + i.top / d + "," + i.bottom / d + ")");
+            js("window.__insets&&__insets(" + i.top / density() + "," + i.bottom / density() + ")");
             return WindowInsets.CONSUMED;
         });
-        setContentView(web);
+        root.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        setContentView(root);
         if (Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, this::back);
         }
         if (state == null) take(getIntent());
         web.loadUrl(ORIGIN + "index.html");
+    }
+
+    private float density() {
+        return getResources().getDisplayMetrics().density;
     }
 
     @Override
@@ -108,12 +129,21 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        js("window.__show&&__show()");
+    }
+
+    @Override
     protected void onDestroy() {
+        hear(false);
         io.shutdownNow();
+        if (video != null) video.close();
         web.destroy();
         super.onDestroy();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void onBackPressed() {
         back();
@@ -128,13 +158,17 @@ public class MainActivity extends Activity {
     /** Song links arrive as shared text, audio files as a shared stream. */
     @SuppressWarnings("deprecation")
     private void take(Intent i) {
+        if (i != null && i.getBooleanExtra("selftest", false)) {
+            selfTest = true;
+            js("window.__selftest&&__selftest()");
+        }
         if (i == null || !Intent.ACTION_SEND.equals(i.getAction())) return;
         Uri u = i.getParcelableExtra(Intent.EXTRA_STREAM);
         String type = String.valueOf(i.getType());
         if (u != null && type.startsWith("audio/")) {
             io.execute(() -> {
                 try {
-                    share(copyIn(u));
+                    share(copyIn(u, "f" + System.currentTimeMillis()));
                 } catch (Exception e) {
                     js("toast('Couldn’t open that file')");
                 }
@@ -157,6 +191,7 @@ public class MainActivity extends Activity {
         super.onActivityResult(req, res, data);
         if (req != PICK) return;
         final int id = pickId;
+        final String key = pickImage ? "photo" : "f" + System.currentTimeMillis();
         final Uri u = res == RESULT_OK && data != null ? data.getData() : null;
         if (u == null) {
             reply(id, true, "");
@@ -164,29 +199,34 @@ public class MainActivity extends Activity {
         }
         io.execute(() -> {
             try {
-                reply(id, true, copyIn(u));
+                reply(id, true, copyIn(u, key));
             } catch (Exception e) {
                 reply(id, false, "Couldn’t open that file");
             }
         });
     }
 
-    private String copyIn(Uri u) throws IOException {
-        // Only accept files handed over by other apps, never paths into this app's own storage.
+    @Override
+    public void onRequestPermissionsResult(int req, String[] names, int[] got) {
+        super.onRequestPermissionsResult(req, names, got);
+        if (req == MIC) reply(micId, true, got.length > 0 && got[0] == PackageManager.PERMISSION_GRANTED ? "yes" : "no");
+    }
+
+    private String copyIn(Uri u, String key) throws IOException {
+        // Only files handed over by other apps, never paths into this app's own storage.
         if (!"content".equals(u.getScheme())) throw new IOException("unsupported source");
         String name = "Audio";
         try (Cursor c = getContentResolver().query(u, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
             if (c != null && c.moveToFirst() && c.getString(0) != null) name = c.getString(0);
         }
-        String key = "f" + System.currentTimeMillis();
         try (InputStream in = getContentResolver().openInputStream(u)) {
             if (in == null) throw new IOException("empty");
-            save(in, new File(media(), key), 200L << 20);
+            save(in, new File(mediaDir(), key), 200L << 20);
         }
         return "{\"key\":\"" + key + "\",\"name\":" + JSONObject.quote(name) + "}";
     }
 
-    private File media() {
+    private File mediaDir() {
         return new File(getFilesDir(), "media");
     }
 
@@ -219,12 +259,40 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void js(String code) {
+    void js(String code) {
         runOnUiThread(() -> web.evaluateJavascript(code, null));
     }
 
     private void reply(int id, boolean ok, String v) {
         js("__native(" + id + "," + ok + "," + JSONObject.quote(v == null ? "" : v) + ")");
+    }
+
+    private void hear(boolean on) {
+        Hearing h = hearing;
+        if (on && h == null) {
+            hearing = new Hearing(getSystemService(AudioManager.class));
+            hearing.start();
+        } else if (!on && h != null) {
+            hearing = null;
+            h.quit();
+        }
+    }
+
+    /** The same thing a headset button does: whichever music app is active reacts. */
+    private void press(int code) {
+        AudioManager am = getSystemService(AudioManager.class);
+        long t = SystemClock.uptimeMillis();
+        am.dispatchMediaKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_DOWN, code, 0));
+        am.dispatchMediaKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_UP, code, 0));
+    }
+
+    private boolean launch(Intent i) {
+        try {
+            startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            return true;
+        } catch (RuntimeException e) {
+            return false;
+        }
     }
 
     private static HttpURLConnection open(String url) throws IOException {
@@ -237,7 +305,7 @@ public class MainActivity extends Activity {
             c.setInstanceFollowRedirects(false);
             c.setConnectTimeout(12000);
             c.setReadTimeout(20000);
-            c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 15) Frostkeys/1.0");
+            c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 15) Frostkeys/2.0");
             c.setRequestProperty("Accept-Language", Locale.getDefault().toLanguageTag());
             int code = c.getResponseCode();
             String next = c.getHeaderField("Location");
@@ -252,43 +320,64 @@ public class MainActivity extends Activity {
         throw new IOException("HTTP redirect loop");
     }
 
+    private void pick(int id, boolean image) {
+        pickId = id;
+        pickImage = image;
+        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(image ? "image/*" : "audio/*");
+        try {
+            startActivityForResult(i, PICK);
+        } catch (RuntimeException e) {
+            reply(id, false, "No file picker found");
+        }
+    }
+
+    private void mic(int id) {
+        micId = id;
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) reply(id, true, "yes");
+        else requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MIC);
+    }
+
     private final class Bridge {
         @JavascriptInterface
         public void request(int id, String op, String a, String b) {
-            if (op.equals("pick")) {
-                runOnUiThread(() -> {
-                    pickId = id;
-                    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("audio/*");
-                    try {
-                        startActivityForResult(i, PICK);
-                    } catch (RuntimeException e) {
-                        reply(id, false, "No file picker found");
-                    }
-                });
-                return;
+            switch (op) {
+                case "pick":
+                case "pickimg":
+                    runOnUiThread(() -> pick(id, op.equals("pickimg")));
+                    return;
+                case "mic":
+                    runOnUiThread(() -> mic(id));
+                    return;
+                case "get":
+                case "save":
+                    io.execute(() -> fetch(id, op.equals("save"), a, b));
+                    return;
+                default:
+                    reply(id, false, "unknown");
             }
-            io.execute(() -> {
-                try {
-                    HttpURLConnection c = open(a);
-                    try (InputStream in = c.getInputStream()) {
-                        if (op.equals("save")) {
-                            save(in, new File(media(), clean(b)), 40L << 20);
-                            reply(id, true, "");
-                        } else {
-                            ByteArrayOutputStream o = new ByteArrayOutputStream();
-                            pump(in, o, 6L << 20);
-                            JSONObject r = new JSONObject();
-                            r.put("url", c.getURL().toString());
-                            r.put("body", new String(o.toByteArray(), StandardCharsets.UTF_8));
-                            reply(id, true, r.toString());
-                        }
-                    } finally {
-                        c.disconnect();
+        }
+
+        private void fetch(int id, boolean toFile, String a, String b) {
+            try {
+                HttpURLConnection c = open(a);
+                try (InputStream in = c.getInputStream()) {
+                    if (toFile) {
+                        save(in, new File(mediaDir(), clean(b)), 40L << 20);
+                        reply(id, true, "");
+                    } else {
+                        ByteArrayOutputStream o = new ByteArrayOutputStream();
+                        pump(in, o, 6L << 20);
+                        JSONObject r = new JSONObject();
+                        r.put("url", c.getURL().toString());
+                        r.put("body", new String(o.toByteArray(), StandardCharsets.UTF_8));
+                        reply(id, true, r.toString());
                     }
-                } catch (Exception e) {
-                    reply(id, false, e instanceof java.net.UnknownHostException ? "No connection" : String.valueOf(e.getMessage()));
+                } finally {
+                    c.disconnect();
                 }
-            });
+            } catch (Exception e) {
+                reply(id, false, e instanceof java.net.UnknownHostException ? "No connection" : String.valueOf(e.getMessage()));
+            }
         }
 
         @JavascriptInterface
@@ -298,6 +387,88 @@ public class MainActivity extends Activity {
                 shared = "";
                 return s;
             }
+        }
+
+        /** True when started by the build's automated device test. */
+        @JavascriptInterface
+        public boolean selftest() {
+            return selfTest;
+        }
+
+        /** Sound frames since the last call: 2 characters of age in ms, then 1024 samples each. */
+        @JavascriptInterface
+        public String hear() {
+            Hearing h = hearing;
+            return h == null ? "" : h.drain();
+        }
+
+        @JavascriptInterface
+        public int rate() {
+            Hearing h = hearing;
+            return h == null ? 0 : h.rate;
+        }
+
+        @JavascriptInterface
+        public String hearing() {
+            Hearing h = hearing;
+            return h == null ? "off" : h.source;
+        }
+
+        @JavascriptInterface
+        public void listen(boolean on) {
+            runOnUiThread(() -> MainActivity.this.hear(on));
+        }
+
+        @JavascriptInterface
+        public boolean active() {
+            return getSystemService(AudioManager.class).isMusicActive();
+        }
+
+        @JavascriptInterface
+        public void media(String what) {
+            press(what.equals("pause") ? KeyEvent.KEYCODE_MEDIA_PAUSE : what.equals("restart") ? KeyEvent.KEYCODE_MEDIA_PREVIOUS : KeyEvent.KEYCODE_MEDIA_PLAY);
+        }
+
+        /** Asks Spotify to play a song straight away, or falls back to opening the song's page. */
+        @JavascriptInterface
+        public void openMusic(String title, String artist, String track) {
+            runOnUiThread(() -> {
+                boolean has = getPackageManager().getLaunchIntentForPackage(SPOTIFY) != null;
+                if (has && !title.isEmpty()) {
+                    Intent i = new Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH).setPackage(SPOTIFY);
+                    i.putExtra(MediaStore.EXTRA_MEDIA_FOCUS, "vnd.android.cursor.item/audio");
+                    i.putExtra(MediaStore.EXTRA_MEDIA_TITLE, title);
+                    i.putExtra(MediaStore.EXTRA_MEDIA_ARTIST, artist);
+                    i.putExtra(SearchManager.QUERY, title + " " + artist);
+                    if (launch(i)) return;
+                }
+                if (!track.isEmpty() && launch(new Intent(Intent.ACTION_VIEW, Uri.parse("https://open.spotify.com/track/" + clean(track))))) return;
+                Intent i = getPackageManager().getLaunchIntentForPackage(SPOTIFY);
+                if (i == null || !launch(i)) js("toast('Spotify isn’t installed')");
+            });
+        }
+
+        @JavascriptInterface
+        public void yt(String id, float top) {
+            runOnUiThread(() -> {
+                if (video != null) {
+                    root.removeView(video.view);
+                    video.close();
+                    video = null;
+                }
+                if (!id.matches("[\\w-]{11}")) return;
+                video = new Video(MainActivity.this, id);
+                FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, Math.round(root.getWidth() * 9f / 16f), Gravity.TOP);
+                p.topMargin = Math.round(top * density());
+                root.addView(video.view, p);
+            });
+        }
+
+        @JavascriptInterface
+        public void ytPlay(boolean on) {
+            runOnUiThread(() -> {
+                if (video != null) video.play(on);
+            });
         }
 
         @JavascriptInterface
@@ -324,7 +495,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void del(String k) {
-            if (!k.isEmpty()) new File(media(), clean(k)).delete();
+            if (!k.isEmpty()) new File(mediaDir(), clean(k)).delete();
         }
 
         @JavascriptInterface
@@ -336,7 +507,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void buzz(int ms) {
             Vibrator v = getSystemService(Vibrator.class);
-            if (v != null && v.hasVibrator()) v.vibrate(VibrationEffect.createOneShot(Math.max(1, Math.min(ms, 80)), ms > 30 ? 160 : 60));
+            if (v != null && v.hasVibrator()) v.vibrate(VibrationEffect.createOneShot(Math.max(1, Math.min(ms, 80)), ms > 30 ? 170 : 70));
         }
 
         /** Hides the system bars and keeps the screen on while a song is playing. */
@@ -354,8 +525,8 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** Serves the bundled page and saved audio from a private https origin; nothing else loads. */
-    private final class Client extends WebViewClient {
+    /** Serves the bundled page and saved files from a private https origin; nothing else loads here. */
+    private final class Pages extends WebViewClient {
         @Override
         public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
             return !r.getUrl().toString().startsWith(ORIGIN);
@@ -363,7 +534,7 @@ public class MainActivity extends Activity {
 
         @Override
         public void onPageFinished(WebView v, String url) {
-            v.requestApplyInsets();
+            root.requestApplyInsets();
         }
 
         @Override
@@ -377,10 +548,18 @@ public class MainActivity extends Activity {
             try {
                 if (p.startsWith("media/")) {
                     String mime = p.endsWith(".jpg") ? "image/jpeg" : "application/octet-stream";
-                    return new WebResourceResponse(mime, null, new FileInputStream(new File(media(), clean(p.substring(6)))));
+                    return new WebResourceResponse(mime, null, new FileInputStream(new File(mediaDir(), clean(p.substring(6)))));
                 }
-                String mime = p.endsWith(".html") ? "text/html" : p.endsWith(".js") ? "text/javascript" : "font/woff2";
-                return new WebResourceResponse(mime, p.endsWith(".woff2") ? null : "utf-8", getAssets().open(p));
+                String x = p.substring(p.lastIndexOf('.') + 1), mime;
+                switch (x) {
+                    case "html": mime = "text/html"; break;
+                    case "js": mime = "text/javascript"; break;
+                    case "jpg": mime = "image/jpeg"; break;
+                    case "webp": mime = "image/webp"; break;
+                    case "ogg": mime = "audio/ogg"; break;
+                    default: mime = "font/woff2";
+                }
+                return new WebResourceResponse(mime, x.equals("html") || x.equals("js") ? "utf-8" : null, getAssets().open(p));
             } catch (IOException e) {
                 return missing();
             }

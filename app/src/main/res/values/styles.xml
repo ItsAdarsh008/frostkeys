@@ -1,7 +1,7 @@
 <resources>
-    <color name="sky">#9CC0DA</color>
-    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <color name="sky">#1B2350</color>
+    <style name="App" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/sky</item>
-        <item name="android:colorAccent">#10233C</item>
+        <item name="android:colorAccent">#FFB9D2</item>
     </style>
 </resources>

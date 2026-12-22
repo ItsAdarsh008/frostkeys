@@ -1,7 +1,7 @@
 name: APK
 on:
   push:
-    branches: [main]
+    branches: [main, signed]
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,7 +18,16 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
+      - name: Check the signed release
+        if: github.ref == 'refs/heads/signed'
+        run: |
+          mkdir -p out && cp release/Frostkeys.apk out/Frostkeys.apk
+          T=$ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)
+          $T/apksigner verify --verbose --print-certs out/Frostkeys.apk 2>&1 | tee out/signature.txt
+          $T/zipalign -c -P 16 -v 4 out/Frostkeys.apk > out/align.txt 2>&1 || true
+          $T/aapt2 dump badging out/Frostkeys.apk > out/badging.txt
       - name: Build
+        if: github.ref == 'refs/heads/main'
         run: |
           gradle --no-daemon -q :app:assembleRelease
           mkdir -p out && cp app/build/outputs/apk/release/app-release.apk out/Frostkeys.apk
@@ -41,10 +50,10 @@ jobs:
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           script: bash ci/device-test.sh
-      - name: Publish results to the ci-out branch
+      - name: Publish results
         if: always()
         run: |
-          cd out && git init -q -b ci-out && git config user.name ci && git config user.email ci@users.noreply.github.com
+          cd out && git init -q -b ci-${{ github.ref_name }} && git config user.name ci && git config user.email ci@users.noreply.github.com
           echo "${{ github.sha }} ${{ job.status }}" > run.txt
           git add -A && git commit -qm "Results for ${{ github.sha }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-out
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-${{ github.ref_name }}

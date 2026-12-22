@@ -37,7 +37,7 @@ const PIECES = [
     { grid: 1, tempo: 1.80, loud: 1, r: '%A %A', l: '%p %p', tr: 24, oct: 1 }, { grid: 2, tempo: 1.5, loud: 1, r: 'B4+D5+F#5+B5/2 r r r | B4+D5+F#5+B5 r r r | B4+D5+F#5+B5/2 r B4+D5+F#5+B5 r | B4+D5+F#5+B5/8', l: 'B1+B2/2 r r r | B1+B2 r r r | B1+B2/2 r B1+B2 r | B1+B2/8' } ],
     mac: { A: 'B2/1 C#3 D3 E3 F#3 D3 F#3/2 | F3/1 C#3 F3/2 E3/1 C3 E3/2 | B2/1 C#3 D3 E3 F#3 D3 F#3 B3 | A3 F#3 D3 F#3 A3/4 |', B: 'F#3/1 G#3 A#3 B3 C#4 A#3 C#4/2 | D4/1 A#3 D4/2 C#4/1 A#3 C#4/2 | F#3/1 G#3 A#3 B3 C#4 A#3 C#4/2 | D4/1 A#3 D4/2 C#4/4 |',
       x: 'B1/4 F#2 | B1 F#2 | B1 F#2 | D2 A2 |', y: 'F#2/4 C#3 | F#2 C#3 | F#2 C#3 | F#2 C#3 |', p: 'B1/2 F#3+B3 F#2 F#3+B3 | B1 F3+B3 C2 E3+C4 | B1 F#3+B3 F#2 F#3+B3 | D2 F#3+A3 A2 F#3+A3 |', q: 'F#2/2 A#3+C#4 C#3 A#3+C#4 | F#2 A#3+D4 C#3 A#3+C#4 | F#2 A#3+C#4 C#3 A#3+C#4 | F#2 A#3+D4 C#3 A#3+C#4 |' } },
-  { id: 'turkish', title: 'Turkish March', by: 'Mozart', bpm: 116, upq: 4, bar: 8, parts: [
+  { id: 'turkish', title: 'Turkish March', by: 'Mozart', bpm: 88, upq: 4, bar: 8, parts: [
     { grid: 1, free: 1, r: 'B4/1 A4 G#4 A4', l: 'r/4' },
     { grid: 1, r: '%A E5/4 B4/1 A4 G#4 A4 | %A E5/4 E5/2 F5', l: '%a E3/4 r | %a E3/4 r' },
     { grid: 1, r: '%B B4/4 B4/1 A4 G#4 A4 | %C A4/4 E5/2 F5', l: '%b E3/4 r | %c A2/4 r' },

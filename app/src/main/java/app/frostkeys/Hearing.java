@@ -1,0 +1,173 @@
+package app.frostkeys;
+
+import android.annotation.SuppressLint;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.media.AudioRecord;
+import android.media.MediaRecorder;
+import android.media.audiofx.Visualizer;
+import android.os.Process;
+import android.os.SystemClock;
+
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayDeque;
+
+/**
+ * Hears the music that is playing so the game can follow its beat. Prefers the phone's own output (works with
+ * headphones); if that stays silent while music is playing, uses the microphone. Frames are handed to the game,
+ * measured, and thrown away. Nothing is recorded or saved.
+ */
+final class Hearing extends Thread {
+    private static final int N = 1024;
+    private static final int KEEP = 45;
+
+    volatile int rate = 44100;
+    volatile String source = "starting";
+    private volatile boolean on = true;
+    private final AudioManager am;
+    private final ArrayDeque<byte[]> frames = new ArrayDeque<>();
+    private final ArrayDeque<Long> times = new ArrayDeque<>();
+
+    Hearing(AudioManager am) {
+        super("hearing");
+        this.am = am;
+    }
+
+    void quit() {
+        on = false;
+        interrupt();
+    }
+
+    private void push(byte[] w, long at) {
+        synchronized (frames) {
+            frames.add(w.clone());
+            times.add(at);
+            while (frames.size() > KEEP) {
+                frames.poll();
+                times.poll();
+            }
+        }
+    }
+
+    String drain() {
+        synchronized (frames) {
+            if (frames.isEmpty()) return "";
+            byte[] out = new byte[frames.size() * (N + 2)];
+            long now = SystemClock.uptimeMillis();
+            int p = 0;
+            while (!frames.isEmpty()) {
+                byte[] f = frames.poll();
+                int age = (int) Math.max(0, Math.min(65535, now - times.poll()));
+                out[p] = (byte) age;
+                out[p + 1] = (byte) (age >> 8);
+                System.arraycopy(f, 0, out, p + 2, N);
+                p += N + 2;
+            }
+            return new String(out, StandardCharsets.ISO_8859_1);
+        }
+    }
+
+    @Override
+    public void run() {
+        Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO);
+        if (on && !output()) microphone();
+        source = "off";
+    }
+
+    /** Reads the output mix. Returns false if it can't hear anything although music is playing. */
+    private boolean output() {
+        Visualizer v = null;
+        try {
+            v = new Visualizer(0);
+            v.setEnabled(false);
+            v.setCaptureSize(N);
+            v.setScalingMode(Visualizer.SCALING_MODE_AS_PLAYED);
+            if (v.setEnabled(true) != Visualizer.SUCCESS) return false;
+            if (v.getSamplingRate() > 0) rate = v.getSamplingRate() / 1000;
+            source = "output";
+            byte[] w = new byte[N];
+            long heard = SystemClock.uptimeMillis(), loudAt = heard;
+            boolean boosted = false;
+            while (on) {
+                long t = SystemClock.uptimeMillis();
+                if (v.getWaveForm(w) != Visualizer.SUCCESS) return false;
+                int peak = 0;
+                for (byte b : w) peak = Math.max(peak, Math.abs((b & 0xff) - 128));
+                if (peak > 0) heard = t;
+                if (peak > 24) loudAt = t;
+                if (!boosted && peak > 0 && t - loudAt > 1500) { // very low volume: let the system scale it up
+                    v.setScalingMode(Visualizer.SCALING_MODE_NORMALIZED);
+                    boosted = true;
+                }
+                push(w, t);
+                if (t - heard > 1800 && am.isMusicActive()) return false;
+                nap(13);
+            }
+            return true;
+        } catch (RuntimeException e) {
+            return false;
+        } finally {
+            if (v != null) {
+                try {
+                    v.setEnabled(false);
+                } catch (RuntimeException ignored) {
+                }
+                v.release();
+            }
+        }
+    }
+
+    @SuppressLint("MissingPermission") // asked for before listening starts
+    private void microphone() {
+        final int sr = 44100, step = 735;
+        AudioRecord r = null;
+        try {
+            int min = AudioRecord.getMinBufferSize(sr, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
+            r = new AudioRecord(MediaRecorder.AudioSource.UNPROCESSED, sr, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, Math.max(min, step * 8));
+            if (r.getState() != AudioRecord.STATE_INITIALIZED) {
+                r.release();
+                r = new AudioRecord(MediaRecorder.AudioSource.MIC, sr, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, Math.max(min, step * 8));
+            }
+            r.startRecording();
+            rate = sr;
+            source = "microphone";
+            short[] in = new short[step];
+            short[] win = new short[N];
+            byte[] w = new byte[N];
+            float level = 600;
+            while (on) {
+                int n = r.read(in, 0, step);
+                if (n <= 0) {
+                    nap(20);
+                    continue;
+                }
+                System.arraycopy(win, n, win, 0, N - n);
+                System.arraycopy(in, 0, win, N - n, n);
+                int peak = 1;
+                for (int i = 0; i < n; i++) peak = Math.max(peak, Math.abs(in[i]));
+                level = peak > level ? level + (peak - level) * .3f : Math.max(250, level * .9985f);
+                float g = 100f / level;
+                for (int i = 0; i < N; i++) w[i] = (byte) (128 + Math.max(-127, Math.min(127, Math.round(win[i] * g))));
+                push(w, SystemClock.uptimeMillis() - 12);
+            }
+        } catch (RuntimeException e) {
+            source = "silent";
+        } finally {
+            if (r != null) {
+                try {
+                    r.stop();
+                } catch (RuntimeException ignored) {
+                }
+                r.release();
+            }
+        }
+    }
+
+    private static void nap(long ms) {
+        try {
+            Thread.sleep(ms);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+}
