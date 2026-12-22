@@ -15,6 +15,6 @@
     const sr = 22050, len = 40, x = ctx.createBuffer(1, sr * len, sr), d = x.getChannelData(0); for (let k = 0; k < len * 4 - 2; k++) { const s = Math.floor((.3 + k * .25) * sr); for (let i = 0; i < 4000 && s + i < d.length; i++) d[s + i] += (k % 2 ? .12 : .5) * Math.exp(-i / 900) * Math.sin(6.2832 * (k % 2 ? 660 : 70) * i / sr) + .1 * Math.exp(-i / 3000) * Math.sin(6.2832 * [440, 523, 659, 784][k >> 2 & 3] * i / sr); }
     const t = performance.now(), an = await chartFor(x); log('analysis', Math.round(performance.now() - t) + 'ms', an.bpm, an.charts.normal.notes.length); const s = { id: 'selftest', title: 'Test tone', artist: '', dur: len, mem: { b: x, an } }; g = await open(s); await wait(8000); log('song', { st: g.st, u: +g.u.toFixed(1), score: g.score, hits: g.hits, perfect: g.perfect }); leave(); await wait(800);
   }
-  g = await open({ id: 'selftest2', title: 'Big Buck Bunny', artist: 'Blender', yt: 'aqz-KE-bpKQ', via: 'yt', live: true }); if (g) for (let i = 0; i < 7; i++) { await wait(3500); log('video', live(g)); }
+  const seen = [], was = window.__yt; window.__yt = s => { seen.push(s); was(s); }; g = await open({ id: 'selftest2', title: 'Never Gonna Give You Up', artist: 'Rick Astley', yt: 'dQw4w9WgXcQ', via: 'yt', live: true, named: true }); if (g) for (let i = 0; i < 9 && Game.g === g; i++) { await wait(3500); log('video', live(g)); } log('video states', seen, 'toast', $('#toast').textContent, 'sheet', $('#song').classList.contains('on'), cur.via); await wait(2500); sheet();
   leave(); log('done');
 })();
