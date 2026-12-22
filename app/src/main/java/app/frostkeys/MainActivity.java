@@ -485,7 +485,7 @@ public class MainActivity extends Activity {
                     video.close();
                     video = null;
                 }
-                if (!id.matches("[\\w-]{11}")) return;
+                if (id.length() < 11) return;
                 video = new Video(MainActivity.this, id);
                 FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, Math.round(root.getWidth() * 9f / 16f), Gravity.TOP);
                 p.topMargin = Math.round(top * density());
