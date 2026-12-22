@@ -20,13 +20,12 @@ void main(){vec2 s=vec2((uv.x-.5)*ext.x,uv.y*ext.y);float z=max(s.y,.02);vec3 d=
  c*=.135*pw*smoothstep(.03,.30,s.y)*(1.-.35*smoothstep(.55,.9,s.y));o=vec4(c,1);}`;
   const BG = HEAD + `uniform sampler2D A,B,GP,GN,MK,AU;uniform float ab,t,lant,petal,stars,aur,custom,shoot;uniform vec2 tilt,cs,co;uniform vec4 sh;
 const float HOR=.57,SY=1.2018,SX=.5547;
-const float WK[7]=float[7](1.700,2.900,4.700,7.900,12.700,20.300,32.900),WS[7]=float[7](1.499,1.958,2.493,3.232,4.098,5.181,6.596),WA[7]=float[7](0.600,0.620,0.600,0.560,0.500,0.420,0.340);const vec2 WD[7]=vec2[7](vec2(0.344,0.939),vec2(-0.580,0.814),vec2(0.814,0.581),vec2(-0.178,0.984),vec2(-0.912,0.409),vec2(0.523,0.852),vec2(-0.389,0.921));
 vec3 lin(vec3 c){return c*c*(c*.305306+.682171)+c*.012523;}
 float star(vec2 s,float g,float den,float r){s*=g;vec2 i=floor(s);float h=h1(i+g);if(h>den)return 0.;vec2 c=.25+.5*h2(i+3.3);float d=length(fract(s)-c)/r;float tw=.55+.45*sin(t*(1.2+h1(i+9.)*3.4)+h*900.);return exp(-d*d*2.2)*tw*(.25+.75*pow(h1(i+5.),3.));}
 void main(){vec2 p=co+uv*cs;
  if(custom>.5){vec3 c=lin(texture(A,p+tilt*.012).rgb);o=vec4(c*(1.+petal*.10),1);return;}
  vec3 m=texture(MK,p).rgb;float dep=m.g*m.g;vec2 q=p+tilt*(dep-.12)*.055;m=texture(MK,q).rgb;float wat=m.b;vec2 rp=vec2(0);
- float below=(q.y-HOR)*SY;if(wat>.02&&below>.0015){float yw=2.5/below,xw=(q.x-.5)*SX*yw;vec2 w=vec2(xw*1.1,yw*1.9),gr=vec2(0);float wob=vn(w*.31+vec2(t*.04,-t*.06))*2.6;for(int i=0;i<7;i++){float k=WK[i];vec2 dr=WD[i];gr+=dr*cos(dot(w,dr)*k+t*WS[i]+float(i)*1.7+wob*(1.+.45*float(i)))*WA[i]*exp(-k*k*yw*yw*3.2e-5);}
+ float below=(q.y-HOR)*SY;if(wat>.02&&below>.0015){float yw=2.5/below,xw=(q.x-.5)*SX*yw;vec2 w=vec2(xw*1.1,yw*1.9),gr=vec2(0);float wob=vn(w*.31+vec2(t*.04,-t*.06))*2.6;float y2=yw*yw;gr+=vec2(0.2064,0.5634)*cos(dot(w,vec2(0.5848,1.5963))+t*1.499+0.+wob*1.)*exp(-y2*0.0000925);gr+=vec2(-0.3596,0.5047)*cos(dot(w,vec2(-1.682,2.3606))+t*1.958+1.7+wob*1.45)*exp(-y2*0.0002691);gr+=vec2(0.4884,0.3486)*cos(dot(w,vec2(3.8258,2.7307))+t*2.493+3.4+wob*1.9)*exp(-y2*0.0007069);gr+=vec2(-0.0997,0.551)*cos(dot(w,vec2(-1.4062,7.7736))+t*3.232+5.1+wob*2.35)*exp(-y2*0.0019971);gr+=vec2(-0.456,0.2045)*cos(dot(w,vec2(-11.5824,5.1943))+t*4.098+6.8+wob*2.8)*exp(-y2*0.0051613);gr+=vec2(0.2197,0.3578)*cos(dot(w,vec2(10.6169,17.2956))+t*5.181+8.5+wob*3.25)*exp(-y2*0.0131869);gr+=vec2(-0.1323,0.3131)*cos(dot(w,vec2(-12.7981,30.3009))+t*6.596+10.2+wob*3.7)*exp(-y2*0.0346371);
   float a=exp(-yw/70.)*(.55+.45*smoothstep(0.,.35,below));rp=gr*vec2(.0026,.0050)*a;vec2 q2=q+rp;rp*=smoothstep(.55,.98,texture(MK,q2).b)*smoothstep(.4,.9,wat);}
  vec2 r=q+rp;vec3 c=mix(lin(texture(A,r).rgb),lin(texture(B,r).rgb),ab);float vis=texture(MK,r).r;vis*=vis;
  vec3 g1=lin(texture(GN,r).rgb),g2=lin(texture(GP,r).rgb);float fl=.94+.06*sin(t*7.3+sin(t*3.1)*2.)*vn(vec2(t*2.,q.x*4.));
