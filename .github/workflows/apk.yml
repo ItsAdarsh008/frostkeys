@@ -53,7 +53,7 @@ jobs:
       - name: Publish results
         if: always()
         run: |
-          cd out && git init -q -b ci-${{ github.ref_name }} && git config user.name ci && git config user.email ci@users.noreply.github.com
+          mkdir -p out && cd out && git init -q -b ci-${{ github.ref_name }} && git config user.name ci && git config user.email ci@users.noreply.github.com
           echo "${{ github.sha }} ${{ job.status }}" > run.txt
           git add -A && git commit -qm "Results for ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-${{ github.ref_name }}

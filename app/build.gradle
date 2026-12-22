@@ -1,11 +1,11 @@
 plugins { id 'com.android.application' }
 android {
-    namespace 'app.frostkeys'
-    compileSdk 35
-    defaultConfig { applicationId 'app.frostkeys'; minSdk 30; targetSdk 35; versionCode ((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int) + 10; versionName '2.0' }
+    namespace = 'app.frostkeys'
+    compileSdk = 35
+    defaultConfig { applicationId = 'app.frostkeys'; minSdk = 30; targetSdk = 35; versionCode = 10 + Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1'); versionName = '2.0' }
     // Debug-signed here so it can run on the test emulator; the copy that ships is signed separately with a private key.
-    buildTypes { release { signingConfig signingConfigs.debug; minifyEnabled false } }
-    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
-    androidResources { noCompress 'ogg', 'jpg', 'webp', 'woff2' }
-    lint { checkReleaseBuilds false }
+    buildTypes { release { signingConfig = signingConfigs.debug; minifyEnabled = false } }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+    androidResources { noCompress += ['ogg', 'jpg', 'webp', 'woff2'] }
+    lint { checkReleaseBuilds = false }
 }
