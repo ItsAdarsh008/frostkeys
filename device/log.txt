@@ -1,0 +1,235 @@
+12-22 08:00:20.690 W/chromium( 1426): [1222/080020.690091:WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-22 08:00:21.053 W/ActivityTaskManager(  578): callingPackage for (uid=-1, pid=0) has no WPC
+12-22 08:00:21.091 I/ActivityTaskManager(  578): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-22 08:00:21.648 I/ArtService(  578): Adjusting the compiler filter for 'app.frostkeys' from 'speed-profile' to 'verify' because there is no valid profile
+12-22 08:00:21.649 I/artd    (  720): Dex parent of /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.apk is not writable: Permission denied
+12-22 08:00:21.649 I/artd    (  720): GetBestInfo checking odex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~Z5_g6xj9w2DYTxXqW0C2qg==@app.frostkeys-8ECjJiY6TJi8yTlllfYehw==@base.apk@classes.dex)
+12-22 08:00:21.649 I/artd    (  720): Loading /data/dalvik-cache/x86_64/data@app@~~Z5_g6xj9w2DYTxXqW0C2qg==@app.frostkeys-8ECjJiY6TJi8yTlllfYehw==@base.apk@classes.dex with executable: 0
+12-22 08:00:21.669 I/artd    (  720): OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~Z5_g6xj9w2DYTxXqW0C2qg==@app.frostkeys-8ECjJiY6TJi8yTlllfYehw==@base.apk@classes.dex: File /data/dalvik-cache/x86_64/data@app@~~Z5_g6xj9w2DYTxXqW0C2qg==@app.frostkeys-8ECjJiY6TJi8yTlllfYehw==@base.apk@classes.vdex does not exist.
+12-22 08:00:21.669 I/artd    (  720): GetBestInfo checking odex next to the dex file (/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/oat/x86_64/base.odex)
+12-22 08:00:21.669 I/artd    (  720): Loading /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/oat/x86_64/base.odex with executable: 0
+12-22 08:00:21.669 I/artd    (  720): OatFileAssistant test for existing oat file /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/oat/x86_64/base.odex: File /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/oat/x86_64/base.vdex does not exist.
+12-22 08:00:21.669 I/artd    (  720): GetBestInfo checking vdex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~Z5_g6xj9w2DYTxXqW0C2qg==@app.frostkeys-8ECjJiY6TJi8yTlllfYehw==@base.apk@classes.vdex)
+12-22 08:00:21.669 I/artd    (  720): unable to open vdex file /data/dalvik-cache/x86_64/data@app@~~Z5_g6xj9w2DYTxXqW0C2qg==@app.frostkeys-8ECjJiY6TJi8yTlllfYehw==@base.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~Z5_g6xj9w2DYTxXqW0C2qg==@app.frostkeys-8ECjJiY6TJi8yTlllfYehw==@base.apk@classes.vdex does not exist.
+12-22 08:00:21.669 I/artd    (  720): OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~Z5_g6xj9w2DYTxXqW0C2qg==@app.frostkeys-8ECjJiY6TJi8yTlllfYehw==@base.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~Z5_g6xj9w2DYTxXqW0C2qg==@app.frostkeys-8ECjJiY6TJi8yTlllfYehw==@base.apk@classes.vdex does not exist.
+12-22 08:00:21.669 I/artd    (  720): GetBestInfo checking vdex next to the dex file (/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/oat/x86_64/base.vdex)
+12-22 08:00:21.669 I/artd    (  720): unable to open vdex file /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/oat/x86_64/base.vdex: File /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/oat/x86_64/base.vdex does not exist.
+12-22 08:00:21.669 I/artd    (  720): OatFileAssistant test for existing oat file /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/oat/x86_64/base.vdex: File /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/oat/x86_64/base.vdex does not exist.
+12-22 08:00:21.669 I/artd    (  720): GetBestInfo checking dm (/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.dm)
+12-22 08:00:21.669 W/ziparchive(  720): Unable to open '/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.dm': No such file or directory
+12-22 08:00:21.669 I/artd    (  720): OatFileAssistant test for existing oat file /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.dm: I/O error
+12-22 08:00:21.669 I/artd    (  720): GetBestInfo checking dm (/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.dm)
+12-22 08:00:21.669 W/ziparchive(  720): Unable to open '/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.dm': No such file or directory
+12-22 08:00:21.669 I/artd    (  720): OatFileAssistant test for existing oat file /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.dm: I/O error
+12-22 08:00:21.675 I/artd    (  720): Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.apk --oat-fd=8 --oat-location=/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context=PCL[] --classpath-dir=/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:35 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:app.frostkeys,app-version-name:2.0,app-version-code:29,art-version:350820300
+12-22 08:00:21.675 I/artd    (  720): Opened FDs: 7:/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.apk 8:/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/oat/x86_64/base.odex.DWNLlr.tmp 9:/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/oat/x86_64/base.vdex.mpxxHo.tmp 10:/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/oat/x86_64/base.odex.swap.pIyiV2.tmp 
+12-22 08:00:21.708 W/dex2oat64( 2127): /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.apk --oat-fd=8 --oat-location=/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context=PCL[] --classpath-dir=/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:35 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:app.frostkeys,app-version-name:2.0,app-version-code:29,art-version:350820300
+12-22 08:00:21.731 I/dex2oat64( 2127): /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context=PCL[] --classpath-dir=/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw== --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --comments=app-name:app.frostkeys,app-version-name:2.0,app-version-code:29,art-version:350820300
+12-22 08:00:21.968 I/ActivityTaskManager(  578): Config changes=80000000 {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.39 fontWeightAdjustment=0}
+12-22 08:00:22.025 V/ActivityTaskManager(  578): Sending to IME proc com.google.android.inputmethod.latin new config {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.61 fontWeightAdjustment=0}
+12-22 08:00:22.575 W/ActivityTaskManager(  578): Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.39 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-22 08:00:22.588 W/system_server(  578): Long monitor contention with owner android.fg (598) at boolean com.android.server.wm.ActivityTaskManagerService.updateConfiguration(android.content.res.Configuration)(ActivityTaskManagerService.java:3898) waiters=0 in java.util.List com.android.server.wm.ActivityTaskManagerService.getTasks(int, boolean, boolean, int) for 274ms
+12-22 08:00:22.588 W/system_server(  578): Long monitor contention with owner android.fg (598) at boolean com.android.server.wm.ActivityTaskManagerService.updateConfiguration(android.content.res.Configuration)(ActivityTaskManagerService.java:3898) waiters=1 in boolean com.android.server.wm.WindowManagerService.getWindowInsets(int, android.os.IBinder, android.view.InsetsState) for 246ms
+12-22 08:00:22.738 I/ArtService(  578): Dexopt result: [packageName = app.frostkeys] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=verify, status=PERFORMED, dex2oatWallTimeMillis=1042, dex2oatCpuTimeMillis=60, sizeBytes=67160, sizeBeforeBytes=0, extendedStatusFlags=[]}
+12-22 08:00:22.739 V/BackupManagerService(  578): [UserID:0] restoreAtInstall pkg=app.frostkeys token=1 restoreSet=0
+12-22 08:00:22.988 I/AppsFilter(  578): interaction: PackageSetting{ecee1ad com.android.microdroid.empty_payload/10197} -> PackageSetting{fa6fce2 app.frostkeys/10209} BLOCKED
+12-22 08:00:23.166 I/SdkSandboxManager(  578): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10209, mPackageName='app.frostkeys, mAppProcessToken='null'}
+12-22 08:00:23.236 V/GameManagerService_GamePackageConfiguration(  578): No android.game_mode_config meta-data found for package app.frostkeys
+12-22 08:00:23.240 V/GameManagerService(  578): Inactive package config for app.frostkeys:[Name:app.frostkeys Modes: {}]
+12-22 08:00:23.244 V/GameManagerService(  578): Package configuration not found for app.frostkeys
+12-22 08:00:23.507 W/AudioManager(  987): attempt to call registerAudioRecordingCallback() on a previouslyregistered callback
+12-22 08:00:23.679 D/ShortcutService(  578): adding package: app.frostkeys userId0
+12-22 08:00:23.679 D/ShortcutService(  578): handlePackageAdded: app.frostkeys user=0
+12-22 08:00:23.679 D/ShortcutService(  578): rescanPackageIfNeeded 0@app.frostkeys, forceRescan=true , isNewApp=true
+12-22 08:00:23.680 D/ShortcutService(  578): Package app.frostkeys has 0 manifest shortcut(s), and 0 share target(s)
+12-22 08:00:24.015 W/chromium( 1311): [1222/080024.015227:WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-22 08:00:24.577 W/FontLog ( 1311): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):4)
+12-22 08:00:24.858 V/BackupManagerService(  578): [UserID:0] restoreAtInstall pkg=app.frostkeys.player token=2 restoreSet=0
+12-22 08:00:24.880 D/CarrierSvcBindHelper( 1169): onPackageAdded: app.frostkeys
+12-22 08:00:24.923 D/ImsResolver( 1169): maybeAddedImsService, packageName: app.frostkeys
+12-22 08:00:25.018 I/AppsFilter(  578): interaction: PackageSetting{b8bd9e com.android.microdroid.empty_payload/10197} -> PackageSetting{ea3107f app.frostkeys.player/10210} BLOCKED
+12-22 08:00:25.162 I/SdkSandboxManager(  578): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10210, mPackageName='app.frostkeys.player, mAppProcessToken='null'}
+12-22 08:00:25.530 W/ActivityTaskManager(  578): callingPackage for (uid=2000, pid=2475) has no WPC
+12-22 08:00:25.589 V/SplashScreenExceptionList(  578): SplashScreen checking exception for package app.frostkeys (target sdk:35) -> false
+12-22 08:00:25.590 I/ActivityTaskManager(  578): START u0 {flg=0x10000000 cmp=app.frostkeys/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-22 08:00:25.615 I/app.frostkeys( 2494): Using CollectorTypeCMC GC.
+12-22 08:00:25.616 I/ActivityManager(  578): Start proc 2494:app.frostkeys/u0a209 for next-top-activity {app.frostkeys/app.frostkeys.MainActivity}
+12-22 08:00:25.618 W/app.frostkeys( 2494): Unexpected CPU variant for x86: x86_64.
+12-22 08:00:25.618 W/app.frostkeys( 2494): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-22 08:00:25.620 E/app.frostkeys( 2494): Not starting debugger since process cannot load the jdwp agent.
+12-22 08:00:25.649 D/nativeloader( 2494): Configuring clns-7 for other apk /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.frostkeys
+12-22 08:00:25.712 I/AppsFilter(  578): interaction: PackageSetting{cd19178 com.android.microdroid.empty_payload/10197} -> PackageSetting{a5db051 app.frostkeys.player/10210} BLOCKED
+12-22 08:00:25.743 D/ShortcutService(  578): adding package: app.frostkeys.player userId0
+12-22 08:00:25.743 D/ShortcutService(  578): handlePackageAdded: app.frostkeys.player user=0
+12-22 08:00:25.743 D/ShortcutService(  578): rescanPackageIfNeeded 0@app.frostkeys.player, forceRescan=true , isNewApp=true
+12-22 08:00:25.743 D/ShortcutService(  578): Package app.frostkeys.player has 0 manifest shortcut(s), and 0 share target(s)
+12-22 08:00:25.791 I/AiAiEcho( 1554): AppFetcherImplV2 updateApps package:[app.frostkeys.player], userId:[0], reason:[package is added.].
+12-22 08:00:25.928 D/ShortcutService(  578): changing package: app.frostkeys.player userId0
+12-22 08:00:25.928 D/ShortcutService(  578): handlePackageChanged: app.frostkeys.player user=0
+12-22 08:00:25.929 D/ShortcutService(  578): rescanPackageIfNeeded 0@app.frostkeys.player, forceRescan=true , isNewApp=true
+12-22 08:00:25.929 D/ShortcutService(  578): Package app.frostkeys.player has 0 manifest shortcut(s), and 0 share target(s)
+12-22 08:00:26.092 W/ActivityTaskManager(  578): Activity top resumed state loss timeout for ActivityRecord{9f3565c u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+12-22 08:00:26.092 W/ActivityTaskManager(  578): Activity pause timeout for ActivityRecord{9f3565c u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+12-22 08:00:26.096 I/AppsFilter(  578): interaction: PackageSetting{cd19178 com.android.microdroid.empty_payload/10197} -> PackageSetting{b66eedf app.frostkeys/10209} BLOCKED
+12-22 08:00:26.096 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{b66eedf app.frostkeys/10209} BLOCKED
+12-22 08:00:26.168 I/TopTaskTracker( 1263): onTaskMovedToFront: (moved taskInfo to front) taskId=8, baseIntent=Intent { flg=0x10000000 cmp=app.frostkeys/.MainActivity }
+12-22 08:00:26.214 I/BLASTSyncEngine(  578): Unfinished container: Task{1f38ae3 #8 type=standard A=10209:app.frostkeys}
+12-22 08:00:26.214 I/BLASTSyncEngine(  578):   Window{5978a1a u0 Splash Screen app.frostkeys} DRAW_PENDING
+12-22 08:00:26.214 I/BLASTSyncEngine(  578): Unfinished container: ActivityRecord{3babe5 u0 app.frostkeys/.MainActivity t8}
+12-22 08:00:26.214 I/BLASTSyncEngine(  578):   Window{5978a1a u0 Splash Screen app.frostkeys} DRAW_PENDING
+12-22 08:00:26.235 V/WindowManager(  578):         {WCT{RemoteToken{3a8bbb6 Task{1f38ae3 #8 type=standard A=10209:app.frostkeys}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x767d2d5 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+12-22 08:00:26.243 W/app.frostkeys( 2494): Entry not found
+12-22 08:00:26.311 D/nativeloader( 2494): Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~2LHEVyMcc4NvJB6bBm56hA==/com.google.android.webview-jGznJcLXayVSTfsd_tUc9g==/WebViewGoogle.apk): ok
+12-22 08:00:26.317 I/chromium( 2494): [1222/080026.317588:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-22 08:00:26.317 I/cr_VariationsUtils( 2494): Failed reading seed file "/data/user/0/app.frostkeys/app_webview/variations_seed_new"
+12-22 08:00:26.318 I/chromium( 2494): [1222/080026.318029:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-22 08:00:26.318 I/cr_VariationsUtils( 2494): Failed reading seed file "/data/user/0/app.frostkeys/app_webview/variations_seed"
+12-22 08:00:26.337 I/AppWidgetServiceImpl(  578): Updating package stopped masked state for uid 10209 package app.frostkeys isStopped false
+12-22 08:00:26.373 I/SafetyLabelChangedBroadcastReceiver(  988): received broadcast packageName: app.frostkeys, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-22 08:00:26.679 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{c721f1e com.google.android.googlequicksearchbox/10144} BLOCKED
+12-22 08:00:26.695 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{fd4f3f6 com.google.android.as/10136} BLOCKED
+12-22 08:00:26.701 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{aa22264 com.google.android.partnersetup/10133} BLOCKED
+12-22 08:00:26.704 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{adb4ccd com.google.android.cellbroadcastreceiver/10193} BLOCKED
+12-22 08:00:26.705 I/AiAiEcho( 1554): AppFetcherImpl onPackageChanged app.frostkeys.player.
+12-22 08:00:26.718 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{4545982 com.google.android.inputmethod.latin/10153} BLOCKED
+12-22 08:00:26.719 I/AiAiEcho( 1554): AppIndexer Package:[app.frostkeys.player] UserProfile:[0] Enabled:[true].
+12-22 08:00:26.719 I/AiAiEcho( 1554): AppFetcherImplV2 updateApps package:[app.frostkeys.player], userId:[0], reason:[package is updated.].
+12-22 08:00:26.864 W/chromium( 2494): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-22 08:00:26.895 I/ActivityManager(  578): Start proc 2609:com.google.android.webview:webview_service/u0a151 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-22 08:00:26.963 E/chromium( 2494): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-22 08:00:27.013 I/ActivityManager(  578): Start proc 2642:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {app.frostkeys/org.chromium.content.app.SandboxedProcessService0:0}
+12-22 08:00:27.034 I/SafetyLabelChangedBroadcastReceiver(  988): received broadcast packageName: app.frostkeys.player, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-22 08:00:27.123 I/cr_WebViewApkApp( 2642): Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-22 08:00:27.330 D/CoreBackPreview(  578): Window{a17c233 u0 app.frostkeys/app.frostkeys.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e90bb39, mPriority=-1, mIsAnimationCallback=false}
+12-22 08:00:27.331 D/CoreBackPreview(  578): Window{a17c233 u0 app.frostkeys/app.frostkeys.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a26c973, mPriority=0, mIsAnimationCallback=false}
+12-22 08:00:27.370 D/CarrierSvcBindHelper( 1169): onPackageAdded: app.frostkeys.player
+12-22 08:00:27.580 D/ImsResolver( 1169): maybeAddedImsService, packageName: app.frostkeys.player
+12-22 08:00:27.751 W/system_server(  578): Long monitor contention with owner binder:578_12 (1636) at android.graphics.Rect com.android.server.wm.ActivityTaskManagerService.getTaskBounds(int)(ActivityTaskManagerService.java:2167) waiters=1 in void com.android.server.wm.WindowAnimator.lambda$new$1(long) for 164ms
+12-22 08:00:27.837 W/chromium( 2642): [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-22 08:00:27.837 W/chromium( 2642): [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-22 08:00:27.935 W/gle.android.gms( 1489): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.apk' with 1 weak references
+12-22 08:00:27.971 I/ActivityTaskManager(  578): Displayed app.frostkeys/.MainActivity for user 0: +2s253ms
+12-22 08:00:28.116 I/ImeTracker(  578): app.frostkeys:24a27e0: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-22 08:00:28.180 I/ImeTracker(  578): app.frostkeys:24a27e0: onFailed at PHASE_WM_HAS_IME_INSETS_CONTROL_TARGET
+12-22 08:00:28.188 I/GoogleInputMethodService( 1426): GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=app.frostkeys, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-22 08:00:28.208 W/PackageConfigPersister(  578): App-specific configuration not found for packageName: app.frostkeys and userId: 0
+12-22 08:00:28.357 W/chromium( 1749): [1222/080028.247324:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+12-22 08:00:28.357 W/chromium( 1749): 
+12-22 08:00:28.520 D/CarrierSvcBindHelper( 1169): onPackageModified: app.frostkeys.player
+12-22 08:00:28.541 I/chromium( 2642): [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-22 08:00:28.647 D/ImsResolver( 1169): maybeAddedImsService, packageName: app.frostkeys.player
+12-22 08:00:28.766 W/InputManager-JNI(  578): Input channel object '5978a1a Splash Screen app.frostkeys (client)' was disposed without first being removed with the input manager!
+12-22 08:00:28.795 D/nativeloader( 2710): Load /data/app/~~8GrEkHW4iGAnVPCW3kmZiw==/com.android.chrome-DK0d3nhqhvW65Qn5KmUnYQ==/Chrome.apk!/lib/x86_64/libchromium_android_linker.so using ns clns-8 from class loader (caller=/data/app/~~8GrEkHW4iGAnVPCW3kmZiw==/com.android.chrome-DK0d3nhqhvW65Qn5KmUnYQ==/Chrome.apk): ok
+12-22 08:00:28.813 I/FontLog ( 1311): Package app.frostkeys has no metadata [CONTEXT service_id=132 ]
+12-22 08:00:28.841 I/Launcher.IconCache( 1263): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{app.frostkeys/app.frostkeys.MainActivity}
+12-22 08:00:29.113 I/Blockstore( 1489): [DataStoreImpl] Clearing Blockstore Data for package app.frostkeys [CONTEXT service_id=258 ]
+12-22 08:00:29.477 I/ActivityManager(  578): Start proc 2837:com.google.android.webview:webview_apk/u0a151 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-22 08:00:29.892 D/ActivityTaskManager(  578): Remove task fragment: deleteTaskFragment
+12-22 08:00:30.780 W/gle.android.gms( 1489): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.apk' with 1 weak references
+12-22 08:00:31.103 W/cr_AWNetworkFetcherTask( 2837): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-636771938:56)
+12-22 08:00:31.532 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{d1257e3 com.google.android.documentsui/10096} BLOCKED
+12-22 08:00:31.664 D/SystemServerTimingAsync(  578): ssm.onUnlockedUser-0_com.android.server.wm.ActivityTaskManagerService$Lifecycle
+12-22 08:00:31.668 V/SystemServerTimingAsync(  578): ssm.onUnlockedUser-0_com.android.server.wm.ActivityTaskManagerService$Lifecycle took to complete: 5ms
+12-22 08:00:31.795 W/JobService( 2837): onNetworkChanged() not implemented in org.chromium.android_webview.nonembedded.AwComponentUpdateService. Must override in a subclass.
+12-22 08:00:31.957 W/chromium( 1749): [1222/080031.957190:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+12-22 08:00:31.957 W/chromium( 1749): 
+12-22 08:00:32.349 W/s.nexuslauncher( 1263): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.apk' with 1 weak references
+12-22 08:00:33.255 I/GoogleInputMethodService( 1426): GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=app.frostkeys, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+12-22 08:00:33.265 W/PackageConfigPersister(  578): App-specific configuration not found for packageName: app.frostkeys and userId: 0
+12-22 08:00:34.107 I/Blockstore( 1489): [DataStoreImpl] Clearing Blockstore Data for package app.frostkeys.player [CONTEXT service_id=258 ]
+12-22 08:00:34.621 I/FontLog ( 1311): Package app.frostkeys.player has no metadata [CONTEXT service_id=132 ]
+12-22 08:00:34.823 D/SessionCommitReceiver( 1263): Removing PromiseIcon for package: app.frostkeys, install reason: 0, alreadyAddedPromiseIcon: false
+12-22 08:00:35.464 W/gle.android.gms( 1489): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.apk' with 1 weak references
+12-22 08:00:36.217 W/ndroid.systemui(  987): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.apk' with 2 weak references
+12-22 08:00:36.312 D/PackageUpdatedTask( 1263): Package updated: mOp=ADD packages=[app.frostkeys.player]
+12-22 08:00:36.342 D/BaseIconCache( 1263): Default icon returned for app.frostkeys.player
+12-22 08:00:36.443 D/SessionCommitReceiver( 1263): Removing PromiseIcon for package: app.frostkeys.player, install reason: 0, alreadyAddedPromiseIcon: false
+12-22 08:00:36.682 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{5898c85 com.google.android.googlequicksearchbox/10144} BLOCKED
+12-22 08:00:36.682 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{83f8ada com.android.camera2/10157} BLOCKED
+12-22 08:00:36.683 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{df8bb0b com.google.android.devicelockcontroller/10203} BLOCKED
+12-22 08:00:36.683 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{1672de8 com.google.android.rkpdapp/10206} BLOCKED
+12-22 08:00:36.683 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{25b6c01 com.google.android.settings.intelligence/10140} BLOCKED
+12-22 08:00:36.820 D/PackageUpdatedTask( 1263): Package updated: mOp=UPDATE packages=[app.frostkeys.player]
+12-22 08:00:36.904 D/SystemServerTimingAsync(  578): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.wm.ActivityTaskManagerService$Lifecycle
+12-22 08:00:36.904 V/SystemServerTimingAsync(  578): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.wm.ActivityTaskManagerService$Lifecycle took to complete: 0ms
+12-22 08:00:36.926 W/AllAppsList( 1263): updatePromiseInstallInfo: no Activities matched updated package, removing all apps from package=app.frostkeys.player
+12-22 08:00:37.521 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{4d66648 com.google.android.devicelockcontroller/10203} BLOCKED
+12-22 08:00:38.294 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{19c4a40 com.google.android.settings.intelligence/10140} BLOCKED
+12-22 08:00:38.298 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{3dd7322 com.google.android.settings.intelligence/10140} BLOCKED
+12-22 08:00:38.472 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{342a949 com.google.android.healthconnect.controller/10194} BLOCKED
+12-22 08:00:38.798 D/ActivityTaskManager(  578): Remove task fragment: deleteTaskFragment
+12-22 08:00:43.608 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{2e59e81 com.google.android.apps.messaging/10135} BLOCKED
+12-22 08:00:43.613 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{695757c com.google.android.apps.safetyhub/10129} BLOCKED
+12-22 08:00:43.833 W/gle.android.gms( 1489): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.apk' with 1 weak references
+12-22 08:00:44.295 W/s.nexuslauncher( 1263): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.apk' with 1 weak references
+12-22 08:00:44.482 I/app.frostkeys( 2494): Background concurrent mark compact GC freed 2941KB AllocSpace bytes, 9(420KB) LOS objects, 49% free, 2763KB/5526KB, paused 163us,19.514ms total 143.670ms
+12-22 08:00:44.484 W/app.frostkeys( 2494): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~2LHEVyMcc4NvJB6bBm56hA==/com.google.android.webview-jGznJcLXayVSTfsd_tUc9g==/WebViewGoogle.apk' with 2 weak references
+12-22 08:00:47.442 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{8e947a4 com.google.android.youtube/10167} BLOCKED
+12-22 08:00:47.442 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{bffa90d com.google.android.googlequicksearchbox/10144} BLOCKED
+12-22 08:00:47.442 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{e6b20c2 com.google.android.apps.messaging/10135} BLOCKED
+12-22 08:00:47.442 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{fa43ed3 com.google.android.apps.safetyhub/10129} BLOCKED
+12-22 08:00:47.442 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{1b745e7 com.google.android.apps.maps/10152} BLOCKED
+12-22 08:00:47.442 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{e453a10 com.google.android.rkpdapp/10206} BLOCKED
+12-22 08:00:47.442 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{38ac909 com.google.android.settings.intelligence/10140} BLOCKED
+12-22 08:00:48.049 D/ActivityTaskManager(  578): Remove task fragment: deleteTaskFragment
+12-22 08:00:53.538 I/chromium( 2642): [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+12-22 08:00:53.670 D/app.frostkeys( 2494): PlayerBase::PlayerBase()
+12-22 08:00:55.666 I/app.frostkeys( 2494): Background concurrent mark compact GC freed 2318KB AllocSpace bytes, 26(1004KB) LOS objects, 49% free, 3263KB/6526KB, paused 168us,6.972ms total 259.313ms
+12-22 08:00:56.574 W/gle.android.gms( 1489): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.apk' with 1 weak references
+12-22 08:01:00.338 D/StrictMode( 3469): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+12-22 08:01:00.338 D/StrictMode( 3469): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+12-22 08:01:00.338 D/StrictMode( 3469): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-22 08:01:00.338 D/StrictMode( 3469): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-22 08:01:00.352 D/StrictMode( 3469): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+12-22 08:01:00.352 D/StrictMode( 3469): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+12-22 08:01:00.352 D/StrictMode( 3469): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-22 08:01:00.352 D/StrictMode( 3469): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-22 08:01:00.356 D/StrictMode( 3469): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+12-22 08:01:00.356 D/StrictMode( 3469): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+12-22 08:01:00.356 D/StrictMode( 3469): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-22 08:01:00.356 D/StrictMode( 3469): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-22 08:01:00.360 D/StrictMode( 3469): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+12-22 08:01:00.360 D/StrictMode( 3469): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+12-22 08:01:00.360 D/StrictMode( 3469): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-22 08:01:00.360 D/StrictMode( 3469): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-22 08:01:00.361 D/StrictMode( 3469): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+12-22 08:01:00.361 D/StrictMode( 3469): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+12-22 08:01:00.361 D/StrictMode( 3469): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-22 08:01:00.361 D/StrictMode( 3469): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-22 08:01:00.361 D/StrictMode( 3469): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+12-22 08:01:00.361 D/StrictMode( 3469): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+12-22 08:01:00.361 D/StrictMode( 3469): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-22 08:01:00.361 D/StrictMode( 3469): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-22 08:01:01.108 W/InteractionJankMonitor( 2494): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=app.frostkeys
+12-22 08:01:01.314 I/cr_CronetUrlRequestContext( 3469): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@f10f2fb
+12-22 08:01:01.770 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{6bb5b04 com.google.android.apps.messaging/10135} BLOCKED
+12-22 08:01:04.686 I/cr_CronetUrlRequestContext( 3469): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@aad856a
+12-22 08:01:06.288 I/chromium( 2494): [INFO:CONSOLE(148)] "Unrecognized feature: 'web-share'.", source: https://www.youtube.com/s/player/e03ac44d/www-widgetapi.vflset/www-widgetapi.js (148)
+12-22 08:01:06.561 I/chromium( 2494): [INFO:CONSOLE(164)] "Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('https://app.frostkeys').", source: https://www.youtube.com/s/player/e03ac44d/www-widgetapi.vflset/www-widgetapi.js (164)
+12-22 08:01:06.765 I/chromium( 2494): [INFO:CONSOLE(164)] "Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('https://app.frostkeys').", source: https://www.youtube.com/s/player/e03ac44d/www-widgetapi.vflset/www-widgetapi.js (164)
+12-22 08:01:13.420 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{2041a65 com.google.android.settings.intelligence/10140} BLOCKED
+12-22 08:01:13.702 I/cr_CronetUrlRequestContext( 1489): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@c4f82bb
+12-22 08:01:13.824 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{5bebde8 com.google.android.googlequicksearchbox/10144} BLOCKED
+12-22 08:01:13.824 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{983bc01 com.google.android.apps.messaging/10135} BLOCKED
+12-22 08:01:13.824 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{a258aa6 com.google.android.as/10136} BLOCKED
+12-22 08:01:13.824 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{49ecce7 com.google.android.settings.intelligence/10140} BLOCKED
+12-22 08:01:17.979 D/ActivityTaskManager(  578): Remove task fragment: deleteTaskFragment
+12-22 08:01:27.640 I/chromium( 2494): [INFO:CONSOLE(148)] "Unrecognized feature: 'web-share'.", source: https://www.youtube.com/s/player/e03ac44d/www-widgetapi.vflset/www-widgetapi.js (148)
+12-22 08:01:28.061 I/chromium( 2494): [INFO:CONSOLE(164)] "Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('https://app.frostkeys').", source: https://www.youtube.com/s/player/e03ac44d/www-widgetapi.vflset/www-widgetapi.js (164)
+12-22 08:01:28.223 I/chromium( 2494): [INFO:CONSOLE(164)] "Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('https://app.frostkeys').", source: https://www.youtube.com/s/player/e03ac44d/www-widgetapi.vflset/www-widgetapi.js (164)
+12-22 08:01:33.245 D/app.frostkeys( 2494): PlayerBase::PlayerBase()
+12-22 08:01:36.758 I/MediaFocusControl(  578): requestAudioFocus() from uid/pid 10209/2494 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@484decforg.chromium.content.browser.AudioFocusDelegate@b90205c callingPack=app.frostkeys req=1 flags=0x0 sdk=35
+12-22 08:01:38.924 D/app.frostkeys( 2494): PlayerBase::PlayerBase()
+12-22 08:01:39.686 E/FrameTracker( 2494): force finish cuj, time out: J<IME_INSETS_HIDE_ANIMATION::1@0@app.frostkeys>
+12-22 08:01:41.561 I/app.frostkeys( 2494): Background concurrent mark compact GC freed 1852KB AllocSpace bytes, 46(1608KB) LOS objects, 49% free, 3620KB/7240KB, paused 263us,708us total 303.617ms
+12-22 08:01:44.889 I/AppsFilter(  578): interaction: PackageSetting{a5db051 app.frostkeys.player/10210} -> PackageSetting{9725da4 com.google.android.as/10136} BLOCKED
+12-22 08:01:47.906 D/ActivityTaskManager(  578): Remove task fragment: deleteTaskFragment
+12-22 08:01:48.656 I/ActivityTaskManager(  578): Activity reported stop, but no longer stopping: ActivityRecord{9f3565c u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
+12-22 08:01:50.770 W/gle.android.gms( 1489): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Z5_g6xj9w2DYTxXqW0C2qg==/app.frostkeys-8ECjJiY6TJi8yTlllfYehw==/base.apk' with 1 weak references
+12-22 08:01:51.743 E/FrameTracker( 2494): force finish cuj, time out: J<IME_INSETS_HIDE_ANIMATION::1@0@app.frostkeys>
+12-22 08:01:54.785 I/app.frostkeys( 2494): Background concurrent mark compact GC freed 1660KB AllocSpace bytes, 73(1924KB) LOS objects, 49% free, 3716KB/7432KB, paused 334us,32.821ms total 269.424ms
+12-22 08:02:00.933 I/chromium( 2494): [INFO:CONSOLE(1)] "Failed to create WebGPU Context Provider", source:  (1)
+12-22 08:02:02.330 D/ActivityTaskManager(  578): Remove task fragment: deleteTaskFragment
+12-22 08:02:02.705 I/ActivityTaskManager(  578): Activity reported stop, but no longer stopping: ActivityRecord{9f3565c u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
+12-22 08:02:08.891 I/MediaFocusControl(  578): abandonAudioFocus() from uid/pid 10209/2494 clientId=android.media.AudioManager@484decforg.chromium.content.browser.AudioFocusDelegate@b90205c
+12-22 08:02:22.507 E/FrameTracker( 2494): force finish cuj, time out: J<IME_INSETS_SHOW_ANIMATION::0@0@app.frostkeys>
