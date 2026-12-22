@@ -28,5 +28,6 @@
                 <data android:mimeType="audio/*" />
             </intent-filter>
         </activity>
+        <activity android:name=".Hop" android:exported="false" android:theme="@style/Clear" />
     </application>
 </manifest>

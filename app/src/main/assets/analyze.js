@@ -20,9 +20,10 @@ function pcmFeatures(pcm, sr) {
   const g = fftPlan(4096); return { env, low, rms, dur: pcm.length / sr, lead: .01, pitch: t => pitchOf(g(pcm, Math.round(t * sr) - 512), 4096, sr) };
 }
 function normEnv(env, R = 150) { const F = env.length, o = new Float32Array(F); let run = 0, sq = 0, cnt = 0, lo = 0, hi = 0; for (let f = 0; f < F; f++) { while (hi < Math.min(F, f + R)) { run += env[hi]; sq += env[hi] ** 2; cnt++; hi++; } while (lo < f - R) { run -= env[lo]; sq -= env[lo] ** 2; cnt--; lo++; } const mean = run / cnt, sd = Math.sqrt(Math.max(0, sq / cnt - mean * mean)); o[f] = Math.max(0, (env[f] - mean) / (sd + .25)); } return o; }
-function tempoOf(o, prior = 0, from = 0, to = o.length) { // period in frames
-  const F = to - from, top = Math.min(F - 2, 110), ac = new Float32Array(top * 2 + 3); for (let l = 20; l < ac.length && l < F - 1; l++) { let s = 0; for (let f = from + l; f < to; f++) s += o[f] * o[f - l]; ac[l] = s / (F - l); }
-  let best = -1, P = 50; for (let l = 31; l <= top; l++) { const bpm = 6000 / l; let pr = Math.exp(-.5 * (Math.log2(bpm / 118) / .75) ** 2); if (prior) { const q = Math.log2(bpm / prior), k = Math.abs(q - Math.round(q)); pr = Math.exp(-.5 * (k / .025) ** 2) * (Math.round(q) === 0 ? 1 : .55); } const v = (ac[l] + .5 * Math.max(ac[2 * l] || 0, ac[2 * l - 1] || 0, ac[2 * l + 1] || 0)) * pr; if (v > best) { best = v; P = l; } }
+function tempoOf(o, prior = 0, from = 0, to = o.length) { // period in frames; a real beat also repeats at two beats and at the bar
+  const F = to - from, top = Math.min(F - 2, 110), ac = new Float32Array(top * 4 + 6); for (let l = 20; l < ac.length && l < F - 1; l++) { let s = 0; for (let f = from + l; f < to; f++) s += o[f] * o[f - l]; ac[l] = s / (F - l) * (F - l < 150 ? (F - l) / 150 : 1); }
+  const pk = (l, w) => { let m = 0; for (let k = -w; k <= w; k++) m = Math.max(m, ac[l + k] || 0); return m; };
+  let best = -1, P = 50; for (let l = 31; l <= top; l++) { const bpm = 6000 / l; let pr = Math.exp(-.5 * (Math.log2(bpm / 118) / .75) ** 2); if (prior) { const q = Math.log2(bpm / prior), k = Math.abs(q - Math.round(q)); pr = Math.exp(-.5 * (k / .025) ** 2) * (Math.round(q) === 0 ? 1 : .55); } const v = (ac[l] + .5 * pk(2 * l, 1) + .4 * pk(4 * l, 2)) * pr; if (v > best) { best = v; P = l; } }
   const a = ac[P - 1], b = ac[P], c = ac[P + 1], d = a - 2 * b + c; return d < 0 ? P + Math.max(-.5, Math.min(.5, .5 * (a - c) / d)) : P;
 }
 function trackBeats(o, P, dur) { // dynamic programming over the whole song; times in seconds
@@ -48,5 +49,5 @@ function buildSong(X, prior = 0) {
   }
   return { v: 2, bpm: Math.round(60 / T), dur: X.dur, lead: X.lead, beats: beats.map(b => Math.round(b * 1000) / 1000), charts };
 }
-const openChart = (an, name) => { const c = an.charts[name], rows = []; for (let i = 0; i < an.beats.length - 1; i++) for (let k = 0; k < c.R; k++) { const d = (an.beats[i + 1] - an.beats[i]) / c.R; rows.push({ t: an.beats[i] + d * k + an.lead, d }); } return { rows, notes: c.notes.map(n => ({ r: n[0], len: n[1], m: n[2], hold: !!n[3], lanes: n.slice(4), t: rows[n[0]].t })) }; };
+const openChart = (an, name) => { const c = an.charts[name], rows = []; for (let i = 0; i < an.beats.length - 1; i++) for (let k = 0; k < c.R; k++) { const d = (an.beats[i + 1] - an.beats[i]) / c.R; rows.push({ t: an.beats[i] + d * k + an.lead, d }); } return { rows, R: c.R, notes: c.notes.map(n => ({ r: n[0], len: n[1], m: n[2], hold: !!n[3], lanes: n.slice(4), t: rows[n[0]].t })) }; };
 if (typeof module !== 'undefined') Object.assign(globalThis, { fftPlan, bandEdges, pitchOf, pcmFeatures, normEnv, tempoOf, trackBeats, DIFF, perBeat, buildSong, openChart });

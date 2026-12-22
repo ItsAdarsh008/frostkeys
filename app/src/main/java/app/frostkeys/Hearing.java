@@ -23,6 +23,8 @@ final class Hearing extends Thread {
 
     volatile int rate = 44100;
     volatile String source = "starting";
+    /** Android may hand silence to apps in the background, so silence only counts while the game is showing. */
+    volatile boolean front = true;
     private volatile boolean on = true;
     private final AudioManager am;
     private final ArrayDeque<byte[]> frames = new ArrayDeque<>();
@@ -93,7 +95,7 @@ final class Hearing extends Thread {
                 if (v.getWaveForm(w) != Visualizer.SUCCESS) return false;
                 int peak = 0;
                 for (byte b : w) peak = Math.max(peak, Math.abs((b & 0xff) - 128));
-                if (peak > 0) heard = t;
+                if (peak > 0 || !front) heard = t;
                 if (peak > 24) loudAt = t;
                 if (!boosted && peak > 0 && t - loudAt > 1500) { // very low volume: let the system scale it up
                     v.setScalingMode(Visualizer.SCALING_MODE_NORMALIZED);

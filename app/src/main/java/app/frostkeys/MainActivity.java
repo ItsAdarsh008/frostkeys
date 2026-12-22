@@ -3,7 +3,6 @@ package app.frostkeys;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.app.SearchManager;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
@@ -13,10 +12,11 @@ import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
-import android.provider.MediaStore;
 import android.provider.OpenableColumns;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -54,7 +54,6 @@ import java.util.concurrent.Executors;
 public class MainActivity extends Activity {
     static final String ORIGIN = "https://app.frostkeys/";
     private static final int PICK = 7, MIC = 9;
-    private static final String SPOTIFY = "com.spotify.music";
     /** The only hosts the app fetches from. */
     private static final String[] HOSTS = {"open.spotify.com", "spotify.link", "spotify.app.link", "www.youtube.com",
             "itunes.apple.com", "api.deezer.com", "api.song.link", ".itunes.apple.com", ".mzstatic.com", ".dzcdn.net",
@@ -68,6 +67,8 @@ public class MainActivity extends Activity {
     private String shared = "";
     private int pickId, micId;
     private boolean pickImage, selfTest;
+    private volatile boolean front;
+    private volatile long musicAt;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -124,6 +125,8 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
+        front = false;
+        if (hearing != null) hearing.front = false;
         js("window.__hide&&__hide()");
         super.onPause();
     }
@@ -131,6 +134,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        front = true;
+        if (hearing != null) hearing.front = true;
         js("window.__show&&__show()");
     }
 
@@ -271,6 +276,7 @@ public class MainActivity extends Activity {
         Hearing h = hearing;
         if (on && h == null) {
             hearing = new Hearing(getSystemService(AudioManager.class));
+            hearing.front = front;
             hearing.start();
         } else if (!on && h != null) {
             hearing = null;
@@ -286,13 +292,28 @@ public class MainActivity extends Activity {
         am.dispatchMediaKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_UP, code, 0));
     }
 
-    private boolean launch(Intent i) {
-        try {
-            startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-            return true;
-        } catch (RuntimeException e) {
-            return false;
-        }
+    /** Waits for the music app to start playing, then brings the game back to the front. */
+    private void returnWhenPlaying() {
+        final AudioManager am = getSystemService(AudioManager.class);
+        final Handler h = new Handler(Looper.getMainLooper());
+        final long start = SystemClock.uptimeMillis();
+        final boolean wasPlaying = am.isMusicActive();
+        musicAt = 0;
+        h.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                long t = SystemClock.uptimeMillis();
+                if (t - start > 60000 || isDestroyed()) return;
+                boolean playing = am.isMusicActive() && (!wasPlaying || t - start > 1600);
+                if (playing && musicAt == 0) musicAt = t;
+                if (!playing) musicAt = 0;
+                if (playing && t - musicAt > 450) { // allowed for ten seconds after Hop closes; later the player comes back by hand
+                    if (!front && t - start < 9500) startActivity(new Intent(MainActivity.this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    return;
+                }
+                h.postDelayed(this, 120);
+            }
+        }, 300);
     }
 
     private static HttpURLConnection open(String url) throws IOException {
@@ -429,23 +450,24 @@ public class MainActivity extends Activity {
             press(what.equals("pause") ? KeyEvent.KEYCODE_MEDIA_PAUSE : what.equals("restart") ? KeyEvent.KEYCODE_MEDIA_PREVIOUS : KeyEvent.KEYCODE_MEDIA_PLAY);
         }
 
-        /** Asks Spotify to play a song straight away, or falls back to opening the song's page. */
+        /** Asks Spotify to play a song straight away, or opens the song's page if Spotify isn't there. */
         @JavascriptInterface
         public void openMusic(String title, String artist, String track) {
             runOnUiThread(() -> {
-                boolean has = getPackageManager().getLaunchIntentForPackage(SPOTIFY) != null;
-                if (has && !title.isEmpty()) {
-                    Intent i = new Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH).setPackage(SPOTIFY);
-                    i.putExtra(MediaStore.EXTRA_MEDIA_FOCUS, "vnd.android.cursor.item/audio");
-                    i.putExtra(MediaStore.EXTRA_MEDIA_TITLE, title);
-                    i.putExtra(MediaStore.EXTRA_MEDIA_ARTIST, artist);
-                    i.putExtra(SearchManager.QUERY, title + " " + artist);
-                    if (launch(i)) return;
+                boolean has = getPackageManager().getLaunchIntentForPackage(Hop.SPOTIFY) != null;
+                if (!has && track.isEmpty()) {
+                    js("toast('Spotify isn’t installed')");
+                    return;
                 }
-                if (!track.isEmpty() && launch(new Intent(Intent.ACTION_VIEW, Uri.parse("https://open.spotify.com/track/" + clean(track))))) return;
-                Intent i = getPackageManager().getLaunchIntentForPackage(SPOTIFY);
-                if (i == null || !launch(i)) js("toast('Spotify isn’t installed')");
+                startActivity(new Intent(MainActivity.this, Hop.class).putExtra("title", has ? title : "").putExtra("artist", artist).putExtra("track", clean(track)));
+                returnWhenPlaying();
             });
+        }
+
+        /** Milliseconds since the music app we opened started playing. */
+        @JavascriptInterface
+        public int playedFor() {
+            return musicAt == 0 ? 0 : (int) (SystemClock.uptimeMillis() - musicAt);
         }
 
         @JavascriptInterface

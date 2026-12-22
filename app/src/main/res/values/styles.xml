@@ -4,4 +4,7 @@
         <item name="android:windowBackground">@color/sky</item>
         <item name="android:colorAccent">#FFB9D2</item>
     </style>
+    <style name="Clear" parent="@android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
 </resources>
