@@ -27,6 +27,9 @@ final class Hearing extends Thread {
     /** Android may hand silence to apps in the background, so silence only counts while the game is showing. */
     volatile boolean front = true;
     private volatile boolean on = true;
+    private boolean works, boosted, broken;
+    /** Set once the beat is found. From then on the game makes sounds of its own, so what the output plays proves nothing. */
+    volatile boolean settled;
     private final AudioManager am;
     private final ArrayDeque<byte[]> frames = new ArrayDeque<>();
     private final ArrayDeque<Long> times = new ArrayDeque<>();
@@ -73,31 +76,60 @@ final class Hearing extends Thread {
     @Override
     public void run() {
         Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO);
-        if (on && !output()) microphone();
-        source = "off";
+        Visualizer v = open();
+        try {
+            while (on) { // the microphone only fills in: if the song then turns out to be audible in the phone's output, that is used again
+                if (v != null && !broken && output(v)) break;
+                if (on) microphone(broken ? null : v);
+            }
+        } finally {
+            if (v != null) {
+                try {
+                    v.setEnabled(false);
+                } catch (RuntimeException ignored) {
+                }
+                v.release();
+            }
+            source = "off";
+        }
     }
 
-    /** Reads the output mix. Returns false if it can't hear anything although music is playing. */
-    private boolean output() {
+    private Visualizer open() {
         Visualizer v = null;
         try {
             v = new Visualizer(0);
             v.setEnabled(false);
             v.setCaptureSize(N);
             v.setScalingMode(Visualizer.SCALING_MODE_AS_PLAYED);
-            if (v.setEnabled(true) != Visualizer.SUCCESS) return false;
+            if (v.setEnabled(true) == Visualizer.SUCCESS) return v;
+        } catch (RuntimeException ignored) {
+        }
+        if (v != null) v.release();
+        return null;
+    }
+
+    private static int peak(byte[] w) {
+        int p = 0;
+        for (byte b : w) p = Math.max(p, Math.abs((b & 0xff) - 128));
+        return p;
+    }
+
+    /** Reads the output mix until told to stop (true), or until it stays silent although music is playing (false). */
+    private boolean output(Visualizer v) {
+        try {
             if (v.getSamplingRate() > 0) rate = v.getSamplingRate() / 1000;
             source = "output";
             byte[] w = new byte[N], last = new byte[N], none = new byte[N];
             Arrays.fill(none, (byte) 128);
             long heard = SystemClock.uptimeMillis(), loudAt = heard;
-            boolean boosted = false, works = false;
             int same = 0;
             while (on) {
                 long t = SystemClock.uptimeMillis();
-                if (v.getWaveForm(w) != Visualizer.SUCCESS) return false;
-                int peak = 0;
-                for (byte b : w) peak = Math.max(peak, Math.abs((b & 0xff) - 128));
+                if (v.getWaveForm(w) != Visualizer.SUCCESS) {
+                    broken = true;
+                    return false;
+                }
+                int peak = peak(w);
                 same = Arrays.equals(w, last) ? same + 1 : 0; // a stopped player leaves its last sound in the buffer
                 System.arraycopy(w, 0, last, 0, N);
                 if (same > 2) peak = 0;
@@ -109,26 +141,21 @@ final class Hearing extends Thread {
                     boosted = true;
                 }
                 push(peak > 0 ? w : none, t);
-                if (!works && t - heard > 1800 && am.isMusicActive()) return false;
+                if (!works && t - heard > 2500 && am.isMusicActive()) return false;
                 nap(13);
             }
             return true;
         } catch (RuntimeException e) {
+            broken = true;
             return false;
-        } finally {
-            if (v != null) {
-                try {
-                    v.setEnabled(false);
-                } catch (RuntimeException ignored) {
-                }
-                v.release();
-            }
         }
     }
 
     @SuppressLint("MissingPermission") // asked for before listening starts
-    private void microphone() {
+    private void microphone(Visualizer v) {
         final int sr = 44100, step = 735;
+        byte[] out = new byte[N], before = new byte[N];
+        int turn = 0;
         AudioRecord r = null;
         try {
             int min = AudioRecord.getMinBufferSize(sr, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
@@ -145,6 +172,10 @@ final class Hearing extends Thread {
             byte[] w = new byte[N];
             float level = 600;
             while (on) {
+                if (v != null && !settled && ++turn % 8 == 0 && v.getWaveForm(out) == Visualizer.SUCCESS) {
+                    if (peak(out) > 0 && !Arrays.equals(out, before)) return;
+                    System.arraycopy(out, 0, before, 0, N);
+                }
                 int n = r.read(in, 0, step);
                 if (n <= 0) {
                     nap(20);
@@ -161,6 +192,7 @@ final class Hearing extends Thread {
             }
         } catch (RuntimeException e) {
             source = "silent";
+            nap(500);
         } finally {
             if (r != null) {
                 try {
