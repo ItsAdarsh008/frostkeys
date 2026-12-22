@@ -46,16 +46,16 @@ async function play(s = cur) {
   });
 }
 async function liveSource(s, alive) {
-  if (!N) throw new Error('Works in the installed app'); if (await call('mic') !== 'yes') throw new Error('Allow the microphone so Frostkeys can hear the song'); alive(); const via = s.along ? 'any' : s.yt && (s.via === 'yt' || !s.sp) ? 'yt' : 'sp', top = via === 'yt' ? Math.round(innerWidth * 9 / 16) + insetTop : 0; if (via === 'yt') N.yt(s.yt, insetTop); let hint = 0, act = true, ta = 0;
-  const poll = fn => { const d = N.hear(); if (!d) return; const n = performance.now() / 1000; if (n - ta > .4) { ta = n; act = via === 'yt' ? ytState === 1 : N.active(); } const L = 1026, hz = N.rate(); for (let i = 0; i + L <= d.length; i += L) { const age = d.charCodeAt(i) | d.charCodeAt(i + 1) << 8; fn(act ? k => d.charCodeAt(i + 2 + k) : () => 128, n - age / 1000 - 512 / (hz || 44100), hz); } };
+  if (!N) throw new Error('Works in the installed app'); if (await call('mic') !== 'yes') throw new Error('Allow the microphone so Frostkeys can hear the song'); alive(); const via = s.along ? 'any' : s.yt && (s.via === 'yt' || !s.sp) ? 'yt' : 'sp', top = via === 'yt' ? Math.round(innerWidth * 9 / 16) + insetTop : 0; if (via === 'yt') N.yt(s.yt, insetTop); let hint = 0;
+  const poll = fn => { const d = N.hear(); if (!d) return; const n = performance.now() / 1000, act = via !== 'yt' || ytState === 1; const L = 1026, hz = N.rate(); for (let i = 0; i + L <= d.length; i += L) { const age = d.charCodeAt(i) | d.charCodeAt(i + 1) << 8; fn(act ? k => d.charCodeAt(i + 2 + k) : () => 128, n - age / 1000 - 512 / (hz || 44100), hz); } };
   const wait = t => { const need = t > 3.2 && src.ear.t0 === null; if (need && !hint) { hint = 1; $('#ht').textContent = via === 'yt' ? 'Press play on the video' : via === 'sp' ? 'Press play in Spotify' : 'No music playing'; $('#hb').textContent = via === 'yt' ? '' : 'Open Spotify'; $('#hb').style.display = via === 'yt' ? 'none' : ''; show('hint'); } else if (!need && hint) { hint = 0; show('hint', false); } };
   let known = null; const mem = s.along ? null : kv.get('ear-' + s.id, null); if (mem) try { const X = unpackEar(mem); known = { X, an: buildSong(X, s.bpm || 0) }; if (known.an.charts[settings.diff].notes.length < 20) known = null; } catch (e) { }
-  const src = LiveSource({ known, prior: s.bpm || 0, dur: s.dur || 0, diff: settings.diff, poll, wait, locked: () => { hint = 0; show('hint', false); }, skip: () => src.hop ? clamp(N.playedFor() / 1000, 0, 60) : 0, begin() {
+  const src = LiveSource({ heard: () => ctx.resume(), known, prior: s.bpm || 0, dur: s.dur || 0, diff: settings.diff, poll, wait, locked: () => { hint = 0; show('hint', false); }, skip: () => src.hop ? clamp(N.playedFor() / 1000, 0, 60) : 0, begin() {
       const t = performance.now(); N.listen(true); if (via === 'yt') return N.ytPlay(true); if (src.ear.t0 !== null) return N.media('play'); if (via === 'any') return N.active() ? 0 : N.media('play');
       if (N.active() && fresh.id === s.id && t - fresh.at < 24e4) N.media('restart'); // just shared, so it is the song that is on
       else if (spot.id === s.id && t - spot.at < 9e5) { if (spot.pos > 4) N.media('restart'); setTimeout(() => N.media('play'), 220); } // another go: Spotify still has it
       else { src.sent = src.hop = t; N.openMusic(s.title, s.artist, s.sp || ''); }
-    }, stop() { if (via === 'yt') N.ytPlay(false); else N.media('pause'); if (via === 'sp') spot = { id: s.id, at: performance.now(), pos: src.pos }; }, end(ear) { if (!s.along && ear.n > 4500 && (!mem || ear.n > mem.n * 2.15)) kv.set('ear-' + s.id, packEar(ear)); N.listen(false); if (via === 'yt') N.yt('', 0); show('hint', false); } }); src.via = via; return [src, top];
+    }, stop() { if (via === 'yt') N.ytPlay(false); else N.media('pause'); if (via === 'sp') spot = { id: s.id, at: performance.now(), pos: src.pos }; }, end(ear) { if (!s.along && ear.n > 4500 && (!mem || ear.n > mem.n * 2.15)) kv.set('ear-' + s.id, packEar(ear)); N.listen(false); if (via === 'yt') N.yt('', 0); show('hint', false); } }); src.via = via; ctx.suspend(); return [src, top];
 }
 let fresh = { id: '', at: 0 }, spot = { id: '', at: 0, pos: 0 }, ytState = -1; window.__yt = state => { ytState = state; if (state <= -1000) { leave(); toast(cur && cur.sp ? 'That video can’t play here. Switch to Spotify.' : 'That video can’t play outside YouTube'); } };
 // ---- in-game display
@@ -83,5 +83,5 @@ async function boot() {
   Stage.init(); renderList(); segs(); Game.start(); const load = async k => { const im = new Image(); im.src = assetUrl(`bg/${k}.${k === 'mask' ? 'webp' : 'jpg'}`); await im.decode(); Stage.setImage(k, im); }; const first = Math.round(settings.sky >= 0 ? settings.sky : clockTod()) % 5;
   await Promise.all(['mask', 'gl', 'gp', 'k' + first].map(load)); document.body.classList.add('in'); if (settings.photo && N) usePhoto('/media/photo').catch(() => { settings.photo = false; }); for (const k of ['k0', 'k1', 'k2', 'k3', 'k4']) if (k !== 'k' + first) await load(k); loadPiano();
 }
-window.__selftest = () => { if (window.__testing) return; window.__testing = 1; const e = el('script'); e.src = 'selftest.js'; document.body.append(e); };
+window.__selftest = () => { const e = el('script'); e.src = 'selftest.js'; document.body.append(e); };
 boot(); setTimeout(() => window.__share(), 60); if (N && N.selftest()) __selftest();

@@ -40,9 +40,9 @@ final class Video {
         String origin = MainActivity.ORIGIN.substring(0, MainActivity.ORIGIN.length() - 1);
         view.loadDataWithBaseURL(MainActivity.ORIGIN + "video", "<!doctype html><meta name=viewport content='width=device-width,initial-scale=1'>"
                 + "<meta name=referrer content=strict-origin-when-cross-origin><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style>"
-                + "<div id=p></div><script>var P;function onYouTubeIframeAPIReady(){P=new YT.Player('p',{width:'100%',height:'100%',videoId:'" + id + "',playerVars:{playsinline:1,rel:0,origin:'" + origin + "'},"
-                + "events:{onReady:function(){Y.state(100,0,P.getDuration())},onStateChange:function(e){Y.state(e.data,P.getCurrentTime(),P.getDuration())},onError:function(e){Y.state(-1000-e.data,0,0)}}})}"
-                + "function go(on){try{on?P.playVideo():P.pauseVideo()}catch(e){}}</script><script src='https://www.youtube.com/iframe_api'></script>", "text/html", "utf-8", null);
+                + "<div id=p></div><script>var P,want=false;function onYouTubeIframeAPIReady(){P=new YT.Player('p',{width:'100%',height:'100%',videoId:'" + id + "',playerVars:{playsinline:1,rel:0,origin:'" + origin + "'},"
+                + "events:{onReady:function(){Y.state(100,0,P.getDuration());if(want)P.playVideo()},onStateChange:function(e){Y.state(e.data,P.getCurrentTime(),P.getDuration())},onError:function(e){Y.state(-1000-e.data,0,0)}}})}"
+                + "function go(on){want=on;try{on?P.playVideo():P.pauseVideo()}catch(e){}}</script><script src='https://www.youtube.com/iframe_api'></script>", "text/html", "utf-8", null);
     }
 
     void play(boolean on) {

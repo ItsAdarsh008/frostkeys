@@ -98,10 +98,15 @@ precision highp float;in vec2 p;flat in vec4 S,C;out vec4 o;void main(){float a=
   }
   const MAXI = 512, data = new Float32Array(MAXI * 12); let ni = 0; const imgs = {};
   function up(k) { gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); if (T[k]) gl.deleteTexture(T[k]); T[k] = tex(imgs[k]); }
-  function setImage(k, im) { imgs[k] = im; if (gl && !gl.isContextLost()) up(k); ready = !!(imgs.mask && ['k0', 'k1', 'k2', 'k3', 'k4'].some(n => imgs[n])); }
+  function setImage(k, im) { quietTill = performance.now() + 1500; imgs[k] = im; if (gl && !gl.isContextLost()) up(k); ready = !!(imgs.mask && ['k0', 'k1', 'k2', 'k3', 'k4'].some(n => imgs[n])); }
+  const CAP = [[3, 2.25], [2, 1.6], [1.5, 1.1], [1, .8], [.75, .5]]; let q = 0, win = null, low = 0, was = 0, settled = false, quietTill = 0;
+  function pace() { // frames a second, a window at a time
+    const n = performance.now(); if (settled || n < quietTill) { win = null; return; } if (!win || n - win.p > 2500) { win = { t: n, p: n, k: 0 }; return; } win.p = n; win.k++; if (n - win.t < 1300 || win.k < 3) return; const fps = win.k * 1000 / (n - win.t); win = null;
+    if (was) { if (fps < was * 1.12) { q--; settled = true; } was = 0; quietTill = n + 900; if (settled) { size(); return; } } if (fps >= 40) { low = 0; return; } if (++low < 2) return; low = 0; if (q < CAP.length - 1) { was = fps; q++; quietTill = n + 700; size(); }
+  }
   function size() {
-    const w = innerWidth, h = innerHeight, d = Math.min(window.devicePixelRatio || 1, 3); if (!w || !h || !gl) return; if (w === W && h === H && d === D && F.bg) return; W = w; H = h; D = d; cv.width = Math.round(w * d); cv.height = Math.round(h * d);
-    const s = Math.min(d, 2.25); ['bg', 'b1', 'b2', 'b3', 'b4', 'au'].forEach(k => free(F[k])); F.bg = fbo(Math.round(w * s), Math.round(h * s)); F.b1 = fbo(Math.round(w * .5), Math.round(h * .5)); F.b2 = fbo(Math.round(w * .25), Math.round(h * .25)); F.b3 = fbo(F.b2.w, F.b2.h); F.b4 = fbo(F.b2.w, F.b2.h); F.au = fbo(200, 230);
+    const w = innerWidth, h = innerHeight, d = Math.min(window.devicePixelRatio || 1, CAP[q][0]); if (!w || !h || !gl) return; if (w === W && h === H && d === D && F.bg) return; W = w; H = h; D = d; cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+    const s = Math.min(d, CAP[q][1]); ['bg', 'b1', 'b2', 'b3', 'b4', 'au'].forEach(k => free(F[k])); F.bg = fbo(Math.round(w * s), Math.round(h * s)); F.b1 = fbo(Math.round(w * .5), Math.round(h * .5)); F.b2 = fbo(Math.round(w * .25), Math.round(h * .25)); F.b3 = fbo(F.b2.w, F.b2.h); F.b4 = fbo(F.b2.w, F.b2.h); F.au = fbo(200, 230);
   }
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; }); cv.addEventListener('webglcontextrestored', () => { lost = false; init(); });
   const bind = (u, unit, t) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u, unit); };
@@ -112,7 +117,7 @@ precision highp float;in vec2 p;flat in vec4 S,C;out vec4 o;void main(){float a=
   let auFrame = 0, odd = 0, prevT = 0, avg = 16;
   // s: {t, tod 0..4, lant, petal, tilt:[x,y], dof, veil, lanes, top, lit[4], flash, shoot, sh, tiles(fn), parts(fn), ink, night}
   function draw(s) {
-    if (!gl || lost || gl.isContextLost() || !ready || !F.bg) return; gl.disable(gl.BLEND); gl.bindVertexArray(quad); const cus = custom && T.custom;
+    if (!gl || lost || gl.isContextLost() || !ready || !F.bg) return; pace(); gl.disable(gl.BLEND); gl.bindVertexArray(quad); const cus = custom && T.custom;
     const i0 = clamp(Math.floor(s.tod), 0, 4), ab = s.tod - i0, stars = cus ? 0 : sstep(.75, 1.7, s.tod) * (1 - sstep(2.35, 3.05, s.tod)), aur = cus ? 0 : sstep(1.25, 2, s.tod) * (1 - sstep(2.15, 2.95, s.tod));
     if (aur > .01 && (auFrame++ & 1) === 0) { target(F.au); gl.useProgram(P.aur.p); gl.uniform1f(P.aur.u.t, s.t); gl.uniform1f(P.aur.u.pw, 1 + s.petal * .35); gl.uniform2f(P.aur.u.ext, .72, .76); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
     avg += ((s.t - prevT) * 1000 - avg) * .05; prevT = s.t; odd ^= 1; const skip = avg < 11 && odd; if (!skip) { const u = P.bg.u; target(F.bg); gl.useProgram(P.bg.p); const im = cus ? imgs.custom : null, ar = im ? im.width / im.height : 1080 / 2340, sa = W / H, zoom = 1.035; let cx = 1, cy = 1; if (sa < ar) cx = sa / ar; else cy = ar / sa; cx /= zoom; cy /= zoom;
@@ -125,5 +130,5 @@ precision highp float;in vec2 p;flat in vec4 S,C;out vec4 o;void main(){float a=
     s.tiles(push); if (ni) { const u = P.tile.u; gl.useProgram(P.tile.p); bind(u.A, 0, F.bg.t); bind(u.B, 1, F.b4.t); gl.uniform2f(u.res, W, H); gl.uniform2f(u.sheen, s.tilt[0], s.tilt[1]); gl.uniform1f(u.t, s.t); gl.uniform1f(u.night, s.night); gl.uniform1f(u.unit, s.unit || 150); gl.uniform3f(u.ink, ...s.ink); flush(P.tile); }
     s.parts(push); if (ni) { gl.useProgram(P.part.p); gl.uniform2f(P.part.u.res, W, H); flush(P.part); } gl.disable(gl.SCISSOR_TEST);
   }
-  return { init, setImage, size, draw, get w() { return W; }, get h() { return H; }, get ok() { return ready && !!gl; }, custom(on) { custom = on; }, drop(k) { delete imgs[k]; if (T[k]) { gl.deleteTexture(T[k]); delete T[k]; } } };
+  return { init, setImage, size, draw, get w() { return W; }, get h() { return H; }, get ok() { return ready && !!gl; }, get q() { return q; }, set q(v) { q = clamp(v, 0, CAP.length - 1); settled = true; size(); }, custom(on) { custom = on; }, drop(k) { delete imgs[k]; if (T[k]) { gl.deleteTexture(T[k]); delete T[k]; } } };
 })();

@@ -8,6 +8,9 @@
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <queries>
         <package android:name="com.spotify.music" />
+        <intent>
+            <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+        </intent>
     </queries>
     <application android:label="Frostkeys" android:icon="@mipmap/ic_launcher" android:theme="@style/App"
         android:allowBackup="true" android:enableOnBackInvokedCallback="true" android:usesCleartextTraffic="false" android:appCategory="game">

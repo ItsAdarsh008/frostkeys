@@ -17,6 +17,7 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.provider.MediaStore;
 import android.provider.OpenableColumns;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -66,7 +67,8 @@ public class MainActivity extends Activity {
     private volatile Hearing hearing;
     private String shared = "";
     private int pickId, micId;
-    private boolean pickImage, selfTest;
+    private boolean pickImage;
+    private volatile String selfTest = "";
     private volatile boolean front;
     private volatile long musicAt;
 
@@ -163,8 +165,8 @@ public class MainActivity extends Activity {
     /** Song links arrive as shared text, audio files as a shared stream. */
     @SuppressWarnings("deprecation")
     private void take(Intent i) {
-        if (i != null && i.getBooleanExtra("selftest", false)) {
-            selfTest = true;
+        if (i != null && i.hasExtra("selftest")) {
+            selfTest = String.valueOf(i.getStringExtra("selftest"));
             js("window.__selftest&&__selftest()");
         }
         if (i == null || !Intent.ACTION_SEND.equals(i.getAction())) return;
@@ -410,9 +412,10 @@ public class MainActivity extends Activity {
             }
         }
 
-        /** True when started by the build's automated device test. */
+        /** Which part of the build's automated device test to run; empty in normal use. */
         @JavascriptInterface
-        public boolean selftest() {
+        public String selftest() {
+            if (!selfTest.isEmpty()) android.util.Log.i("SELFTEST", "uptime=" + SystemClock.uptimeMillis());
             return selfTest;
         }
 
@@ -454,7 +457,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void openMusic(String title, String artist, String track) {
             runOnUiThread(() -> {
-                boolean has = getPackageManager().getLaunchIntentForPackage(Hop.SPOTIFY) != null;
+                PackageManager pm = getPackageManager();
+                boolean has = pm.getLaunchIntentForPackage(Hop.SPOTIFY) != null || pm.resolveActivity(new Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH), 0) != null;
                 if (!has && track.isEmpty()) {
                     js("toast('Spotify isn’t installed')");
                     return;

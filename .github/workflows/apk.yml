@@ -26,10 +26,11 @@ jobs:
           $T/apksigner verify --verbose --print-certs out/Frostkeys.apk 2>&1 | tee out/signature.txt
           $T/zipalign -c -P 16 -v 4 out/Frostkeys.apk > out/align.txt 2>&1 || true
           $T/aapt2 dump badging out/Frostkeys.apk > out/badging.txt
+          CI_PLAYER=1 gradle --no-daemon -q :player:assembleDebug
       - name: Build
         if: github.ref == 'refs/heads/main'
         run: |
-          gradle --no-daemon -q :app:assembleRelease
+          CI_PLAYER=1 gradle --no-daemon -q :app:assembleRelease :player:assembleDebug
           mkdir -p out && cp app/build/outputs/apk/release/app-release.apk out/Frostkeys.apk
           $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)/apksigner verify --verbose --print-certs out/Frostkeys.apk | tee out/signature.txt
           $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)/aapt2 dump badging out/Frostkeys.apk > out/badging.txt
@@ -46,6 +47,7 @@ jobs:
           arch: x86_64
           profile: pixel_7
           ram-size: 4096M
+          cores: 4
           heap-size: 1024M
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none

@@ -2,3 +2,4 @@ pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal()
 dependencyResolutionManagement { repositories { google(); mavenCentral() } }
 rootProject.name = 'Frostkeys'
 include ':app'
+if (System.getenv('CI_PLAYER')) { include ':player'; project(':player').projectDir = file('ci/player') } // a stand-in music app, for the device test only

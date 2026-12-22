@@ -11,6 +11,7 @@ import android.os.SystemClock;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
+import java.util.Arrays;
 
 /**
  * Hears the music that is playing so the game can follow its beat. Prefers the phone's own output (works with
@@ -19,7 +20,7 @@ import java.util.ArrayDeque;
  */
 final class Hearing extends Thread {
     private static final int N = 1024;
-    private static final int KEEP = 45;
+    private static final int KEEP = 130;
 
     volatile int rate = 44100;
     volatile String source = "starting";
@@ -87,22 +88,28 @@ final class Hearing extends Thread {
             if (v.setEnabled(true) != Visualizer.SUCCESS) return false;
             if (v.getSamplingRate() > 0) rate = v.getSamplingRate() / 1000;
             source = "output";
-            byte[] w = new byte[N];
+            byte[] w = new byte[N], last = new byte[N], none = new byte[N];
+            Arrays.fill(none, (byte) 128);
             long heard = SystemClock.uptimeMillis(), loudAt = heard;
-            boolean boosted = false;
+            boolean boosted = false, works = false;
+            int same = 0;
             while (on) {
                 long t = SystemClock.uptimeMillis();
                 if (v.getWaveForm(w) != Visualizer.SUCCESS) return false;
                 int peak = 0;
                 for (byte b : w) peak = Math.max(peak, Math.abs((b & 0xff) - 128));
+                same = Arrays.equals(w, last) ? same + 1 : 0; // a stopped player leaves its last sound in the buffer
+                System.arraycopy(w, 0, last, 0, N);
+                if (same > 2) peak = 0;
+                if (peak > 0) works = true;
                 if (peak > 0 || !front) heard = t;
                 if (peak > 24) loudAt = t;
                 if (!boosted && peak > 0 && t - loudAt > 1500) { // very low volume: let the system scale it up
                     v.setScalingMode(Visualizer.SCALING_MODE_NORMALIZED);
                     boosted = true;
                 }
-                push(w, t);
-                if (t - heard > 1800 && am.isMusicActive()) return false;
+                push(peak > 0 ? w : none, t);
+                if (!works && t - heard > 1800 && am.isMusicActive()) return false;
                 nap(13);
             }
             return true;

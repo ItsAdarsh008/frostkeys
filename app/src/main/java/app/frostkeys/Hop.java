@@ -8,7 +8,7 @@ import android.os.Bundle;
 import android.provider.MediaStore;
 
 /**
- * Passes a song to Spotify and closes. Because this app has just had an activity open and close, Android lets the
+ * Passes a song to Spotify, or to another music app if Spotify isn't there, and closes. Because this app has just had an activity open and close, Android lets the
  * game return to the front by itself once the music has started.
  */
 public class Hop extends Activity {
@@ -21,7 +21,8 @@ public class Hop extends Activity {
         String title = text(in, "title"), artist = text(in, "artist"), track = text(in, "track");
         boolean sent = false;
         if (!title.isEmpty()) {
-            Intent i = new Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH).setPackage(SPOTIFY);
+            Intent i = new Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH);
+            if (getPackageManager().getLaunchIntentForPackage(SPOTIFY) != null) i.setPackage(SPOTIFY);
             i.putExtra(MediaStore.EXTRA_MEDIA_FOCUS, "vnd.android.cursor.item/audio");
             i.putExtra(MediaStore.EXTRA_MEDIA_TITLE, title);
             i.putExtra(MediaStore.EXTRA_MEDIA_ARTIST, artist);
