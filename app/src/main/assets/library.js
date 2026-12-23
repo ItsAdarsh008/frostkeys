@@ -6,9 +6,11 @@ const getUrl = async u => JSON.parse(await call('get', u)), getJson = async u =>
 async function asset(p) { if (window.__inline) return Uint8Array.from(atob(window.__inline[p]), c => c.charCodeAt(0)).buffer; const r = await fetch(p); if (!r.ok) throw new Error(p); return r.arrayBuffer(); }
 const assetUrl = p => window.__inline ? `data:${p.endsWith('webp') ? 'image/webp' : 'image/jpeg'};base64,${window.__inline[p]}` : p;
 const kv = { get(k, d) { try { const v = N ? N.kvGet(k) : localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { const s = JSON.stringify(v); N ? N.kvPut(k, s) : localStorage.setItem(k, s); } catch (e) { } }, del(k) { try { N ? N.kvDel(k) : localStorage.removeItem(k); } catch (e) { } } };
-const settings = Object.assign({ relax: false, piano: true, vibrate: true, tilt: true, lyrics: true, offset: 0, offs: {}, pno: {}, line: false, diff: 'normal', sky: -1, photo: false }, kv.get('settings2', {}));
+const settings = Object.assign({ relax: false, piano: true, vibrate: true, tilt: true, lyrics: true, offset: 0, offs: {}, pno: {}, line: true, diff: 'normal', sky: -1, photo: false }, kv.get('settings2', {}));
+if (!settings.ln) { settings.ln = 1; settings.line = true; } // the line is on from 3.1, also where an older version had saved it as off
 const buzz = ms => { if (settings.vibrate && N) N.buzz(ms); };
 let songs = kv.get('songs2', []).map(s => { if (s.live && s.bv !== 2) { s.bpm = 0; s.bv = 2; } return s; }), best = kv.get('best2', {});
+for (const b of Object.values(best)) for (const o of Object.values(b)) o.score = Math.round(o.score);
 const saveSongs = () => kv.set('songs2', songs.map(({ mem, ...s }) => s));
 const norm = s => (s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const bare = s => (s || '').replace(/[([][^)\]]*(official|video|audio|lyric|visuali[sz]er|remaster|hd|4k|mv|m\/v|explicit|clean|feat\.?|ft\.?|with|prod)[^)\]]*[)\]]/gi, ' ').replace(/\s[-|]\s*(official|lyric|remaster|visuali|\d{4} remaster).*$/i, ' ').replace(/\b(feat\.?|ft\.)\s.*$/i, ' ').replace(/\b(official (music )?(video|audio)|lyrics?( video)?)\b/gi, ' ').replace(/["“”]/g, ' ').replace(/\s+/g, ' ').trim();
