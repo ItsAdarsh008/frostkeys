@@ -66,7 +66,7 @@ function onBeat(beats, env, lead) {
   const st = new Uint8Array(blocks.length); let s = c.indexOf(Math.max(...c)); for (let i = blocks.length - 1; i >= 0; i--) { st[i] = s; s = back[i][s]; } if (!st.some(x => x)) return beats;
   const o = []; for (let i = 0; i < n; i++) { const h = st[Math.floor(i / B)], t = beats[i] + (beats[i + 1] - beats[i]) * h / 4; if (!o.length || t - o[o.length - 1] > (beats[i + 1] - beats[i]) * .7) o.push(t); } const d = beats[n] - beats[n - 1]; while (o[o.length - 1] + d < beats[n] + d * .6) o.push(o[o.length - 1] + d); while (o[0] - d > -.02) o.unshift(Math.max(0, o[0] - d)); return o;
 }
-const DIFF = { easy: { gap: .40, sure: .45, min: .27, lo: 1.0, hi: 2.0, dbl: 0, cap: 4 }, normal: { gap: .235, sure: .4, min: .205, lo: 1.6, hi: 3.2, dbl: .07, cap: 5 }, hard: { gap: .13, sure: .27, min: .148, lo: 2.5, hi: 4.8, dbl: .17, cap: 5 } }; // lo..hi: taps a second, quiet..loud
+const DIFF = { easy: { gap: .40, sure: .45, told: .42, min: .27, lo: 1.0, hi: 2.0, dbl: 0, cap: 4 }, normal: { gap: .235, sure: .4, told: .36, min: .205, lo: 1.6, hi: 3.2, dbl: .07, cap: 5 }, hard: { gap: .13, sure: .27, told: .25, min: .148, lo: 2.5, hi: 4.8, dbl: .17, cap: 5 } }; // lo..hi: taps a second, quiet..loud
 const inRange = P => { while (P > 80) P /= 2; while (P < 34) P *= 2; return P; }; // 75 to 176 beats a minute
 const perBeat = (T, min) => T / 4 >= min ? 4 : T / 2 >= min ? 2 : 1;
 // The notes someone sings, from their voice alone: when each starts, how long it lasts, how high it is.
