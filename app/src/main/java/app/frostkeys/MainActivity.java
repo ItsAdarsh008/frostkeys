@@ -363,6 +363,8 @@ public class MainActivity extends Activity {
         else requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MIC);
     }
 
+    private final Clicks clicks = new Clicks();
+
     private final class Bridge {
         @JavascriptInterface
         public void request(int id, String op, String a, String b) {
@@ -451,6 +453,20 @@ public class MainActivity extends Activity {
         public void settle() {
             Hearing h = hearing;
             if (h != null) h.settled = true;
+        }
+
+        /** A steady click to tap along to. */
+        @JavascriptInterface
+        public void clicks(boolean on) {
+            runOnUiThread(() -> {
+                if (on) clicks.start();
+                else clicks.stop();
+            });
+        }
+
+        @JavascriptInterface
+        public String route() {
+            return Clicks.route(getSystemService(AudioManager.class));
         }
 
         @JavascriptInterface
