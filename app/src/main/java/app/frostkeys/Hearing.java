@@ -27,6 +27,8 @@ final class Hearing extends Thread {
     volatile String source = "starting";
     /** Android may hand silence to apps in the background, so silence only counts while the game is showing. */
     volatile boolean front = true;
+    /** While tapping along to clicks: sound just as it is played. */
+    volatile boolean plain;
     private volatile boolean on = true;
     private boolean works, boosted, broken;
     /** Set once the beat is found. From then on the game makes sounds of its own, so what the output plays proves nothing. */
@@ -75,7 +77,7 @@ final class Hearing extends Thread {
                 out[p + 2] = (byte) level;
                 out[p + 3] = (byte) (level >> 8);
                 System.arraycopy(f, 0, out, p + 4, N);
-                p += N + 2;
+                p += N + 4;
             }
             return new String(out, StandardCharsets.ISO_8859_1);
         }
@@ -162,7 +164,7 @@ final class Hearing extends Thread {
                     volume = volume();
                     asked = t;
                 }
-                if (!boosted && peak > 0 && (t - loudAt > 700 || volume < -8)) { // low volume: too few steps are left in 8 bits, so the system scales each stretch of sound to its own peak, and the game puts the true ups and downs back
+                if (!boosted && !plain && peak > 0 && (t - loudAt > 700 || volume < -8)) { // low volume: too few steps are left in 8 bits, so the system scales each stretch of sound to its own peak, and the game puts the true ups and downs back
                     v.setScalingMode(Visualizer.SCALING_MODE_NORMALIZED);
                     boosted = true;
                 }

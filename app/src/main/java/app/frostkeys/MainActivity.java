@@ -459,6 +459,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void clicks(boolean on) {
             runOnUiThread(() -> {
+                Hearing h = hearing;
+                if (h != null) h.plain = on;
                 if (on) clicks.start();
                 else clicks.stop();
             });
