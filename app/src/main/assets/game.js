@@ -3,14 +3,14 @@ const WORLD = { lant: [.44, 1, 1.25, .58, .06], base: [.03, .15, .26, .08, 0], a
 const at5 = (a, t) => { t = ((t % 5) + 5) % 5; const i = Math.floor(t), j = (i + 1) % 5, f = t - i; return Array.isArray(a[0]) ? a[i].map((v, k) => mix(v, a[j][k], f)) : mix(a[i], a[j], f); };
 const nightPath = p => p < .10 ? 0 : p < .24 ? sstep(.10, .24, p) : p < .40 ? 1 + sstep(.24, .40, p) : p < .74 ? 2 : p < .88 ? 2 + sstep(.74, .88, p) : 3 + sstep(.88, 1, p);
 const clockTod = () => { const d = new Date(), h = d.getHours() + d.getMinutes() / 60; return h < 5.5 ? 2 : h < 7.2 ? 2 + (h - 5.5) / 1.7 : h < 8.6 ? 3 + (h - 7.2) / 1.4 : h < 14.5 ? 4 : h < 16 ? 4 + (h - 14.5) / 1.5 : h < 17.2 ? 0 : h < 18.4 ? (h - 17.2) / 1.2 : h < 20 ? 1 + (h - 18.4) / 1.6 : 2; };
-// Where the hand rests. A tile crosses the line on its beat, so the line belongs under the fingers: it slides to the height they keep landing on.
+// Where the hand rests. A tile crosses the line on its beat, so the line belongs where the tiles are when they are tapped: it slides there, and from then on the taps fall on the beat.
 // Someone who aims for the line itself would chase it down the screen for ever, so after each move it looks whether the fingers stayed or came along; what comes along is only their aim.
 function Hand(y, aim = 0, save = () => { }) {
   let to = 0, ys = [], since = 0, was = null; const of = a => { const m = a.reduce((s, v) => s + v, 0) / a.length; return { m, sd: Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / a.length) }; };
   return {
     get y() { return y; }, get aim() { return aim; }, get to() { return to; },
-    tap(v, row, lo, hi) { // a finger landed at v; row is the height of a tile, lo and hi how far the line may go
-      if (to) return; ys.push(v); since++; if (ys.length > 24) ys.shift();
+    tap(f, c, row, lo, hi) { // a finger landed at f on a tile whose middle was at c; row is the height of a tile, lo and hi how far the line may go
+      if (to) return; ys.push(f - clamp(f - c, -.5 * row, .5 * row)); since++; if (ys.length > 24) ys.shift();
       if (since > 8) { const b = of(ys.slice(0, -5)), e = of(ys.slice(-5)); if (Math.abs(e.m - b.m) > Math.max(.3 * row, 1.3 * b.sd, 1.4 * e.sd)) ys = ys.slice(-5); } // the hand has moved: what it did before no longer counts
       if (was) { if (since < (Math.abs(y - was.y) > .5 * row ? 4 : 8)) return; const e = of(ys.slice(-since)), r = (e.m - was.m) / (y - was.y); if (r > .5) { ys = ys.slice(-since); if (r < 1.5) aim = clamp((e.m - y) / row, -.5, .5); } else if (r < .3) aim = 0; was = null; save(y, aim); }
       const n = ys.length, { m, sd } = of(ys), goal = clamp(m - aim * row, lo, hi), d = Math.abs(goal - y); if (n < 3 || d < Math.max((n > 7 ? .2 : .5) * row, 2.5 * sd / Math.sqrt(n))) return; // off the tile altogether: at once; still on it: only when sure
@@ -24,7 +24,7 @@ function Hand(y, aim = 0, save = () => { }) {
 const Game = (() => {
   let G = null, hand = null, last = 0, T = 0; const V = { tod: clockTod(), beat: 0, hit: [0, 0, 0, 0], near: [0, 0, 0, 0], ahead: .035, pulse: 0, sway: 0, lanes: 0, dof: 0, tilt: [0, 0], tt: [0, 0], lit: [0, 0, 0, 0], flash: 0, shoot: 0, sh: [0, 0, 1, 0], next: 6, shake: 0, lift: 0, slide: 0 }, parts = [], reds = [];
   const geo = () => { const W = Stage.w, H = Stage.h, top = G ? G.top : 0, f = H - top, rowH = clamp(f / 4.7, 84, W / 4 * 1.85), line = hand ? hand.y : top + f * (settings.line ? .5 : .69); return { W, H, top, lw: W / 4, rowH, line, yb: line + rowH / 2 }; }; // the middle of a tile's first row crosses the line on its beat
-  const span = g => [g.top + g.rowH * 1.7, g.H - g.rowH], keep = (y, aim) => { settings.hand = Math.round(y / Stage.h * 1000) / 1000; settings.aim = Math.round(aim * 1000) / 1000; kv.set('settings2', settings); };
+  const span = g => [g.top + g.rowH * 1.7, g.H - g.rowH * .6], keep = (y, aim) => { settings.hand = Math.round(y / Stage.h * 1000) / 1000; settings.aim = Math.round(aim * 1000) / 1000; kv.set('settings2', settings); };
   // ---- light and petals
   const rnd = (a, b) => a + Math.random() * (b - a);
   const drift = Array.from({ length: 54 }, (_, i) => ({ k: i < 30 ? 0 : 1, x: Math.random(), y: Math.random(), z: rnd(.45, 1.25), r: rnd(0, 6.3), f: rnd(0, 6.3), s: rnd(.6, 1.4) }));
@@ -49,7 +49,7 @@ const Game = (() => {
     if (!first || over || (lane === G.lastLane && T - G.lastT < .13)) { V.lit[lane] = Math.max(V.lit[lane], .4); return; } wrong(lane, y, g);
   }
   function tap(t, id, x, y, g, late) {
-    t.th = T; G.lastLane = t.lane; G.lastT = T; const d = G.src.rowDur(), off = late - G.lag, P = Math.abs(off) < .055, near = Math.abs(off) < .11; if (!hand.to && Math.abs(y - hand.aim * g.rowH - g.line) < g.rowH * .3) G.lag = clamp(G.lag + (clamp(late, -.16, .16) - G.lag) * (G.hits < 12 ? .10 : .05), -.09, .09); hand.tap(y, g.rowH, ...span(g)); G.hits++; G.got += t.len; G.streak++; G.best = Math.max(G.best, G.streak); if (P) { G.perfect++; G.run++; } else G.run = 0; // each phone and each player is a little early or late every time: that much is allowed for
+    t.th = T; G.lastLane = t.lane; G.lastT = T; const d = G.src.rowDur(), off = late - G.lag, P = Math.abs(off) < .055, near = Math.abs(off) < .11; const mid = g.line + late * g.rowH / d; if (!hand.to && Math.abs(mid - hand.aim * g.rowH - g.line) < g.rowH * .3) G.lag = clamp(G.lag + (clamp(late, -.16, .16) - G.lag) * (G.hits < 12 ? .10 : .05), -.09, .09); hand.tap(y, mid, g.rowH, ...span(g)); G.hits++; G.got += t.len; G.streak++; G.best = Math.max(G.best, G.streak); if (P) { G.perfect++; G.run++; } else G.run = 0; // each phone and each player is a little early or late every time: that much is allowed for
     G.score += P && settings.line ? 2 : 1; hud.score(G.score); if (settings.line) hud.word(P ? 'Perfect' : near ? 'Great' : off < 0 ? 'Early' : 'Late', G.run, P ? '' : near ? 'ok' : 'dim'); const cx = (t.lane + .5) * g.lw, cy = clamp(y, visTop(t, g) + 24, visBot(t, g) - 24), col = at5(WORLD.petal, V.tod);
     V.hit[t.lane] = P ? 1 : near ? .6 : .25; V.lit[t.lane] = 1; V.pulse = Math.min(1.6, V.pulse + (t.kind === 1 ? .62 : .46)); glow(cx, cy, g.lw * 1.05, .55); ring(cx, P && settings.line ? g.line : cy, g.lw * .34, P ? .95 : .55); spark(cx, cy, P ? 6 : 3, col); buzz(t.kind === 1 ? 14 : 8); G.flow = 1;
     if (!G.src.cue) t.snd = G.src.play(t, late < 0 && late > -.12 ? Heard.at(performance.now() / 1000 - late) : 0, d); else if (t.cued && !t.snd) t.snd = G.src.play(t, 0, d);
@@ -81,7 +81,7 @@ const Game = (() => {
     if (hand.to) { const g = geo(); hand.move(dt, g.rowH / Math.max(.1, G.src.rowDur())); if (settings.line && Math.random() < dt * 46) parts.push({ k: 1, x: rnd(g.W * .08, g.W * .92), y: g.line + rnd(-3, 3), vx: rnd(-14, 14), vy: rnd(-10, 34), r: 0, vr: 0, f: 0, z: rnd(1.6, 3.6), a: .85, l: rnd(.5, 1.1), c: [.90, .93, 1], b: 1 }); } // glints fall from the string while it slides
     const g = geo(); G.el += dt; const u = G.src.u(dt, V.ahead); if (u !== null) G.u = u; fill(); cue(); if (G.src.R) { const b = Math.floor(G.u / G.src.R + .04); if (G.src.live && !G.src.locked ? G.src.thump : b !== G.bt) { V.pulse = Math.max(V.pulse, .44); V.beat = 1; } G.bt = b; } // the lake keeps time with the song
     while (G.head < G.tiles.length && G.tiles[G.head].st >= 2 && visTop(G.tiles[G.head], g) > g.H + 30) G.head++;
-    for (let i = G.head; i < G.tiles.length; i++) { const t = G.tiles[i]; if (visBot(t, g) < 0) break; if (t.st === 0 && visBot(t, g) - g.rowH > g.H) { miss(t); if (G.st !== 'play') return; } }
+    for (let i = G.head; i < G.tiles.length; i++) { const t = G.tiles[i]; if (visBot(t, g) < 0) break; if (t.st === 0 && visBot(t, g) - g.rowH > g.H && (G.u - t.r) * G.src.rowDur() > .2) { miss(t); if (G.st !== 'play') return; } }
     G.hold.forEach((t, id) => { t.f = clamp((G.u - t.u0) / (t.u1 - t.u0), 0, 1); if (Math.random() < dt * 34) { const x = (t.lane + .5) * g.lw + rnd(-g.lw * .38, g.lw * .38), y = visTop(t, g) + t.y0 * (1 - t.f); parts.push({ k: 1, x, y, vx: rnd(-20, 20), vy: rnd(-130, -40), r: 0, vr: 0, f: 0, z: rnd(2, 5), a: .9, l: rnd(.4, .9), c: [1, .90, .95], b: 1 }); } V.pulse = Math.max(V.pulse, .55); V.lit[t.lane] = Math.max(V.lit[t.lane], .75); if (t.f >= 1) { G.hold.delete(id); done(t); } });
     const p = G.src.progress(); if (p) { const s = Math.min(3, Math.floor(p.p * 3 + 1e-4)), st = p.lap > 0 ? 3 : s, c = Math.min(3, Math.max(0, p.lap - 1 + (p.lap ? 0 : 0))); if (!G.listen && (st > G.stars || c > G.crowns)) { G.stars = Math.max(st, G.stars); G.crowns = Math.max(c, G.crowns); hud.stars(G); chime(G.crowns ? 2 : 1); V.flash = .07; V.pulse = 1.4; } hud.progress(p); if (p.end) win(); }
   }
