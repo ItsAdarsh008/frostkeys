@@ -1,0 +1,81 @@
+// Lyrics: finds the timed words of a song on LRCLIB, keeps them with the song, and lights them up as they are sung.
+// About how many syllables are sung in a piece of text. Latin scripts by their vowels, Hangul and kana by their signs, Han by the character.
+const syllables = (() => {
+  const EN = /\b(the|you|and|my|your|i'm|don't|that|this|with|when|what|for|are|was|have|just|know|like|be|it's|is|of|to)\b/g, ODD = { anyone: 3, awesome: 2, safety: 2, eye: 1, hundred: 2, sacred: 2, naked: 2, wicked: 2, kindred: 2, blessed: 2, beloved: 3, client: 2, chaos: 2, ruin: 2, ruined: 2, alien: 3, hawaii: 3, tokyo: 3, california: 4, therefore: 2, lifestyle: 2, unique: 2, serious: 3, seriously: 4, curious: 3, various: 3, every: 2, everything: 3, everybody: 4, everyone: 3, evening: 2, different: 2, business: 2, chocolate: 2, favorite: 2, beautiful: 3, something: 2, sometimes: 2, somewhere: 2, someone: 2, somebody: 3, somehow: 2, maybe: 2, forever: 3, whatever: 3, whenever: 3, heaven: 2, being: 2, idea: 3, area: 3, science: 2, quiet: 2, poem: 2, people: 2, fire: 2, desire: 3, tired: 2, higher: 2, hour: 1, our: 1, ours: 1, wednesday: 2, clothes: 1, eyes: 1, goodbye: 2, someday: 2, homeless: 2, lonely: 2, lovely: 2, useless: 2, hopeless: 2, careful: 2, careless: 2, safely: 2, baseball: 2, alive: 2, radio: 3, video: 3, piano: 3, oasis: 3, naive: 2, real: 1, really: 2, reality: 4, create: 2, created: 3, museum: 3, violin: 3, riot: 2, diet: 2, diamond: 2, diamonds: 2, giant: 2, lion: 2, dying: 2, lying: 2, crying: 2, trying: 2, flying: 2, going: 2, doing: 2, seeing: 2, whoa: 1, woah: 1, yeah: 1, ooh: 1, oh: 1, ah: 1, uh: 1, hmm: 1, mmm: 1, na: 1, la: 1, mr: 2, mrs: 2, dr: 2, vs: 2, tv: 2, dj: 2, ok: 2, okay: 2, "i'd": 1, "i'll": 1, "we'll": 1, "you'll": 1, "they'll": 1, "it'll": 2, "that'll": 2, "ain't": 1, "you're": 1, "we're": 1, "they're": 1 };
+  const small = [2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 3, 1, 2, 2, 2, 2, 3, 2, 2], tens = [0, 0, 2, 2, 2, 2, 2, 3, 2, 2], num = n => n < 20 ? small[n] : n < 100 ? tens[Math.floor(n / 10)] + (n % 10 ? small[n % 10] : 0) : n < 1000 ? small[Math.floor(n / 100)] + 2 + (n % 100 ? num(n % 100) : 0) : n < 2100 && n >= 1100 && n < 2000 ? num(Math.floor(n / 100)) + (n % 100 ? num(n % 100) : 2) : n < 1e6 ? num(Math.floor(n / 1000)) + 2 + (n % 1000 ? num(n % 1000) : 0) : 5;
+  function word(w, en) { // one lower-case word in a Latin script
+    if (en && ODD[w] !== undefined) return ODD[w]; if (en && w.endsWith('s') && ODD[w.slice(0, -1)] !== undefined) return ODD[w.slice(0, -1)]; const own = w !== w.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); w = w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[ßæœø]/g, c => ({ 'ß': 'ss', 'æ': 'e', 'œ': 'e', 'ø': 'o' })[c]);
+    if (!en || own) return Math.max(1, (w.replace(/qu|gu(?=[ei])/g, 'q').match(/[aeiouy]+/g) || []).reduce((n, g) => n + (/^(ia|io|ie|ea|eo|ae|oa|ua|ue|uo|ao)$/.test(g) && !own ? 1 : g.length > 3 ? 2 : 1), 0));
+    if (en && /'(s|m|d|ll|re|ve|t|em)$/.test(w)) { const m = w.match(/^(.*)'(s|m|d|ll|re|ve|t|em)$/), b = m[1]; if (m[2] === 't') return b === 'can' || b === 'don' || b === 'won' || b === 'ain' || b === 'aren' || b === 'weren' ? 1 : word(b.replace(/n$/, ''), en) + 1; return word(b, en) + (m[2] === 's' && /(s|x|z|ch|sh|ce|ge|se)$/.test(b) || m[2] === 've' && /[^aeiouy]$/.test(b) || m[2] === 'd' && /[td]$/.test(b) || m[2] === 'll' && /[^aeiouyw]$/.test(b) || m[2] === 'em' ? 1 : 0); }
+    w = w.replace(/in'$/, 'ing').replace(/[^a-z]/g, ''); if (!w) return 0; if (!/[aeiouy]/.test(w)) return 1; if (ODD[w] !== undefined) return ODD[w];
+    let n = (w.replace(/^y/, '').replace(/([aeiou])y(?=[aeiou])/g, '$1 ').replace(/qu/g, 'q').match(/[aeiouy]+/g) || []).length;
+    if (/[^aeiouy]e$/.test(w) && !/[^aeiouyl]le$/.test(w) && n > 1) n--; else if (/[^aeiouy]es$/.test(w) && !/(s|z|x|ch|sh|c|g)es$/.test(w) && !/[^aeiouyl]les$/.test(w) && n > 1) n--; else if (/[^aeiouytd]ed$/.test(w) && !/[^aeiouyl]led$/.test(w) && n > 1) n--; // silent endings
+    if (/[a-z]e(ly|less|ness|ful|ment|time|where|thing|body|one|fully)s?$/.test(w) && !/(ie|ee|ye|oe|ue)(ly|less|ness|ful|ment|time|where|thing|body|one)s?$/.test(w) && w.length > 5) n--; if (/[aeiou]yed$/.test(w)) n--;
+    n += (w.match(/i(?:a(?!g|l$|ls$|n$|ns$)|o(?!n|us)|u)|(?:^|[^cgstx])ia(?:n|l)s?$|[^aeiou]u(?:al|ous)|eo(?=n$|s$|l)|ue(?:l|t)$|[^aeiou]ier$|iet|(?<![aeiou])ying$|uing$|oing$|eing$|ooing|oer|yo(?=n$)|ea(?=t(?:e|ion|or|ive)|ct)|uity|sm$|thm$|ism/g) || []).length; return Math.max(1, n);
+  }
+  const f = (text, en) => {
+    text = String(text || '').toLowerCase().replace(/[’`´]/g, "'"); if (en === undefined) en = f.en !== null ? f.en : !/[à-ÿ]/.test(text) && ((text.match(EN) || []).length > 0 || !/\b(que|de|el|la|je|un|une|und|ich|non|per|che|les|est|dans|mi|tu|te)\b/.test(text)); const kana = /[\u3040-\u30ff]/.test(text); let n = 0;
+    for (const w of text.match(/[\u4e00-\u9fff\u3400-\u4dbf]|[\uac00-\ud7af]|[\u3041-\u30ff]|\d+|[\p{L}\p{M}']+/gu) || []) {
+      if (/^\d+$/.test(w)) n += num(Math.min(+w, 999999)); else if (/[\u4e00-\u9fff\u3400-\u4dbf]/.test(w)) n += kana ? 1.7 : 1; else if (/[\uac00-\ud7af]/.test(w)) n += 1; else if (/[\u3041-\u30ff]/.test(w)) n += /[ぁぃぅぇぉゃゅょっァィゥェォャュョッ・]/.test(w) ? 0 : 1;
+      else if (/^[\p{Script=Latin}\p{M}']+$/u.test(w)) { const q = w.replace(/^'+|(?<!in)'+$/g, ''); if (q) n += word(q, en); } else n += Math.max(1, (w.match(/[аеёиоуыэюяіїєαεηιουωάέήίόύώ]/g) || []).length || Math.round(w.replace(/\p{M}/gu, '').length * .6)); // Cyrillic and Greek vowels; elsewhere a guess from the letters
+    } return Math.round(n);
+  }; f.en = null; f.guess = t => { const w = String(t).toLowerCase().replace(/[’`´]/g, "'"); return (w.match(EN) || []).length > (w.match(/[\p{L}']+/gu) || []).length * .09; }; return f;
+})();
+const Lyrics = (() => {
+  const WEEK = 6048e5; let lines = [], parts = [], shift = 0, id = '', job = null, raf = 0, page = null, key = '', lit = -1;
+  // ---- finding them
+  const sec = m => (m[1] ? +m[1] * 3600 : 0) + +m[2] * 60 + +m[3] + (m[4] ? +m[4] / 10 ** m[4].length : 0), TAG = '(?:(\\d+):)?(\\d{1,3}):(\\d{2})(?:[.:](\\d{1,3}))?';
+  function parse(lrc) { // -> [{t, end, text, words?: [[t, text]...]}]; a word starts with a space where there is one
+    const off = (String(lrc).match(/\[offset:\s*([+-]?\d+)\s*\]/i) || [])[1] / 1000 || 0, raw = []; // a positive offset means sooner
+    for (const row of String(lrc).split(/\r?\n/)) {
+      const at = []; let m, s = row.trim(); while ((m = s.match(new RegExp('^\\[' + TAG + '\\]\\s*')))) { at.push(sec(m)); s = s.slice(m[0].length); } if (!at.length) continue;
+      let words = null; if (/<\d/.test(s)) { words = []; const re = new RegExp('<' + TAG + '>([^<]*)', 'g'), head = s.slice(0, s.search(/<\d/)).trim(); if (head) words.push([at[0], head]); let gap = head ? ' ' : ''; while ((m = re.exec(s))) { const x = m[5].replace(/[♪♫🎵🎶]+/gu, '').trim(); words.push([sec(m), x && (/^\s/.test(m[5]) ? ' ' : gap) + x]); gap = /\s$/.test(m[5]) || !x && gap ? ' ' : ''; } s = words.map(w => w[1]).join(''); }
+      s = s.replace(/[♪♫🎵🎶]+/gu, ' ').replace(/^\s*[([](instrumental|music|solo|guitar solo|interlude|intro|outro)[^)\]]*[)\]]\s*$/i, '').replace(/\s+/g, ' ').trim(); at.forEach((t, i) => raw.push({ t: Math.max(0, t - off), text: s, words: words && !i ? words.map(w => [Math.max(0, w[0] - off), w[1]]) : null }));
+    }
+    raw.sort((a, b) => a.t - b.t); const out = [], n = raw.filter((l, i) => !i || l.t - raw[i - 1].t > .05 || !raw[i - 1].text); syllables.en = null; syllables.en = syllables.guess(n.map(l => l.text).join(' '));
+    const pace = n.map((l, i) => l.text && n[i + 1] ? (n[i + 1].t - l.t) / Math.max(1, syllables(l.text)) : 0).filter(v => v > .08).sort((a, b) => a - b), per = clamp(pace[Math.floor(pace.length * .35)] || .28, .14, .55); // how fast this singer goes: a line followed by a long break ended well before the next
+    n.forEach((l, i) => { if (!l.text) return; const next = n[i + 1] ? n[i + 1].t : 1e9, tail = l.words && !l.words[l.words.length - 1][1] ? l.words[l.words.length - 1][0] : 0, w = l.words && l.words.filter(x => x[1]); const o = { t: +l.t.toFixed(3), end: +Math.max(l.t + .3, Math.min(next, tail || (w && w.length > 1 ? w[w.length - 1][0] : l.t) + (w && w.length > 1 ? Math.max(.35, syllables(w[w.length - 1][1]) * per) : Math.max(.7, syllables(l.text) * per * 1.12 + .2)))).toFixed(3), text: l.text }; if (tail) o.end = +Math.min(next, tail).toFixed(3); if (w && w.length > 1) o.words = w.map(x => [+x[0].toFixed(3), x[1]]); out.push(o); });
+    return out;
+  }
+  const bad = /\b(karaoke|tribute|cover|instrumental|live|remix|sped up|slowed|nightcore|acoustic|demo)\b/i;
+  function pickOne(list, s) { // the version that is really this song
+    const who = (s.artist || '').split(',')[0]; let b = null, bs = .52; for (const c of list || []) { if (!c || !c.syncedLyrics || c.instrumental) continue; const name = c.trackName || c.name || '', ti = Math.max(overlap(bare(name), bare(s.title)), norm(bare(name)) === norm(bare(s.title)) ? 1 : 0), ar = who ? Math.max(overlap(c.artistName, s.artist), norm(c.artistName).includes(norm(who)) || norm(who).includes(norm(c.artistName)) ? 1 : 0) : .6, d = s.dur ? Math.abs(c.duration - s.dur) : 0; if (ti < .5 || ar < .3) continue;
+      const v = .55 * ti + .3 * ar + .15 - (s.dur ? (d <= 2 ? 0 : s.yt && s.via === 'yt' ? Math.min(.15, d / 200) : Math.min(.5, d / 24)) : 0) - (bad.test(name + ' ' + (c.albumName || '')) && !bad.test(s.title) ? .12 : 0); if (v > bs + 1e-6) { bs = v; b = c; } } return b;
+  }
+  async function find(s) { // the text, '' when there is none, or an error when the network failed
+    const q = o => Object.entries(o).filter(([, v]) => v).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&'), base = 'https://lrclib.net/api/', who = (s.artist || '').split(',')[0].trim(), title = bare(s.title), gone = e => { if (/HTTP 40[04]/.test(e.message)) return null; throw e; };
+    if (s.dur && who) { const c = await getJson(base + 'get?' + q({ track_name: title, artist_name: who, album_name: s.album, duration: Math.round(s.dur) })).catch(gone); if (c && c.syncedLyrics && pickOne([c], { ...s, dur: 0 })) return c.syncedLyrics; }
+    let b = pickOne(await getJson(base + 'search?' + q({ track_name: title, artist_name: who })).catch(gone), s); if (!b) b = pickOne(await getJson(base + 'search?' + q({ q: (title + ' ' + who).trim() })).catch(gone), s); return b ? b.syncedLyrics : '';
+  }
+  function load(s) { // the lines of a song; an empty list if it has none. Safe to call as often as needed
+    if (!s || s.piece || s.along) { id = ''; job = null; lines = parts = []; shift = 0; draw(); return Promise.resolve([]); } if (id === s.id && job) return job; id = s.id; lines = parts = []; shift = 0; draw(); const me = s.id, kept = kv.get('lyr-' + me, null);
+    const set = o => { if (id === me) { lines = o.lines || []; shift = o.shift || 0; if (lines.length) { syllables.en = null; syllables.en = syllables.guess(lines.map(l => l.text).join(' ')); } lay(); draw(); } return o.lines || []; };
+    if (kept && kept.v === 1 && (kept.lines || Date.now() - kept.none < WEEK)) return job = Promise.resolve(set(kept));
+    const song = s.key && !s.artist ? { ...s, ...splitTitle(s.title, '') } : s; // a file is often called "Artist - Title"
+    return job = find(song).then(t => { const l = t ? parse(t) : [], o = l.length > 1 ? { v: 1, lines: l, shift: 0 } : { v: 1, none: Date.now() }; kv.set('lyr-' + me, o); return set(o); }).catch(() => { if (id === me) job = null; return []; });
+  }
+  // ---- showing them
+  const now = () => { const g = Game.g; if (!g) return null; const s = g.src, d = g.o.song.mem && g.o.song.mem.b; if (s.songTime) return s.songTime(); return s.live ? s.pos : d ? s.progress().p * d.duration : null; };
+  const bits = t => t.match(/\s*(?:[\u3040-\u30ff\u3400-\u9fff][ぁぃぅぇぉゃゅょっァィゥェォャュョッー、。！？」』）]*|[^\s\u3040-\u30ff\u3400-\u9fff]+)/g) || [t], size = t => [...t].reduce((n, c) => n + (c > '\u2e7f' ? 1.9 : 1), 0), text = w => w.map(x => x[1]).join('').trim(); // words, or single signs where a script has no spaces
+  function spread(l) { // when each word is sung: as tagged, else shared out by syllables -> [[t, text, end]...]
+    let w = l.words; if (!w) { const p = bits(l.text), jp = /[\u3040-\u30ff]/.test(l.text), n = p.map(x => Math.max(1, syllables(x) + (jp && /[\u3400-\u9fff]/.test(x) ? .8 : 0)) + .12), all = n.reduce((a, b) => a + b, 0); let at = l.t; w = p.map((x, i) => { const r = [at, x]; at += (l.end - l.t) * n[i] / all; return r; }); } return w.map((x, i) => [x[0], x[1], i + 1 < w.length ? w[i + 1][0] : l.end]);
+  }
+  function halve(w) { // a line too long for two rows is shown in parts, cut near the middle where a phrase ends
+    const all = size(text(w)); if (all <= 58 || w.length < 2) return [w]; let b = 1, bs = 9, at = 0; for (let i = 1; i < w.length; i++) { at += size(w[i - 1][1]); const v = Math.abs(at / all - .5) - (/[,;:.!?)、。，]$/.test(w[i - 1][1]) ? .18 : 0) - (/^\s*(and|but|or|when|while|if|so|because|'?cause|with|where|till|until|like|for|from|to|in|on)$/i.test(w[i][1]) ? .07 : 0); if (v < bs) { bs = v; b = i; } } return [...halve(w.slice(0, b)), ...halve(w.slice(b))];
+  }
+  function lay() { parts = lines.flatMap(l => halve(spread(l)).map(w => ({ t: w[0][0], end: w[w.length - 1][2], w, text: text(w) }))); parts.forEach((p, i) => p.on = i ? Math.max(p.t - .35, Math.min(p.t - .12, parts[i - 1].end)) : p.t); } // each part comes up a moment before it is sung
+  const live = (a, t) => { let i = 0, b = a.length; const on = x => x.on === undefined ? x.t : x.on; while (i < b) { const m = i + b >> 1; on(a[m]) <= t ? i = m + 1 : b = m; } const l = a[--i], n = a[i + 1]; if (l && t < l.end + (n && n.t - l.end < 4 ? 4 : 1.4)) return i; return n && n.t - t < 3.2 ? i + 1 : -1; }; // what is being sung, or about to be
+  function build(i) {
+    const box = $('#lyr'), old = page; if (old) { old.el.classList.remove('on'); setTimeout(() => old.el.remove(), 420); } page = null; lit = -1; box.classList.toggle('on', i >= 0); if (i < 0) return;
+    const l = parts[i], n = parts[i + 1], e = el('div', 'pg'), c = el('p', 'lc'), q = n && n.t - l.end < 4 ? el('p', 'nl', n.text) : null, s = l.w.map((x, k) => { const w = el('span', '', x[1].trim()); w.dataset.w = w.textContent; w.style.setProperty('--d', clamp(x[2] - x[0], .14, .6).toFixed(2) + 's'); if (k && x[1][0] === ' ') c.append(' '); c.append(w); return w; }); e.append(c); if (q) e.append(q); box.append(e);
+    for (const f of $('#hud').classList.contains('vid') ? [21, 19, 17] : [24, 21, 18.5, 16.5]) { c.style.fontSize = f + 'px'; if (c.scrollHeight <= f * 1.22 * 2 + 3) break; }
+    if (q) { const wide = () => q.scrollWidth > q.clientWidth + 1; if (wide()) q.style.fontSize = '15px'; for (let t = n.text; wide() && t.length > 6;) { t = / /.test(t) ? t.replace(/[\s,;:]+\S+$/, '') : t.slice(0, -2); q.textContent = t + '…'; } } // what comes next stays on one row
+    page = { el: e, w: l.w, s }; void e.offsetWidth; e.classList.add('on');
+  }
+  function tick() {
+    raf = 0; const g = Game.g; if (!g || !lines.length || !settings.lyrics) { if (page) build(-1); key = ''; if (g && lines.length) raf = requestAnimationFrame(tick); return; } raf = requestAnimationFrame(tick); const p = now(); if (p === null || (g.st !== 'play' && g.st !== 'ready')) return; const t = p - shift, i = g.st === 'play' ? live(parts, t) : -1, k = id + i; if (k !== key) { key = k; build(i); }
+    if (page) { let n = 0; while (n < page.w.length && page.w[n][0] <= t + .04) n++; if (n !== lit) { lit = n; page.s.forEach((s, j) => s.classList.toggle('y', j < n)); } }
+  }
+  function draw() { const has = lines.length > 0, h = $('#hud'); if (!h) return; h.classList.toggle('has', has); h.classList.toggle('ly', has && !!settings.lyrics); $('#lyb').setAttribute('aria-pressed', !!settings.lyrics); key = ''; if (!raf) raf = requestAnimationFrame(tick); }
+  return { load, parse, draw, get lines() { return lines; }, get shift() { return shift; }, set shift(v) { if (!Number.isFinite(v) || Math.abs(v - shift) < .01) return; shift = v; key = ''; if (lines.length) kv.set('lyr-' + id, { v: 1, lines, shift }); }, get id() { return id; }, at: t => live(lines, t - shift), toggle() { settings.lyrics = !settings.lyrics; segs(); draw(); } };
+})();
