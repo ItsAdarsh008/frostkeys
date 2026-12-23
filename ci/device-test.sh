@@ -21,7 +21,7 @@ adb shell "am start -n $A -a android.intent.action.SEND -t text/plain --es andro
 adb shell input keyevent BACK; sleep 2; shot 04-list
 # the self test plays pieces, a song file and the video player by itself and logs what happened
 adb shell am force-stop $P; sleep 1; adb shell am start -W -n $A --es selftest basic; for i in 1 2 3 4 5 6 7 8 9; do sleep 8; shot 1$i-basic; done; alive basic
-adb shell cmd media_session volume --stream 3 --set 4 # as quiet as at night: the system then scales the sound it hands over
+adb shell cmd media_session volume --stream 3 --set 5 # as quiet as at night
 # a whole song through another music app: opens it, comes back by itself, hears it, follows it
 adb shell am force-stop $P; sleep 1; adb shell am start -W -n $A --es selftest music --es player app.frostkeys.player; for i in $(seq 1 24); do sleep 2; top $i; case $i in 6|10|14|18|22) shot 2$i-music;; esac; done; alive music
 adb logcat -d -v time | grep -aE "SELFTEST|PLAYER" > $O/selftest.txt

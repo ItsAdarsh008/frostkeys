@@ -424,7 +424,7 @@ public class MainActivity extends Activity {
             return selfTest;
         }
 
-        /** Sound frames since the last call: 2 characters of age in ms, 2 of level (0: as played; 1: scaled; more: scaled, and the true loudness), then 1024 samples each. */
+        /** Sound frames since the last call: 2 characters of age in ms, 2 of level (see Hearing), then 1024 samples each. */
         @JavascriptInterface
         public String hear() {
             Hearing h = hearing;
