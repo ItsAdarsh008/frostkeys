@@ -77,7 +77,7 @@ final class Hearing extends Thread {
                 out[p + 2] = (byte) level;
                 out[p + 3] = (byte) (level >> 8);
                 System.arraycopy(f, 0, out, p + 4, N);
-                p += N + 2;
+                p += N + 4;
             }
             return new String(out, StandardCharsets.ISO_8859_1);
         }
