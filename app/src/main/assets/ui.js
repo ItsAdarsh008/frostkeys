@@ -45,7 +45,7 @@ async function play(s = cur) {
     audio(); rest(!!(s.live || s.along)); if (!samples.h60) busy(s.title, artOf(s)); await loadPiano(); alive(); let src, top = 0;
     if (s.piece) src = PieceSource(chartOf(s.piece), { easy: .8, normal: 1, hard: 1.2 }[settings.diff]);
     else if (s.live || s.along) [src, top] = await liveSource(s, alive);
-    else { if (!s.mem) { busy(s.title, artOf(s)); const b = await ctx.decodeAudioData(await (await fetch('/media/' + s.key)).arrayBuffer()); let an = kv.get('an-' + s.id, null); if (!an || an.v !== 4) { an = await chartFor(b); kv.set('an-' + s.id, an); } songs.forEach(x => delete x.mem); s.mem = { b, an }; } src = SongSource(s.mem.b, openChart(s.mem.an, settings.diff)); }
+    else { if (!s.mem) { busy(s.title, artOf(s)); const b = await ctx.decodeAudioData(await (await fetch('/media/' + s.key)).arrayBuffer()); let an = kv.get('an-' + s.id, null); if (!an || an.v !== 5) { an = await chartFor(b); kv.set('an-' + s.id, an); } songs.forEach(x => delete x.mem); s.mem = { b, an }; } src = SongSource(s.mem.b, openChart(s.mem.an, settings.diff)); }
     alive(); sheet(); ['home', 'result', 'paused'].forEach(v => show(v, false)); cur = s; if (N) N.game(true); Game.open(src, { song: s, diff: settings.diff, top }); show('hud');
   });
 }
