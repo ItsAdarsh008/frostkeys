@@ -1,6 +1,7 @@
 package app.frostkeys;
 
 import android.annotation.SuppressLint;
+import android.media.AudioDeviceInfo;
 import android.media.AudioFormat;
 import android.media.AudioManager;
 import android.media.AudioRecord;
@@ -33,6 +34,7 @@ final class Hearing extends Thread {
     private final AudioManager am;
     private final ArrayDeque<byte[]> frames = new ArrayDeque<>();
     private final ArrayDeque<Long> times = new ArrayDeque<>();
+    private final ArrayDeque<Integer> levels = new ArrayDeque<>();
 
     Hearing(AudioManager am) {
         super("hearing");
@@ -44,13 +46,16 @@ final class Hearing extends Thread {
         interrupt();
     }
 
-    private void push(byte[] w, long at) {
+    /** level: 0 for sound as it was played; when the system scaled it to its peaks, how loud it truly was (see output). */
+    private void push(byte[] w, long at, int level) {
         synchronized (frames) {
             frames.add(w.clone());
             times.add(at);
+            levels.add(level);
             while (frames.size() > KEEP) {
                 frames.poll();
                 times.poll();
+                levels.poll();
             }
         }
     }
@@ -58,7 +63,7 @@ final class Hearing extends Thread {
     String drain() {
         synchronized (frames) {
             if (frames.isEmpty()) return "";
-            byte[] out = new byte[frames.size() * (N + 2)];
+            byte[] out = new byte[frames.size() * (N + 4)];
             long now = SystemClock.uptimeMillis();
             int p = 0;
             while (!frames.isEmpty()) {
@@ -66,7 +71,10 @@ final class Hearing extends Thread {
                 int age = (int) Math.max(0, Math.min(65535, now - times.poll()));
                 out[p] = (byte) age;
                 out[p + 1] = (byte) (age >> 8);
-                System.arraycopy(f, 0, out, p + 2, N);
+                int level = levels.poll();
+                out[p + 2] = (byte) level;
+                out[p + 3] = (byte) (level >> 8);
+                System.arraycopy(f, 0, out, p + 4, N);
                 p += N + 2;
             }
             return new String(out, StandardCharsets.ISO_8859_1);
@@ -100,7 +108,8 @@ final class Hearing extends Thread {
             v = new Visualizer(0);
             v.setEnabled(false);
             v.setCaptureSize(N);
-            v.setScalingMode(Visualizer.SCALING_MODE_AS_PLAYED);
+            v.setScalingMode(boosted ? Visualizer.SCALING_MODE_NORMALIZED : Visualizer.SCALING_MODE_AS_PLAYED);
+            v.setMeasurementMode(Visualizer.MEASUREMENT_MODE_PEAK_RMS);
             if (v.setEnabled(true) == Visualizer.SUCCESS) return v;
         } catch (RuntimeException ignored) {
         }
@@ -114,6 +123,18 @@ final class Hearing extends Thread {
         return p;
     }
 
+    /** How much quieter the volume keys make music, in dB. Bluetooth usually turns it down in the earbuds instead. */
+    private float volume() {
+        try {
+            String r = Clicks.route(am);
+            if (r.equals("bt")) return 0;
+            float d = am.getStreamVolumeDb(AudioManager.STREAM_MUSIC, am.getStreamVolume(AudioManager.STREAM_MUSIC), r.equals("wire") ? AudioDeviceInfo.TYPE_WIRED_HEADPHONES : AudioDeviceInfo.TYPE_BUILTIN_SPEAKER);
+            return Float.isNaN(d) ? 0 : Math.max(-60, Math.min(0, d));
+        } catch (RuntimeException e) {
+            return 0;
+        }
+    }
+
     /** Reads the output mix until told to stop (true), or until it stays silent although music is playing (false). */
     private boolean output(Visualizer v) {
         try {
@@ -121,7 +142,9 @@ final class Hearing extends Thread {
             source = "output";
             byte[] w = new byte[N], last = new byte[N], none = new byte[N];
             Arrays.fill(none, (byte) 128);
-            long heard = SystemClock.uptimeMillis(), loudAt = heard, fresh = heard;
+            long heard = SystemClock.uptimeMillis(), loudAt = heard, fresh = heard, asked = 0;
+            float volume = 0;
+            Visualizer.MeasurementPeakRms m = new Visualizer.MeasurementPeakRms();
             while (on) {
                 long t = SystemClock.uptimeMillis();
                 if (v.getWaveForm(w) != Visualizer.SUCCESS) {
@@ -135,11 +158,19 @@ final class Hearing extends Thread {
                 if (peak > 0) works = true;
                 if (peak > 0 || !front) heard = t;
                 if (peak > 24) loudAt = t;
-                if (!boosted && peak > 0 && t - loudAt > 1500) { // very low volume: let the system scale it up
+                if (t - asked > 600) {
+                    volume = volume();
+                    asked = t;
+                }
+                if (!boosted && peak > 0 && (t - loudAt > 700 || volume < -8)) { // low volume: too few steps are left in 8 bits, so the system scales each stretch of sound to its own peak, and the game puts the true ups and downs back
                     v.setScalingMode(Visualizer.SCALING_MODE_NORMALIZED);
                     boosted = true;
                 }
-                push(peak > 0 ? w : none, t);
+                int level = 0;
+                if (boosted) {
+                    level = v.getMeasurementPeakRms(m) == Visualizer.SUCCESS && m.mRms > -9500 ? 2 + Math.max(0, Math.min(20000, m.mRms - Math.round(volume * 100) + 10000)) : 1;
+                }
+                push(peak > 0 ? w : none, t, level);
                 if (!works && t - heard > 2500 && am.isMusicActive()) return false;
                 nap(9); // looks have to overlap for the game to join them
             }
@@ -187,7 +218,7 @@ final class Hearing extends Thread {
                 level = peak > level ? level + (peak - level) * .3f : Math.max(250, level * .9985f);
                 float g = 100f / level;
                 for (int i = 0; i < N; i++) w[i] = (byte) (128 + Math.max(-127, Math.min(127, Math.round(win[i] * g))));
-                push(w, SystemClock.uptimeMillis() - 12);
+                push(w, SystemClock.uptimeMillis() - 12, 0);
             }
         } catch (RuntimeException e) {
             source = "silent";
