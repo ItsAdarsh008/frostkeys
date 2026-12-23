@@ -68,7 +68,7 @@ const Lyrics = (() => {
   function build(i) {
     const box = $('#lyr'), old = page; if (old) { old.el.classList.remove('on'); setTimeout(() => old.el.remove(), 420); } page = null; lit = -1; box.classList.toggle('on', i >= 0); if (i < 0) return;
     const l = parts[i], n = parts[i + 1], e = el('div', 'pg'), c = el('p', 'lc'), q = n && n.t - l.end < 4 ? el('p', 'nl', n.text) : null, s = l.w.map((x, k) => { const w = el('span', '', x[1].trim()); w.dataset.w = w.textContent; w.style.setProperty('--d', clamp(x[2] - x[0], .14, .6).toFixed(2) + 's'); if (k && x[1][0] === ' ') c.append(' '); c.append(w); return w; }); e.append(c); if (q) e.append(q); box.append(e);
-    for (const f of $('#hud').classList.contains('vid') ? [21, 19, 17] : [24, 21, 18.5, 16.5]) { c.style.fontSize = f + 'px'; if (c.scrollHeight <= f * 1.22 * 2 + 3) break; }
+    for (const f of $('#hud').classList.contains('listen') ? [30, 27, 24, 20] : $('#hud').classList.contains('vid') ? [21, 19, 17] : [24, 21, 18.5, 16.5]) { c.style.fontSize = f + 'px'; if (c.scrollHeight <= f * 1.22 * 2 + 3) break; }
     if (q) { const wide = () => q.scrollWidth > q.clientWidth + 1; if (wide()) q.style.fontSize = '15px'; for (let t = n.text; wide() && t.length > 6;) { t = / /.test(t) ? t.replace(/[\s,;:]+\S+$/, '') : t.slice(0, -2); q.textContent = t + '…'; } } // what comes next stays on one row
     page = { el: e, w: l.w, s }; void e.offsetWidth; e.classList.add('on');
   }
