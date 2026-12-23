@@ -48,7 +48,7 @@ final class Hearing extends Thread {
         interrupt();
     }
 
-    /** level: 0 for sound as it was played; when the system scaled it to its peaks, how loud it truly was (see output). */
+    /** level: 30001 and up for sound as it was played, with how far the volume keys turn it down in hundredths of a dB; 0 if that isn't known; below, for sound the system scaled to its peaks, 2 and up for how loud it truly was, 1 if that isn't known. */
     private void push(byte[] w, long at, int level) {
         synchronized (frames) {
             frames.add(w.clone());
@@ -125,15 +125,15 @@ final class Hearing extends Thread {
         return p;
     }
 
-    /** How much quieter the volume keys make music, in dB. Bluetooth usually turns it down in the earbuds instead. */
+    /** How much quieter the volume keys make music, in dB; 1 if there is no telling. Bluetooth usually turns it down in the earbuds instead. */
     private float volume() {
         try {
             String r = Clicks.route(am);
-            if (r.equals("bt")) return 0;
+            if (r.equals("bt")) return 1;
             float d = am.getStreamVolumeDb(AudioManager.STREAM_MUSIC, am.getStreamVolume(AudioManager.STREAM_MUSIC), r.equals("wire") ? AudioDeviceInfo.TYPE_WIRED_HEADPHONES : AudioDeviceInfo.TYPE_BUILTIN_SPEAKER);
-            return Float.isNaN(d) ? 0 : Math.max(-60, Math.min(0, d));
+            return Float.isNaN(d) ? 1 : Math.max(-60, Math.min(0, d));
         } catch (RuntimeException e) {
-            return 0;
+            return 1;
         }
     }
 
@@ -145,7 +145,7 @@ final class Hearing extends Thread {
             byte[] w = new byte[N], last = new byte[N], none = new byte[N];
             Arrays.fill(none, (byte) 128);
             long heard = SystemClock.uptimeMillis(), loudAt = heard, fresh = heard, asked = 0;
-            float volume = 0;
+            float volume = 1;
             Visualizer.MeasurementPeakRms m = new Visualizer.MeasurementPeakRms();
             while (on) {
                 long t = SystemClock.uptimeMillis();
@@ -159,18 +159,22 @@ final class Hearing extends Thread {
                 if (t - fresh > 300) peak = 0;
                 if (peak > 0) works = true;
                 if (peak > 0 || !front) heard = t;
-                if (peak > 24) loudAt = t;
+                if (peak > 4) loudAt = t;
                 if (t - asked > 600) {
                     volume = volume();
                     asked = t;
                 }
-                if (!boosted && !plain && peak > 0 && (t - loudAt > 700 || volume < -8)) { // low volume: too few steps are left in 8 bits, so the system scales each stretch of sound to its own peak, and the game puts the true ups and downs back
+                if (!boosted && !plain && peak > 0 && (t - loudAt > 1500 || volume < -29)) { // very low volume: too few steps are left in 8 bits, so the system scales each stretch of sound to its own peak, and the game puts the true ups and downs back
                     v.setScalingMode(Visualizer.SCALING_MODE_NORMALIZED);
                     boosted = true;
+                } else if (boosted && volume <= 0 && volume > -26) {
+                    v.setScalingMode(Visualizer.SCALING_MODE_AS_PLAYED);
+                    boosted = false;
+                    loudAt = t;
                 }
-                int level = 0;
+                int level = volume > 0 ? 0 : 30001 + Math.round(-volume * 100);
                 if (boosted) {
-                    level = v.getMeasurementPeakRms(m) == Visualizer.SUCCESS && m.mRms > -9500 ? 2 + Math.max(0, Math.min(20000, m.mRms - Math.round(volume * 100) + 10000)) : 1;
+                    level = v.getMeasurementPeakRms(m) == Visualizer.SUCCESS && m.mRms > -9500 ? 2 + Math.max(0, Math.min(20000, m.mRms - Math.round(Math.min(0, volume) * 100) + 10000)) : 1;
                 }
                 push(peak > 0 ? w : none, t, level);
                 if (!works && t - heard > 2500 && am.isMusicActive()) return false;
