@@ -1,0 +1,158 @@
+12-23 10:24:41.480 I/ndroid.systemui(  979): JIT allocated 53KB for compiled code of java.lang.Object com.google.android.systemui.dagger.DaggerSysUIGoogleGlobalRootComponent$WMComponentImpl$SwitchingProvider.get10()
+12-23 10:24:41.480 I/ndroid.systemui(  979): Compiler allocated 6583KB to compile java.lang.Object com.google.android.systemui.dagger.DaggerSysUIGoogleGlobalRootComponent$WMComponentImpl$SwitchingProvider.get10()
+12-23 10:24:41.850 I/ndroid.systemui(  979): Compiler allocated 5162KB to compile java.lang.Object com.google.android.systemui.dagger.DaggerSysUIGoogleGlobalRootComponent$WMComponentImpl$SwitchingProvider.get6()
+12-23 10:24:41.896 D/nativeloader( 1481): Configuring clns-shared-10 for other apk . target_sdk_version=35, uses_libraries=, library_path=/system_ext/priv-app/GoogleServicesFramework/lib/x86_64:/system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk!/lib/x86_64:/system/lib64:/system
+12-23 10:24:42.136 I/PhoneGlobals( 1154): Dismissing depersonal panelLOADED
+12-23 10:24:42.356 I/ndroid.systemui(  979): Compiler allocated 4324KB to compile java.lang.Object com.google.android.systemui.dagger.DaggerSysUIGoogleGlobalRootComponent$WMComponentImpl$SwitchingProvider.get8()
+12-23 10:24:42.602 W/PhoneGlobals( 1154): Can't get phone with sub id = -1
+12-23 10:24:42.620 D/nativeloader( 2819): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:li
+12-23 10:24:42.782 I/GoogleSettingsUtils( 1481): Updated ID in checkin_id_token file [CONTEXT service_id=130 ]
+12-23 10:24:42.897 W/HWUI    (  979): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-23 10:24:43.321 I/ndroid.systemui(  979): JIT allocated 54KB for compiled code of java.lang.Object com.google.android.systemui.dagger.DaggerSysUIGoogleGlobalRootComponent$WMComponentImpl$SwitchingProvider.get9()
+12-23 10:24:43.329 I/ndroid.systemui(  979): Compiler allocated 5772KB to compile java.lang.Object com.google.android.systemui.dagger.DaggerSysUIGoogleGlobalRootComponent$WMComponentImpl$SwitchingProvider.get9()
+12-23 10:24:43.846 W/gle.android.gms( 1481): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 2 weak references
+12-23 10:24:44.454 W/PhoneGlobals( 1154): Can't get phone with sub id = -1
+12-23 10:24:44.554 I/AiAiEcho( 1557): AppFetcherImpl onPackageChanged com.google.android.googlesdksetup.
+12-23 10:24:44.592 D/ShortcutService(  582): changing package: com.google.android.googlesdksetup userId0
+12-23 10:24:44.592 D/ShortcutService(  582): handlePackageChanged: com.google.android.googlesdksetup user=0
+12-23 10:24:44.592 D/ShortcutService(  582): rescanPackageIfNeeded 0@com.google.android.googlesdksetup, forceRescan=true , isNewApp=true
+12-23 10:24:44.592 D/ShortcutService(  582): Package com.google.android.googlesdksetup has 0 manifest shortcut(s), and 0 share target(s)
+12-23 10:24:44.796 I/AiAiEcho( 1557): AppIndexer Package:[com.google.android.googlesdksetup] UserProfile:[0] Enabled:[true].
+12-23 10:24:44.796 I/AiAiEcho( 1557): AppFetcherImplV2 updateApps package:[com.google.android.googlesdksetup], userId:[0], reason:[package is updated.].
+12-23 10:24:44.892 I/AiAiEcho( 1557): Settings changed for uri: content://settings/secure/dropbox:data_app_crash
+12-23 10:24:45.497 D/CarrierSvcBindHelper( 1154): onPackageModified: com.google.android.googlesdksetup
+12-23 10:24:45.503 D/ImsResolver( 1154): maybeAddedImsService, packageName: com.google.android.googlesdksetup
+12-23 10:24:45.566 W/ActivityManager(  582): Scheduling restart of crashed service com.google.android.devicelockcontroller/androidx.work.impl.background.systemjob.SystemJobService in 1000ms for connection
+12-23 10:24:45.794 I/binder  (    0): undelivered transaction 102225, process died.
+12-23 10:24:45.666 E/JobServiceContext(  582): Binding died for com.google.android.devicelockcontroller but no running job on this context
+12-23 10:24:46.534 D/PackageUpdatedTask( 1235): Package updated: mOp=UPDATE packages=[com.google.android.googlesdksetup]
+12-23 10:24:46.556 W/AllAppsList( 1235): updatePromiseInstallInfo: no Activities matched updated package, removing all apps from package=com.google.android.googlesdksetup
+12-23 10:24:48.158 D/nativeloader( 3098): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:li
+12-23 10:24:48.539 D/nativeloader( 3143): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:li
+12-23 10:24:48.897 W/ActivityManager(  582): Scheduling restart of crashed service com.google.android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl in 1000ms for connection
+12-23 10:24:48.926 W/ActivityManager(  582): Rescheduling restart of crashed service com.google.android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl in 9971ms for mem-pressure-event
+12-23 10:24:49.029 W/ActivityManager(  582): Rescheduling restart of crashed service com.google.android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl in 868ms for mem-pressure-event
+12-23 10:24:49.053 D/ActivityManager(  582): freezing 1683 com.google.android.googlesdksetup
+12-23 10:24:49.062 W/AutofillManagerServiceImpl(  582): remote service died: RemoteInlineSuggestionRenderService[ComponentInfo{com.google.android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl} 264970678 (unbound)]
+12-23 10:24:49.683 D/nativeloader( 3262): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:li
+12-23 10:24:50.055 W/.apps.wellbeing( 1442): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 1 weak references
+12-23 10:24:50.063 W/.apps.wellbeing( 1442): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GoogleSafetyCenterResources@350820360/GoogleSafetyCenterResources.apk' with 1 weak references
+12-23 10:24:50.155 D/nativeloader( 3341): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:li
+12-23 10:24:50.552 D/PrefCtrlListHelper( 1166): Could not find Context-only controller for pref: com.google.android.settings.update.GoogleSystemUpdatePreferenceController
+12-23 10:24:50.561 D/PrefCtrlListHelper( 1166): Could not find Context-only controller for pref: com.google.android.settings.update.GoogleSystemUpdatePreferenceController
+12-23 10:24:50.570 D/PrefCtrlListHelper( 1166): Could not find Context-only controller for pref: com.google.android.settings.update.GoogleSystemUpdatePreferenceController
+12-23 10:24:50.999 V/GraphicsEnableAngleCtrl( 1166): Value of persist.graphics.egl is: 
+12-23 10:24:51.177 D/PrefCtrlListHelper( 1166): Could not find Context-only controller for pref: com.android.settings.development.transcode.TranscodeGlobalTogglePreferenceController
+12-23 10:24:51.656 V/GraphicsEnableAngleCtrl( 1166): Value of persist.graphics.egl is: 
+12-23 10:24:51.805 D/PrefCtrlListHelper( 1166): Could not find Context-only controller for pref: com.android.settings.development.transcode.TranscodeGlobalTogglePreferenceController
+12-23 10:24:51.972 W/.apps.wellbeing( 1442): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 1 weak references
+12-23 10:24:52.000 W/.apps.wellbeing( 1442): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GoogleSafetyCenterResources@350820360/GoogleSafetyCenterResources.apk' with 1 weak references
+12-23 10:24:52.008 D/nativeloader( 3420): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:li
+12-23 10:24:52.154 D/nativeloader( 3455): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:li
+12-23 10:24:52.186 D/nativeloader( 3434): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:li
+12-23 10:24:52.282 D/nativeloader( 3435): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:li
+12-23 10:24:52.845 D/Backup  ( 3435): [BackupGoogleSettingsIO] Back up or restore entry point is not enabled
+12-23 10:24:52.869 I/ebvk$a  ( 3435): Unable to retrieve flag snapshot for com.google.android.gms.googlesettings#com.google.android.gms, using defaults.
+12-23 10:24:53.040 I/BugleShortcuts( 3420): Clearing shortcuts for DB recreation
+12-23 10:24:53.230 W/gle.android.gms( 1481): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 1 weak references
+12-23 10:24:53.339 D/Backup  ( 3435): [BackupGoogleSettingsIO] Back up or restore entry point is not enabled
+12-23 10:24:53.918 I/BugleSearch( 3420): Queues icing index rebuild work item. [CONTEXT class_name="IcingSyncManagerListener" ]
+12-23 10:24:54.416 W/OverlayManager(  582): service 'idmap' died
+12-23 10:24:54.793 I/BugleRcsProvisioning( 3420): BugleSystemBindingManager: onBootComplete
+12-23 10:24:55.563 I/BugleBackup( 3420): Registering preference change listener for "buglesub_-1".
+12-23 10:24:55.584 I/BugleBackup( 3420): Registering preference change listener for "buglesub_1".
+12-23 10:24:55.785 D/nativeloader( 3653): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:li
+12-23 10:24:56.965 W/.apps.wellbeing( 1442): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 1 weak references
+12-23 10:24:56.967 W/.apps.wellbeing( 1442): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GoogleSafetyCenterResources@350820360/GoogleSafetyCenterResources.apk' with 1 weak references
+12-23 10:24:57.983 I/AiAiEcho( 1557): Settings changed for uri: content://settings/secure/dropbox:data_app_crash
+12-23 10:24:58.326 W/gle.android.gms( 1481): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 1 weak references
+12-23 10:24:58.623 I/BugleRcsProvisioning( 3420): BugleSystemBindingManager: onBuglePhenotypeFlagChanged
+12-23 10:24:59.645 I/BugleRcsProvisioning( 3420): BugleSystemBindingManager: onBuglePhenotypeFlagChanged
+12-23 10:25:00.323 D/PrefCtrlListHelper( 1166): Could not find Context-only controller for pref: com.google.android.settings.update.GoogleSystemUpdatePreferenceController
+12-23 10:25:00.333 D/PrefCtrlListHelper( 1166): Could not find Context-only controller for pref: com.google.android.settings.update.GoogleSystemUpdatePreferenceController
+12-23 10:25:00.347 D/PrefCtrlListHelper( 1166): Could not find Context-only controller for pref: com.google.android.settings.update.GoogleSystemUpdatePreferenceController
+12-23 10:25:00.404 W/ActivityManager(  582): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.appsearchindexing.impl.AppSearchIndexUpdateJobService in 1000ms for connection
+12-23 10:25:00.404 W/ActivityManager(  582): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService in 10999ms for connection
+12-23 10:25:00.587 I/binder  (    0): undelivered transaction 223163, process died.
+12-23 10:25:00.537 V/GraphicsEnableAngleCtrl( 1166): Value of persist.graphics.egl is: 
+12-23 10:25:00.608 D/PrefCtrlListHelper( 1166): Could not find Context-only controller for pref: com.android.settings.development.transcode.TranscodeGlobalTogglePreferenceController
+12-23 10:25:00.733 D/nativeloader( 3803): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:li
+12-23 10:25:01.329 V/GraphicsEnableAngleCtrl( 1166): Value of persist.graphics.egl is: 
+12-23 10:25:01.435 D/PrefCtrlListHelper( 1166): Could not find Context-only controller for pref: com.android.settings.development.transcode.TranscodeGlobalTogglePreferenceController
+12-23 10:25:01.557 W/.apps.wellbeing( 1442): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 1 weak references
+12-23 10:25:01.559 W/.apps.wellbeing( 1442): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GoogleSafetyCenterResources@350820360/GoogleSafetyCenterResources.apk' with 1 weak references
+12-23 10:25:01.818 I/BugleRcsProvisioning( 3420): BugleSystemBindingManager: onBuglePhenotypeFlagChanged
+12-23 10:25:02.395 I/BugleRcsProvisioning( 3420): BugleSystemBindingManager: onBuglePhenotypeFlagChanged
+12-23 10:25:03.962 I/init    (    0): processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:47)
+12-23 10:25:04.010 I/init    (    0): processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-23 10:25:04.011 I/init    (    0): starting service 'exec 23 (/system/bin/lmkd --reinit)'...
+12-23 10:25:04.032 I/init    (    0): ... started service 'exec 23 (/system/bin/lmkd --reinit)' has pid 3939
+12-23 10:25:03.903 I/lowmemorykiller(  161): lmkd data connection established
+12-23 10:25:03.939 I/lowmemorykiller(  161): Using psi monitors for memory pressure detection
+12-23 10:25:03.939 I/lowmemorykiller(  161): Properties reinitilized
+12-23 10:25:03.939 I/lowmemorykiller( 3939): lmkd updated properties successfully
+12-23 10:25:03.939 I/lowmemorykiller(  161): lmkd data connection dropped
+12-23 10:25:03.939 I/lowmemorykiller(  161): closing lmkd data connection
+12-23 10:25:04.100 I/init    (    0): Service 'exec 23 (/system/bin/lmkd --reinit)' (pid 3939) exited with status 0 oneshot service took 0.083000 seconds in background
+12-23 10:25:04.118 I/init    (    0): Sending signal 9 to service 'exec 23 (/system/bin/lmkd --reinit)' (pid 3939) process group...
+12-23 10:25:04.345 W/.apps.wellbeing( 1442): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 1 weak references
+12-23 10:25:04.346 W/.apps.wellbeing( 1442): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GoogleSafetyCenterResources@350820360/GoogleSafetyCenterResources.apk' with 1 weak references
+12-23 10:25:05.665 W/OverlayManager(  582): service 'idmap' died
+12-23 10:25:05.868 W/HWUI    ( 3938): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-23 10:25:06.096 W/gle.android.gms( 1481): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 1 weak references
+12-23 10:25:07.496 I/Bugle   ( 3420): BugleStartup: Registering SIM change receiver...
+12-23 10:25:07.497 I/Bugle   ( 3420): BugleStartup: Updating app config...
+12-23 10:25:07.506 I/Bugle   ( 3420): BugleStartup: Done with SIM change receiver & app config.
+12-23 10:25:07.506 I/Bugle   ( 3420): BugleStartup: Handling shared prefs upgrade & Load MMS Configuration...
+12-23 10:25:07.539 I/BugleSimStateTracker( 3420): Updating PhoneSimState
+12-23 10:25:07.547 I/BugleSimStateTracker( 3420): Is carrier config for identified carrier: true
+12-23 10:25:07.553 I/BugleSimStateTracker( 3420): Looking up Fi through package names.
+12-23 10:25:07.559 I/Bugle   ( 3420): BugleStartup: Initializing RCS availability...
+12-23 10:25:07.566 I/Bugle   ( 3420): BugleStartup: Done with RCS availability.
+12-23 10:25:07.566 I/Bugle   ( 3420): BugleStartup: Done initializing with enabled individual init failures.
+12-23 10:25:07.578 I/BugleSimStateTracker( 3420): default call SIM: redacted-pii:sim_id[chars:20,last3:897], default sms SIM redacted-pii:sim_id[chars:20,last3:897]. default data SIM redacted-pii:sim_id[chars:20,last3:897].
+12-23 10:25:07.599 I/BugleSimStateTracker( 3420): Looking up Fi through package names.
+12-23 10:25:07.601 I/BugleSimStateTracker( 3420): allNewlyBuiltSimSubscriptionInfos (simId, loggableGuid): [(redacted-pii:sim_id[chars:20,last3:897], ef284837-69f4-45ac-8156-57c33c8b89fa)]
+12-23 10:25:07.602 I/BugleSimStateTracker( 3420): Storing updatedSimSubscriptionInfos: [(redacted-pii:sim_id[chars:20,last3:897], ef284837-69f4-45ac-8156-57c33c8b89fa)]
+12-23 10:25:07.615 I/BugleSimStateTracker( 3420): Default call SIM changed. Broadcasting SIM SWAP. Old simId redacted-pii:sim_id[chars:0,last3:], new simId: redacted-pii:sim_id[chars:20,last3:897]
+12-23 10:25:07.616 I/BugleSimStateTracker( 3420): Default SMS SIM changed. Old simId redacted-pii:sim_id[chars:0,last3:], new simId: redacted-pii:sim_id[chars:20,last3:897]
+12-23 10:25:07.616 I/BugleSimStateTracker( 3420): Broadcasting SIM_LOADED event for newly loaded SIMs: [(redacted-pii:sim_id[chars:20,last3:897], ef284837-69f4-45ac-8156-57c33c8b89fa)]
+12-23 10:25:08.001 V/DynamiteModule( 3420): Dynamite loader version >= 2, using loadModule2NoCrashUtils
+12-23 10:25:09.021 W/.apps.wellbeing( 1442): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 1 weak references
+12-23 10:25:09.023 W/.apps.wellbeing( 1442): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GoogleSafetyCenterResources@350820360/GoogleSafetyCenterResources.apk' with 1 weak references
+12-23 10:25:09.145 I/BugleRcsProvisioning( 3420): BugleSystemBindingManager: onBuglePhenotypeFlagChanged
+12-23 10:25:09.538 I/BugleRcsProvisioning( 3420): BugleSystemBindingManager: onBuglePhenotypeFlagChanged
+12-23 10:25:09.823 I/BugleRcsProvisioning( 3420): BugleSystemBindingManager: onBuglePhenotypeFlagChanged
+12-23 10:25:14.844 I/BugleRcsProvisioning( 3420): BugleSystemBindingManager: onBuglePhenotypeFlagChanged
+12-23 10:25:18.309 I/RescueParty(  582): Starting to observe: [android], updated namespace: lmkd_native
+12-23 10:25:18.532 I/init    (    0): processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:47)
+12-23 10:25:18.566 I/init    (    0): processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-23 10:25:18.597 I/init    (    0): starting service 'exec 24 (/system/bin/lmkd --reinit)'...
+12-23 10:25:18.477 I/lowmemorykiller(  161): lmkd data connection established
+12-23 10:25:18.513 I/lowmemorykiller(  161): Using psi monitors for memory pressure detection
+12-23 10:25:18.513 I/lowmemorykiller(  161): Properties reinitilized
+12-23 10:25:18.513 I/lowmemorykiller( 4272): lmkd updated properties successfully
+12-23 10:25:18.513 I/lowmemorykiller(  161): lmkd data connection dropped
+12-23 10:25:18.513 I/lowmemorykiller(  161): closing lmkd data connection
+12-23 10:25:18.624 I/init    (    0): ... started service 'exec 24 (/system/bin/lmkd --reinit)' has pid 4272
+12-23 10:25:18.674 I/init    (    0): Service 'exec 24 (/system/bin/lmkd --reinit)' (pid 4272) exited with status 0 oneshot service took 0.071000 seconds in background
+12-23 10:25:18.682 I/init    (    0): Sending signal 9 to service 'exec 24 (/system/bin/lmkd --reinit)' (pid 4272) process group...
+12-23 10:25:20.914 I/ndroid.systemui(  979): JIT allocated 54KB for compiled code of java.lang.Object com.google.android.systemui.dagger.DaggerSysUIGoogleGlobalRootComponent$WMComponentImpl$SwitchingProvider.get2()
+12-23 10:25:20.914 I/ndroid.systemui(  979): Compiler allocated 6155KB to compile java.lang.Object com.google.android.systemui.dagger.DaggerSysUIGoogleGlobalRootComponent$WMComponentImpl$SwitchingProvider.get2()
+12-23 10:25:30.090 W/ssioncontroller(  995): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GoogleSafetyCenterResources@350820360/GoogleSafetyCenterResources.apk' with 1 weak references
+12-23 10:25:30.740 W/.apps.wellbeing( 1442): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 1 weak references
+12-23 10:25:30.740 W/.apps.wellbeing( 1442): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GoogleSafetyCenterResources@350820360/GoogleSafetyCenterResources.apk' with 1 weak references
+12-23 10:25:31.701 I/BugleRcsProvisioning( 3420): BugleSystemBindingManager: onBuglePhenotypeFlagChanged
+12-23 10:25:32.069 W/.apps.wellbeing( 1442): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 1 weak references
+12-23 10:25:32.070 W/.apps.wellbeing( 1442): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GoogleSafetyCenterResources@350820360/GoogleSafetyCenterResources.apk' with 1 weak references
+12-23 10:25:33.164 W/HWUI    ( 4386): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-23 10:25:33.843 W/HWUI    (  582): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-23 10:25:37.101 W/PlatformConfigurator( 1284): Update for unknown DeviceConfig package com.google.android.gms.googlesettings#com.google.android.gms [CONTEXT service_id=204 ]
+12-23 10:25:37.101 W/PlatformConfigurator( 1284): daaf: No package exists for config package: com.google.android.gms.googlesettings#com.google.android.gms
+12-23 10:25:50.424 E/SliceManager( 3803): android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+12-23 10:25:50.660 I/binder  (    0): undelivered transaction 363926, process died.
+12-23 10:25:50.663 I/binder  (    0): undelivered transaction 369188, process died.
+12-23 10:25:50.667 I/binder  (    0): undelivered transaction 358159, process died.
+12-23 10:25:50.671 I/binder  (    0): undelivered transaction 378343, process died.
+12-23 10:25:50.507 I/MR2ServiceImpl(  582): unregisterManager | package: com.android.settings, user: 0, manager: 2, died: true
+12-23 10:25:50.507 I/MR2ServiceImpl(  582): unregisterManager | package: com.android.settings, user: 0, manager: 3, died: true

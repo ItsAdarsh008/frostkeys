@@ -1,0 +1,3 @@
+[V] will control stream=3 (STREAM_MUSIC)
+[V] will set volume to index=4
+[V] Connecting to AudioService

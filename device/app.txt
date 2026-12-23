@@ -1,0 +1,308 @@
+12-23 10:25:03.874 I/app.frostkeys( 3938): Using CollectorTypeCMC GC.
+12-23 10:25:03.875 W/app.frostkeys( 3938): Unexpected CPU variant for x86: x86_64.
+12-23 10:25:03.875 W/app.frostkeys( 3938): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-23 10:25:03.892 E/app.frostkeys( 3938): Not starting debugger since process cannot load the jdwp agent.
+12-23 10:25:03.894 D/nativeloader( 3938): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-23 10:25:04.087 D/nativeloader( 3938): Configuring clns-7 for other apk /data/app/~~MsVl49c7g-fAdRMLFmu6BA==/app.frostkeys-8Y4AMohF5SBUBfVYYMaGNw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~MsVl49c7g-fAdRMLFmu6BA==/app.frostkeys-8Y4AMohF5SBUBfVYYMaGNw==/lib/x86_64
+12-23 10:25:04.087 D/CompatChangeReporter( 3938): Compat change id reported: 202956589; UID 10209; state: ENABLED
+12-23 10:25:04.126 V/GraphicsEnvironment( 3938): Currently set values for:
+12-23 10:25:04.126 V/GraphicsEnvironment( 3938):   angle_gl_driver_selection_pkgs=[]
+12-23 10:25:04.126 V/GraphicsEnvironment( 3938):   angle_gl_driver_selection_values=[]
+12-23 10:25:04.126 V/GraphicsEnvironment( 3938): Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-23 10:25:04.126 V/GraphicsEnvironment( 3938): Neither updatable production driver nor prerelease driver is supported.
+12-23 10:25:04.330 I/WebViewFactory( 3938): Loading com.google.android.webview version 124.0.6367.219 (code 636771938)
+12-23 10:25:04.332 V/ResourcesManager( 3938): The following library key has been added: ResourcesKey{ mHash=f2613c85 mResDir=null mSplitDirs=[] mOverlayDirs=[/product/overlay/EmulationPixel7/EmulationPixel7Overlay.apk,/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk] m
+12-23 10:25:04.340 W/ziparchive( 3938): Unable to open '/data/app/~~13xVPiFIiPOAsWZIee7Dfg==/com.google.android.trichromelibrary_636771938-FgRyJXwYyq6ecvasiFIaUw==/TrichromeLibrary.dm': No such file or directory
+12-23 10:25:04.340 W/ziparchive( 3938): Unable to open '/data/app/~~13xVPiFIiPOAsWZIee7Dfg==/com.google.android.trichromelibrary_636771938-FgRyJXwYyq6ecvasiFIaUw==/TrichromeLibrary.dm': No such file or directory
+12-23 10:25:04.340 W/app.frostkeys( 3938): Entry not found
+12-23 10:25:04.340 D/nativeloader( 3938): Configuring clns-8 for other apk /data/app/~~13xVPiFIiPOAsWZIee7Dfg==/com.google.android.trichromelibrary_636771938-FgRyJXwYyq6ecvasiFIaUw==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~LxG6ud2T3Dns6qVZaSJzPw==/co
+12-23 10:25:04.340 D/ApplicationLoaders( 3938): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-23 10:25:04.348 D/nativeloader( 3938): Configuring clns-9 for other apk /data/app/~~LxG6ud2T3Dns6qVZaSJzPw==/com.google.android.webview-kr5i1Q8nBcwUAdgTIifAhw==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~LxG6ud2T3Dns6qVZaSJzPw==/com.google.android.webview-
+12-23 10:25:04.410 I/cr_WVCFactoryProvider( 3938): Loaded version=124.0.6367.219 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+12-23 10:25:04.454 D/nativeloader( 3938): Load /data/app/~~13xVPiFIiPOAsWZIee7Dfg==/com.google.android.trichromelibrary_636771938-FgRyJXwYyq6ecvasiFIaUw==/TrichromeLibrary.apk!/lib/x86_64/libmonochrome_64.so using ns clns-9 from class loader (caller=/data/app/~~LxG6ud2T3Dns6qVZaSJzPw==/com.google.an
+12-23 10:25:04.465 D/nativeloader( 3938): Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~LxG6ud2T3Dns6qVZaSJzPw==/com.google.android.webview-kr5i1Q8nBcwUAdgTIifAhw==/WebViewGoogle.apk): ok
+12-23 10:25:04.482 D/CompatChangeReporter( 3938): Compat change id reported: 279646685; UID 10209; state: ENABLED
+12-23 10:25:04.496 I/cr_LibraryLoader( 3938): Successfully loaded native library
+12-23 10:25:04.499 I/cr_CachingUmaRecorder( 3938): Flushed 6 samples from 6 histograms, 0 samples were dropped.
+12-23 10:25:04.555 E/cr_VariationsSeedLoader( 3938): Failed loading variations seed. Variations disabled.
+12-23 10:25:04.604 I/cr_CombinedPProvider( 3938): #registerProvider() provider:WV.V7@4167687 isPolicyCacheEnabled:false policyProvidersSize:0
+12-23 10:25:04.605 I/cr_PolicyProvider( 3938): #setManagerAndSource() 0
+12-23 10:25:04.657 I/chromium( 3938): [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-23 10:25:04.660 I/cr_VariationsUtils( 3938): Failed reading seed file "/data/user/0/app.frostkeys/app_webview/variations_seed_new"
+12-23 10:25:04.660 I/chromium( 3938): [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-23 10:25:04.660 I/cr_VariationsUtils( 3938): Failed reading seed file "/data/user/0/app.frostkeys/app_webview/variations_seed"
+12-23 10:25:04.721 I/cr_VariationsUtils( 3938): Requesting new seed from IVariationsSeedServer
+12-23 10:25:04.956 I/cr_CombinedPProvider( 3938): #linkNativeInternal() 1
+12-23 10:25:04.957 I/cr_AppResProvider( 3938): #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+12-23 10:25:04.957 I/cr_PolicyProvider( 3938): #notifySettingsAvailable() 0
+12-23 10:25:04.957 I/cr_CombinedPProvider( 3938): #onSettingsAvailable() 0
+12-23 10:25:04.957 I/cr_CombinedPProvider( 3938): #flushPolicies()
+12-23 10:25:05.195 W/chromium( 3938): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-23 10:25:05.577 D/CompatChangeReporter( 3938): Compat change id reported: 309578419; UID 10209; state: ENABLED
+12-23 10:25:05.709 W/cr_media( 3938): BLUETOOTH_CONNECT permission is missing.
+12-23 10:25:05.709 W/cr_media( 3938): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-23 10:25:05.747 W/HWUI    ( 3938): Unknown dataspace 0
+12-23 10:25:05.868 W/HWUI    ( 3938): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-23 10:25:05.887 I/Gralloc4( 3938): mapper 4.x is not supported
+12-23 10:25:11.875 I/Choreographer( 3938): Skipped 303 frames!  The application may be doing too much work on its main thread.
+12-23 10:25:11.961 I/HWUI    ( 3938): Davey! duration=5234ms; Flags=0, FrameTimelineVsyncId=8430, IntendedVsync=59241251668, Vsync=59241251668, InputEventId=0, HandleInputStart=59241533505, AnimationStart=59241534777, PerformTraversalsStart=59243898370, DrawStart=59243933152, FrameDeadline=592579183
+12-23 10:25:12.518 I/SELFTEST( 3938): uptime=65103
+12-23 10:25:12.564 I/SELFTEST( 3938): uptime=65150
+12-23 10:25:12.576 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST view music 412 915 2.625 Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36", source: https://app.frostkeys/self
+12-23 10:25:13.515 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:13.531 I/Choreographer( 3938): Skipped 53 frames!  The application may be doing too much work on its main thread.
+12-23 10:25:13.534 I/HWUI    ( 3938): Davey! duration=941ms; Flags=0, FrameTimelineVsyncId=9047, IntendedVsync=65157918098, Vsync=65157918098, InputEventId=0, HandleInputStart=65159385010, AnimationStart=65159385801, PerformTraversalsStart=65160381265, DrawStart=65160411521, FrameDeadline=6517458476
+12-23 10:25:14.460 I/HWUI    ( 3938): Davey! duration=1300ms; Flags=0, FrameTimelineVsyncId=9075, IntendedVsync=65224584762, Vsync=66107918060, InputEventId=0, HandleInputStart=66117182909, AnimationStart=66117183801, PerformTraversalsStart=66117966618, DrawStart=66117996382, FrameDeadline=666245847
+12-23 10:25:17.890 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST ready true true", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:17.890 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:17.891 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST home fps 0 quality 0 tilt -0.004698786995708286,0", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:17.904 I/Choreographer( 3938): Skipped 198 frames!  The application may be doing too much work on its main thread.
+12-23 10:25:17.908 I/SELFTEST( 3938): uptime=70494
+12-23 10:25:17.926 I/HWUI    ( 3938): Davey! duration=3400ms; Flags=0, FrameTimelineVsyncId=9373, IntendedVsync=67091251354, Vsync=67091251354, InputEventId=0, HandleInputStart=67092233715, AnimationStart=67092235137, PerformTraversalsStart=67092557658, DrawStart=67092587532, FrameDeadline=671079180
+12-23 10:25:18.056 I/SELFTEST( 3938): uptime=70641
+12-23 10:25:18.177 I/SELFTEST( 3938): uptime=70763
+12-23 10:25:18.301 I/SELFTEST( 3938): uptime=70886
+12-23 10:25:18.415 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST clock 0 12176 took 0", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:18.415 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:18.415 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST clock 1 12311 took 27", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:18.416 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST clock 2 12445 took 1", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:18.416 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST clock 3 12568 took 3", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:18.547 I/SELFTEST( 3938): uptime=71133
+12-23 10:25:18.669 I/SELFTEST( 3938): uptime=71254
+12-23 10:25:18.727 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST clock 4 12767 took 97", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:18.727 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:18.727 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST clock 5 12936 took 0", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:18.843 I/SELFTEST( 3938): uptime=71429
+12-23 10:25:18.978 I/SELFTEST( 3938): uptime=71564
+12-23 10:25:19.001 I/HWUI    ( 3938): Davey! duration=3646ms; Flags=0, FrameTimelineVsyncId=9387, IntendedVsync=67174584684, Vsync=70474584552, InputEventId=0, HandleInputStart=70492380319, AnimationStart=70492381671, PerformTraversalsStart=70492848377, DrawStart=70492881687, FrameDeadline=710245845
+12-23 10:25:19.011 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST clock 6 13115 took 19", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:19.011 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST clock 7 13246 took 3", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:19.054 I/HWUI    ( 3938): Davey! duration=791ms; Flags=0, FrameTimelineVsyncId=9402, IntendedVsync=70507917884, Vsync=70991251198, InputEventId=0, HandleInputStart=71001763993, AnimationStart=71001764644, PerformTraversalsStart=71006151764, DrawStart=71006185895, FrameDeadline=7135791785
+12-23 10:25:19.269 D/TrafficStats( 3938): tagSocket(193) with statsTag=0xffffffff, statsUid=-1
+12-23 10:25:19.270 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:19.281 D/TrafficStats( 3938): tagSocket(216) with statsTag=0xffffffff, statsUid=-1
+12-23 10:25:19.367 D/TrafficStats( 3938): tagSocket(233) with statsTag=0xffffffff, statsUid=-1
+12-23 10:25:19.585 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:19.623 W/app.frostkeys( 3938): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~LxG6ud2T3Dns6qVZaSJzPw==/com.google.android.webview-kr5i1Q8nBcwUAdgTIifAhw==/WebViewGoogle.apk' with 2 weak references
+12-23 10:25:20.512 I/Choreographer( 3938): Skipped 39 frames!  The application may be doing too much work on its main thread.
+12-23 10:25:20.545 I/HWUI    ( 3938): Davey! duration=969ms; Flags=0, FrameTimelineVsyncId=9532, IntendedVsync=71874584496, Vsync=72157917818, InputEventId=0, HandleInputStart=72174544642, AnimationStart=72174545493, PerformTraversalsStart=72199634955, DrawStart=72199666402, FrameDeadline=7245791780
+12-23 10:25:20.816 I/AAudio  ( 3938): AAudioStreamBuilder_openStream() called ----------------------------------------
+12-23 10:25:20.819 I/AudioStreamBuilder( 3938): rate   =  48000, channels  = 2, channelMask = 0x80000003, format   = 5, sharing = SH, dir = OUTPUT
+12-23 10:25:20.819 I/AudioStreamBuilder( 3938): device =      0, sessionId = -1, perfMode = 12, callback: ON with frames = 4360
+12-23 10:25:20.819 I/AudioStreamBuilder( 3938): usage  =      1, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+12-23 10:25:20.819 I/AudioStreamBuilder( 3938): privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+12-23 10:25:20.819 D/app.frostkeys( 3938): PlayerBase::PlayerBase()
+12-23 10:25:20.828 D/AudioStreamTrack( 3938): open(), request notificationFrames = -8, frameCount = 0
+12-23 10:25:20.893 D/AudioStreamTrack( 3938): open() flags changed from 0x00000104 to 0x00000000
+12-23 10:25:20.893 D/AudioStreamTrack( 3938): open() perfMode changed from 12 to 10
+12-23 10:25:20.893 D/AAudioStream( 3938): setState(s#1) from 0 to 2
+12-23 10:25:20.895 I/AAudio  ( 3938): AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
+12-23 10:25:20.896 D/AAudio  ( 3938): AAudioStream_requestStart(s#1) called --------------
+12-23 10:25:20.896 D/AAudioStream( 3938): setState(s#1) from 2 to 3
+12-23 10:25:20.915 D/AudioStreamLegacy( 3938): onAudioDeviceUpdate(deviceId = 2)
+12-23 10:25:20.924 D/AAudio  ( 3938): AAudioStream_requestStart(s#1) returned 0 ---------
+12-23 10:25:20.959 D/AAudioStream( 3938): setState(s#1) from 3 to 4
+12-23 10:25:20.979 D/AAudio  ( 3938): AAudioStream_requestStop(s#1) called
+12-23 10:25:20.979 D/AAudioStream( 3938): setState(s#1) from 4 to 9
+12-23 10:25:20.979 D/AudioTrack( 3938): stop(15): called with 4800 frames delivered
+12-23 10:25:20.979 D/AAudioStream( 3938): setState(s#1) from 9 to 10
+12-23 10:25:22.437 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:22.438 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:22.438 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:22.439 I/Choreographer( 3938): Skipped 83 frames!  The application may be doing too much work on its main thread.
+12-23 10:25:22.471 I/HWUI    ( 3938): Davey! duration=2296ms; Flags=0, FrameTimelineVsyncId=9562, IntendedVsync=72441251140, Vsync=73091251114, InputEventId=0, HandleInputStart=73097812021, AnimationStart=73097812652, PerformTraversalsStart=73098295301, DrawStart=73098329662, FrameDeadline=734079177
+12-23 10:25:22.822 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:23.286 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:23.330 I/HWUI    ( 3938): Davey! duration=1862ms; Flags=0, FrameTimelineVsyncId=9943, IntendedVsync=73641251092, Vsync=75024584370, InputEventId=0, HandleInputStart=75025702866, AnimationStart=75025704258, PerformTraversalsStart=75034633049, DrawStart=75034707360, FrameDeadline=754579176
+12-23 10:25:23.477 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:23.698 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:23.906 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:24.193 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:24.427 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:24.668 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:24.900 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:25.106 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:25.317 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:25.466 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:25.664 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:25.899 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:25.979 D/AAudio  ( 3938): AAudioStream_requestStop(s#1) called
+12-23 10:25:25.980 D/AAudio  ( 3938): AAudioStream_close(s#1) called ---------------
+12-23 10:25:25.984 D/AAudioStream( 3938): setState(s#1) from 10 to 11
+12-23 10:25:25.988 D/AAudioStream( 3938): setState(s#1) from 11 to 12
+12-23 10:25:25.988 D/AAudioStream( 3938): ~AudioStream(s#1) mPlayerBase strongCount = 2
+12-23 10:25:25.990 D/AAudio  ( 3938): AAudioStream_close(s#1) returned 0 ---------
+12-23 10:25:26.279 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:26.460 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:26.686 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:26.855 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:27.035 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:27.237 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:27.449 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:27.630 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:27.849 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:28.128 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:28.372 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:28.524 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:28.751 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:28.951 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:29.155 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:29.352 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:29.543 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:29.734 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:29.915 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:30.111 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:30.341 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:30.579 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:30.601 W/InteractionJankMonitor( 3938): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=app.frostkeys
+12-23 10:25:31.101 D/InteractionJankMonitor( 3938): begin failed due to timeout, CUJ=IME_INSETS_HIDE_ANIMATION
+12-23 10:25:31.804 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:31.814 I/HWUI    ( 3938): Davey! duration=1463ms; Flags=0, FrameTimelineVsyncId=10667, IntendedVsync=82707917396, Vsync=82924584054, InputEventId=0, HandleInputStart=82928159908, AnimationStart=82928161020, PerformTraversalsStart=82944230095, DrawStart=82944265408, FrameDeadline=83207917
+12-23 10:25:31.839 I/Choreographer( 3938): Skipped 74 frames!  The application may be doing too much work on its main thread.
+12-23 10:25:32.314 I/HWUI    ( 3938): Davey! duration=1384ms; Flags=0, FrameTimelineVsyncId=10711, IntendedVsync=83191250710, Vsync=84424583994, InputEventId=0, HandleInputStart=84425006530, AnimationStart=84425044918, PerformTraversalsStart=84435803331, DrawStart=84435838173, FrameDeadline=84791250
+12-23 10:25:32.403 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:32.925 I/Choreographer( 3938): Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-23 10:25:35.379 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST music {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":false,"frames":0,"heard":0,"quiet":0,"locked":false,"bpm":120,"beat":0,"pos":0,"played":0,"u":-1,"tiles":1,"hits":0,"perfect":0,"joined":0,"scaled":0,"lat":0
+12-23 10:25:35.380 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:35.381 I/Choreographer( 3938): Skipped 146 frames!  The application may be doing too much work on its main thread.
+12-23 10:25:35.394 I/HWUI    ( 3938): Davey! duration=2710ms; Flags=0, FrameTimelineVsyncId=11104, IntendedVsync=84924583974, Vsync=84974583972, InputEventId=0, HandleInputStart=84989476408, AnimationStart=84989477160, PerformTraversalsStart=84995498336, DrawStart=84995534029, FrameDeadline=85374583
+12-23 10:25:35.574 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST music {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":0,"heard":0,"quiet":0,"locked":false,"bpm":120,"beat":0,"pos":0,"played":168,"u":-1,"tiles":1,"hits":0,"perfect":0,"joined":0,"scaled":0,"lat":
+12-23 10:25:35.577 I/HWUI    ( 3938): Davey! duration=714ms; Flags=0, FrameTimelineVsyncId=11134, IntendedVsync=84991250638, Vsync=85507917284, InputEventId=0, HandleInputStart=85512798827, AnimationStart=85512799468, PerformTraversalsStart=85519691989, DrawStart=85519722815, FrameDeadline=880079171
+12-23 10:25:35.597 D/VRI[MainActivity]( 3938): visibilityChanged oldVisibility=true newVisibility=false
+12-23 10:25:35.677 D/InsetsController( 3938): hide(ime(), fromIme=true)
+12-23 10:25:35.678 I/ImeTracker( 3938): app.frostkeys.player:55069d33: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-23 10:25:36.209 W/app.frostkeys( 3938): Cleared Reference was only reachable from finalizer (only reported once)
+12-23 10:25:36.298 I/app.frostkeys( 3938): Background concurrent mark compact GC freed 1501KB AllocSpace bytes, 30(1704KB) LOS objects, 49% free, 3150KB/6300KB, paused 294us,884us total 230.929ms
+12-23 10:25:36.569 I/AAudio  ( 3938): AAudioStreamBuilder_openStream() called ----------------------------------------
+12-23 10:25:36.569 I/AudioStreamBuilder( 3938): rate   =  48000, channels  = 2, channelMask = 0x80000003, format   = 5, sharing = SH, dir = OUTPUT
+12-23 10:25:36.569 I/AudioStreamBuilder( 3938): device =      0, sessionId = -1, perfMode = 12, callback: ON with frames = 4360
+12-23 10:25:36.569 I/AudioStreamBuilder( 3938): usage  =      1, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+12-23 10:25:36.570 I/AudioStreamBuilder( 3938): privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+12-23 10:25:36.570 D/app.frostkeys( 3938): PlayerBase::PlayerBase()
+12-23 10:25:36.619 D/AudioStreamTrack( 3938): open(), request notificationFrames = -8, frameCount = 0
+12-23 10:25:36.750 D/AudioStreamTrack( 3938): open() flags changed from 0x00000104 to 0x00000000
+12-23 10:25:36.751 D/AudioStreamTrack( 3938): open() perfMode changed from 12 to 10
+12-23 10:25:36.751 D/AAudioStream( 3938): setState(s#2) from 0 to 2
+12-23 10:25:36.765 I/AAudio  ( 3938): AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#2 ----------------
+12-23 10:25:36.769 D/AAudio  ( 3938): AAudioStream_requestStart(s#2) called --------------
+12-23 10:25:36.771 D/AAudioStream( 3938): setState(s#2) from 2 to 3
+12-23 10:25:36.778 D/AAudio  ( 3938): AAudioStream_requestStart(s#2) returned 0 ---------
+12-23 10:25:36.782 D/AudioStreamLegacy( 3938): onAudioDeviceUpdate(deviceId = 2)
+12-23 10:25:36.790 D/AAudioStream( 3938): setState(s#2) from 3 to 4
+12-23 10:25:37.554 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:37.555 I/Choreographer( 3938): Skipped 58 frames!  The application may be doing too much work on its main thread.
+12-23 10:25:37.566 I/HWUI    ( 3938): Davey! duration=1200ms; Flags=0, FrameTimelineVsyncId=12783, IntendedVsync=88941250480, Vsync=89124583806, InputEventId=0, HandleInputStart=89129746591, AnimationStart=89129747072, PerformTraversalsStart=89132907433, DrawStart=89132937307, FrameDeadline=89157917
+12-23 10:25:37.614 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST music {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":36,"heard":0.9,"quiet":0,"locked":false,"bpm":120,"beat":0,"pos":1.9,"played":2187,"u":0.3,"tiles":1,"hits":0,"perfect":0,"joined":0.559,"scale
+12-23 10:25:37.722 I/HWUI    ( 3938): Davey! duration=1076ms; Flags=0, FrameTimelineVsyncId=12984, IntendedVsync=89157917138, Vsync=90124583766, InputEventId=0, HandleInputStart=90141221176, AnimationStart=90141221997, PerformTraversalsStart=90156552601, DrawStart=90156585070, FrameDeadline=90241250
+12-23 10:25:38.059 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:38.664 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:39.319 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:39.605 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST music {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":231,"heard":3.7,"quiet":0,"locked":false,"bpm":120,"beat":0,"pos":4.4,"played":4204,"u":3.9,"tiles":1,"hits":0,"perfect":0,"joined":0.749,"scal
+12-23 10:25:39.942 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:40.551 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:41.127 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:41.769 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST music {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":368,"heard":5.9,"quiet":0,"locked":false,"bpm":120,"beat":0,"pos":6.5,"played":6259,"u":3.9,"tiles":1,"hits":0,"perfect":0,"joined":0.761,"scal
+12-23 10:25:41.770 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:42.617 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:43.297 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:43.725 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST music {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":504,"heard":8,"quiet":0,"locked":false,"bpm":120,"beat":0,"pos":8.7,"played":8344,"u":3.9,"tiles":1,"hits":0,"perfect":0,"joined":0.758,"scaled
+12-23 10:25:43.876 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:44.356 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:44.865 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:45.578 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:45.773 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST music {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":639,"heard":9.9,"quiet":0,"locked":false,"bpm":120,"beat":0,"pos":10.6,"played":10347,"u":3.9,"tiles":1,"hits":0,"perfect":0,"joined":0.756,"sc
+12-23 10:25:46.289 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:46.883 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:47.362 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:47.756 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST music {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":801,"heard":12,"quiet":0,"locked":true,"bpm":89.72,"beat":42342,"pos":12.7,"played":12354,"u":9.2,"tiles":1,"hits":0,"perfect":0,"joined":0.767
+12-23 10:25:48.012 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:48.195 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:48.387 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:48.598 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:48.876 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:49.352 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:49.645 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:49.780 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST music {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":946,"heard":14,"quiet":0,"locked":true,"bpm":89.72,"beat":44375,"pos":14.7,"played":14357,"u":14.9,"tiles":3,"hits":0,"perfect":0,"joined":0.78
+12-23 10:25:49.864 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:52.087 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:52.324 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST paused {"st":"pause","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":946,"heard":14,"quiet":0,"locked":true,"bpm":89.72,"beat":44375,"pos":14.7,"played":16940,"u":14.9,"tiles":3,"hits":0,"perfect":0,"joined":0.
+12-23 10:25:53.274 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:54.442 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:55.264 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:55.839 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:56.214 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:56.487 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:57.303 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:57.491 D/AAudio  ( 3938): AAudioStream_requestStop(s#2) called
+12-23 10:25:57.491 D/AAudioStream( 3938): setState(s#2) from 4 to 9
+12-23 10:25:57.491 D/AudioTrack( 3938): stop(17): called with 985152 frames delivered
+12-23 10:25:57.495 D/AAudioStream( 3938): setState(s#2) from 9 to 10
+12-23 10:25:57.562 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST resumed {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":1419,"heard":20.8,"quiet":0,"locked":true,"bpm":96.78,"beat":51865,"pos":18.2,"played":22086,"u":25.5,"tiles":6,"hits":4,"perfect":1,"joined"
+12-23 10:25:57.634 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:58.257 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:58.450 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:58.580 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:58.731 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:58.999 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:59.119 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:59.261 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:59.380 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:59.521 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:59.652 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:25:59.896 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:00.008 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:00.169 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:00.356 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:00.583 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:00.766 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:00.911 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:01.027 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:01.169 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:01.358 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:01.529 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:01.724 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:01.854 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:01.972 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:02.088 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:02.194 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:02.312 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:02.433 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:02.495 D/AAudio  ( 3938): AAudioStream_requestStop(s#2) called
+12-23 10:26:02.495 D/AAudio  ( 3938): AAudioStream_close(s#2) called ---------------
+12-23 10:26:02.495 D/AAudioStream( 3938): setState(s#2) from 10 to 11
+12-23 10:26:02.499 D/AAudioStream( 3938): setState(s#2) from 11 to 12
+12-23 10:26:02.502 D/AAudioStream( 3938): ~AudioStream(s#2) mPlayerBase strongCount = 2
+12-23 10:26:02.502 D/AAudio  ( 3938): AAudioStream_close(s#2) returned 0 ---------
+12-23 10:26:02.556 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:02.765 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:02.954 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:02.954 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:03.073 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:03.289 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:03.474 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:03.715 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:03.862 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:03.996 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:04.256 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:05.555 I/AAudio  ( 3938): AAudioStreamBuilder_openStream() called ----------------------------------------
+12-23 10:26:05.555 I/AudioStreamBuilder( 3938): rate   =  48000, channels  = 2, channelMask = 0x80000003, format   = 5, sharing = SH, dir = OUTPUT
+12-23 10:26:05.555 I/AudioStreamBuilder( 3938): device =      0, sessionId = -1, perfMode = 12, callback: ON with frames = 4360
+12-23 10:26:05.555 I/AudioStreamBuilder( 3938): usage  =      1, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+12-23 10:26:05.555 I/AudioStreamBuilder( 3938): privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+12-23 10:26:05.591 D/app.frostkeys( 3938): PlayerBase::PlayerBase()
+12-23 10:26:05.591 D/AudioStreamTrack( 3938): open(), request notificationFrames = -8, frameCount = 0
+12-23 10:26:05.635 D/AudioStreamTrack( 3938): open() flags changed from 0x00000104 to 0x00000000
+12-23 10:26:05.636 D/AudioStreamTrack( 3938): open() perfMode changed from 12 to 10
+12-23 10:26:05.636 D/AAudioStream( 3938): setState(s#3) from 0 to 2
+12-23 10:26:05.636 I/AAudio  ( 3938): AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#3 ----------------
+12-23 10:26:05.638 D/AAudio  ( 3938): AAudioStream_requestStart(s#3) called --------------
+12-23 10:26:05.638 D/AAudioStream( 3938): setState(s#3) from 2 to 3
+12-23 10:26:05.651 D/AudioStreamLegacy( 3938): onAudioDeviceUpdate(deviceId = 2)
+12-23 10:26:05.651 D/AAudioStream( 3938): setState(s#3) from 3 to 4
+12-23 10:26:05.652 D/AAudio  ( 3938): AAudioStream_requestStart(s#3) returned 0 ---------
+12-23 10:26:05.757 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:06.848 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:07.175 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST again {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":121,"heard":1.7,"quiet":0,"locked":false,"bpm":120,"beat":0,"pos":1.8,"played":31665,"u":2.1,"tiles":1,"hits":0,"perfect":0,"joined":0.83,"scal
+12-23 10:26:07.182 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:07.462 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s
+12-23 10:26:08.110 E/chromium( 3938): [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 6.04 s for first_meaningful_paint 1.084 s

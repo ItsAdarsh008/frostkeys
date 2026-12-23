@@ -1,0 +1,33 @@
+12-23 10:25:12.518 I/SELFTEST( 3938): uptime=65103
+12-23 10:25:12.564 I/SELFTEST( 3938): uptime=65150
+12-23 10:25:12.576 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST view music 412 915 2.625 Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:17.890 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST ready true true", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:17.891 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST home fps 0 quality 0 tilt -0.004698786995708286,0", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:17.908 I/SELFTEST( 3938): uptime=70494
+12-23 10:25:18.056 I/SELFTEST( 3938): uptime=70641
+12-23 10:25:18.177 I/SELFTEST( 3938): uptime=70763
+12-23 10:25:18.301 I/SELFTEST( 3938): uptime=70886
+12-23 10:25:18.415 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST clock 0 12176 took 0", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:18.415 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST clock 1 12311 took 27", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:18.416 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST clock 2 12445 took 1", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:18.416 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST clock 3 12568 took 3", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:18.547 I/SELFTEST( 3938): uptime=71133
+12-23 10:25:18.669 I/SELFTEST( 3938): uptime=71254
+12-23 10:25:18.727 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST clock 4 12767 took 97", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:18.727 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST clock 5 12936 took 0", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:18.843 I/SELFTEST( 3938): uptime=71429
+12-23 10:25:18.978 I/SELFTEST( 3938): uptime=71564
+12-23 10:25:19.011 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST clock 6 13115 took 19", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:19.011 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST clock 7 13246 took 3", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:35.379 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST music {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":false,"frames":0,"heard":0,"quiet":0,"locked":false,"bpm":120,"beat":0,"pos":0,"played":0,"u":-1,"tiles":1,"hits":0,"perfect":0,"joined":0,"scaled":0,"lat":0,"lag":0}", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:35.574 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST music {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":0,"heard":0,"quiet":0,"locked":false,"bpm":120,"beat":0,"pos":0,"played":168,"u":-1,"tiles":1,"hits":0,"perfect":0,"joined":0,"scaled":0,"lat":0,"lag":0}", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:37.614 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST music {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":36,"heard":0.9,"quiet":0,"locked":false,"bpm":120,"beat":0,"pos":1.9,"played":2187,"u":0.3,"tiles":1,"hits":0,"perfect":0,"joined":0.559,"scaled":-1,"lat":0,"lag":0}", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:39.605 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST music {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":231,"heard":3.7,"quiet":0,"locked":false,"bpm":120,"beat":0,"pos":4.4,"played":4204,"u":3.9,"tiles":1,"hits":0,"perfect":0,"joined":0.749,"scaled":1856,"lat":240,"lag":0}", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:41.769 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST music {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":368,"heard":5.9,"quiet":0,"locked":false,"bpm":120,"beat":0,"pos":6.5,"played":6259,"u":3.9,"tiles":1,"hits":0,"perfect":0,"joined":0.761,"scaled":1856,"lat":222,"lag":0}", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:43.725 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST music {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":504,"heard":8,"quiet":0,"locked":false,"bpm":120,"beat":0,"pos":8.7,"played":8344,"u":3.9,"tiles":1,"hits":0,"perfect":0,"joined":0.758,"scaled":2112,"lat":239,"lag":0}", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:45.773 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST music {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":639,"heard":9.9,"quiet":0,"locked":false,"bpm":120,"beat":0,"pos":10.6,"played":10347,"u":3.9,"tiles":1,"hits":0,"perfect":0,"joined":0.756,"scaled":2112,"lat":269,"lag":0}", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:47.756 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST music {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":801,"heard":12,"quiet":0,"locked":true,"bpm":89.72,"beat":42342,"pos":12.7,"played":12354,"u":9.2,"tiles":1,"hits":0,"perfect":0,"joined":0.767,"scaled":-1,"lat":259,"lag":0}", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:49.780 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST music {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":946,"heard":14,"quiet":0,"locked":true,"bpm":89.72,"beat":44375,"pos":14.7,"played":14357,"u":14.9,"tiles":3,"hits":0,"perfect":0,"joined":0.78,"scaled":2048,"lat":257,"lag":0}", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:52.324 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST paused {"st":"pause","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":946,"heard":14,"quiet":0,"locked":true,"bpm":89.72,"beat":44375,"pos":14.7,"played":16940,"u":14.9,"tiles":3,"hits":0,"perfect":0,"joined":0.78,"scaled":2048,"lat":215,"lag":0}", source: https://app.frostkeys/selftest.js (3)
+12-23 10:25:57.562 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST resumed {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":1419,"heard":20.8,"quiet":0,"locked":true,"bpm":96.78,"beat":51865,"pos":18.2,"played":22086,"u":25.5,"tiles":6,"hits":4,"perfect":1,"joined":0.794,"scaled":-1,"lat":228,"lag":16}", source: https://app.frostkeys/selftest.js (3)
+12-23 10:26:07.175 I/chromium( 3938): [INFO:CONSOLE(3)] "SELFTEST again {"st":"play","hidden":false,"yt":-1,"via":"output","hz":48000,"active":true,"frames":121,"heard":1.7,"quiet":0,"locked":false,"bpm":120,"beat":0,"pos":1.8,"played":31665,"u":2.1,"tiles":1,"hits":0,"perfect":0,"joined":0.83,"scaled":2048,"lat":257,"lag":0}", source: https://app.frostkeys/selftest.js (3)

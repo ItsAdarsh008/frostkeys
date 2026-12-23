@@ -1,0 +1,7 @@
+Starting: Intent { cmp=app.frostkeys/.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: app.frostkeys/.MainActivity
+TotalTime: 2356
+WaitTime: 2361
+Complete
