@@ -57,7 +57,7 @@ public class MainActivity extends Activity {
     private static final int PICK = 7, MIC = 9;
     /** The only hosts the app fetches from. */
     private static final String[] HOSTS = {"open.spotify.com", "spotify.link", "spotify.app.link", "www.youtube.com",
-            "itunes.apple.com", "api.deezer.com", "api.song.link", ".itunes.apple.com", ".mzstatic.com", ".dzcdn.net",
+            "itunes.apple.com", "api.deezer.com", "api.song.link", "lrclib.net", ".itunes.apple.com", ".mzstatic.com", ".dzcdn.net",
             ".deezer.com", ".spotifycdn.com", ".scdn.co", ".ytimg.com"};
 
     private final ExecutorService io = Executors.newFixedThreadPool(4);
@@ -331,7 +331,7 @@ public class MainActivity extends Activity {
             c.setInstanceFollowRedirects(false);
             c.setConnectTimeout(12000);
             c.setReadTimeout(20000);
-            c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 15) Frostkeys/2.0");
+            c.setRequestProperty("User-Agent", "lrclib.net".equals(u.getHost()) ? "Frostkeys (https://github.com/ItsAdarsh008/frostkeys)" : "Mozilla/5.0 (Linux; Android 15) Frostkeys/2.0"); // lrclib.net asks apps to say who they are
             c.setRequestProperty("Accept-Language", Locale.getDefault().toLanguageTag());
             int code = c.getResponseCode();
             String next = c.getHeaderField("Location");
