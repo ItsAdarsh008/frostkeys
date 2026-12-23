@@ -20,7 +20,7 @@ import java.util.Arrays;
  */
 final class Hearing extends Thread {
     private static final int N = 1024;
-    private static final int KEEP = 130;
+    private static final int KEEP = 220;
 
     volatile int rate = 44100;
     volatile String source = "starting";
@@ -121,8 +121,7 @@ final class Hearing extends Thread {
             source = "output";
             byte[] w = new byte[N], last = new byte[N], none = new byte[N];
             Arrays.fill(none, (byte) 128);
-            long heard = SystemClock.uptimeMillis(), loudAt = heard;
-            int same = 0;
+            long heard = SystemClock.uptimeMillis(), loudAt = heard, fresh = heard;
             while (on) {
                 long t = SystemClock.uptimeMillis();
                 if (v.getWaveForm(w) != Visualizer.SUCCESS) {
@@ -130,9 +129,9 @@ final class Hearing extends Thread {
                     return false;
                 }
                 int peak = peak(w);
-                same = Arrays.equals(w, last) ? same + 1 : 0; // a stopped player leaves its last sound in the buffer
+                if (!Arrays.equals(w, last)) fresh = t; // some phones hand over the same look a few times in a row; a stopped player keeps doing it
                 System.arraycopy(w, 0, last, 0, N);
-                if (same > 2) peak = 0;
+                if (t - fresh > 300) peak = 0;
                 if (peak > 0) works = true;
                 if (peak > 0 || !front) heard = t;
                 if (peak > 24) loudAt = t;
@@ -142,7 +141,7 @@ final class Hearing extends Thread {
                 }
                 push(peak > 0 ? w : none, t);
                 if (!works && t - heard > 2500 && am.isMusicActive()) return false;
-                nap(13);
+                nap(9); // looks have to overlap for the game to join them
             }
             return true;
         } catch (RuntimeException e) {
