@@ -11,6 +11,13 @@ function audio() {
   for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let lp = 0; for (let i = 0; i < n; i++) { const t = i / sr, k = .16 + .5 * Math.min(1, t * 1.1); lp += ((Math.random() * 2 - 1) - lp) * (1 - k * .9); d[i] = lp * Math.exp(-t * 3.1) * Math.min(1, t / .018); } }
   hall.buffer = ir; const send = ctx.createGain(); send.gain.value = .22; pianoBus.connect(send); send.connect(hall); hall.connect(out); return ctx;
 }
+// When will a sound really be heard? Ties the page's clock to the audio clock at the speaker, so a note can be set to land on a beat.
+const Heard = {
+  co: null, off: 0,
+  read() { const p = performance.now() / 1000, now = ctx.currentTime - p, g = clamp(ctx.outputLatency || ctx.baseLatency || .04, 0, .4); let s = null; try { s = ctx.getOutputTimestamp ? ctx.getOutputTimestamp() : null; } catch (e) { } const o = s && s.performanceTime > 0 && s.contextTime > 0 ? s.contextTime - s.performanceTime / 1000 : now - g; return now - o >= -.01 && now - o < .5 ? o : now - g; },
+  tick() { if (!ctx || ctx.state !== 'running') { this.co = null; return; } const o = this.read(); if (this.co === null) this.co = o; else if (Math.abs(o - this.co) > .05) { if (++this.off > 6) { this.co = o; this.off = 0; } } else { this.off = 0; this.co += (o - this.co) * .04; } },
+  at(p) { if (this.co === null) this.tick(); return this.co === null ? 0 : p + this.co; } // p: seconds on the page's clock; gives audio-clock time
+};
 let pianoReady = null;
 function loadPiano() {
   audio(); return pianoReady = pianoReady || Promise.all(['h', 's'].flatMap(l => KEYS.map(async m => {

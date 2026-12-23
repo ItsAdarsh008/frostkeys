@@ -45,6 +45,7 @@ void main(){vec2 u=vec2(uv.x,1.-uv.y);vec3 c=texture(A,u).rgb,b=texture(B,u).rgb
   float li=l==0?lit.x:l==1?lit.y:l==2?lit.z:lit.w;c+=li*inF*lanes*vec3(.75,.88,1.)*.17*smoothstep(res.y*.25,res.y,y)*(.5+.5*smoothstep(0.,.3,min(f,1.-f)));}
  vec2 v=(uv-.5)*vec2(.9,1.);c*=1.-.32*dot(v,v)*(1.-lanes*.4);c+=flash;c=enc(clamp(c,0.,1.));c+=(h1(gl_FragCoord.xy+fract(t)*61.)-.5)/255.;o=vec4(c,1);}`;
   // tiles: r=(x,y,w,h) px, s=(kind,state time,fillY,seed); kind 0 tap,1 hold,2 start; c=(hit,hold,miss,alpha)
+  // kind 3 is the line to aim for, laid over the tiles: s=(3,beat,shown,lane of the start tile + how solid it is, or -1), c=flare of each lane; the line lies LUP px below the top of its strip
   const TV = `#version 300 es
 in vec2 a;in vec4 r,s,c;uniform vec2 res;out vec2 p;flat out vec4 R,S,C;const float M=26.;void main(){vec2 q=(a*.5+.5)*(r.zw+2.*M)-M;p=q;R=r;S=s;C=c;vec2 z=(r.xy+q)/res*2.-1.;gl_Position=vec4(z.x,-z.y,0,1);}`;
   const TF = `#version 300 es
@@ -52,7 +53,17 @@ precision highp float;in vec2 p;flat in vec4 R,S,C;out vec4 o;uniform sampler2D 
 float box(vec2 q,vec2 b,float r){vec2 d=abs(q)-b+r;return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}
 vec3 enc(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c));}
 float h1(vec2 q){q=fract(q*vec2(123.34,456.21));q+=dot(q,q+45.32);return fract(q.x*q.y);}
-void main(){vec2 hf=R.zw*.5;float gp=1.6,rad=min(16.,min(hf.x,hf.y));float hit=C.x,hold=C.y,miss=C.z;vec2 q=p-hf;vec2 bx=hf-gp+hit*6.;rad+=hit*6.;float d=box(q,bx,rad),aa=clamp(.5-d,0.,1.);
+const float LUP=104.;
+vec4 beam(){float X=(R.x+p.x)/res.x,y=p.y-LUP,lx=clamp(X,0.,.9999)*4.;int l=int(lx);float f=fract(lx)-.5,dx=abs(f)*res.x*.25,hi=l==0?C.x:l==1?C.y:l==2?C.z:C.w,be=S.y;
+ float side=smoothstep(.5,.34,abs(f)),ends=smoothstep(0.,.055,X)*smoothstep(1.,.945,X),run=.90+.10*sin(X*21.-t*1.1+sin(X*8.+t*.7)*1.6);hi*=side;
+ float lvl=(.66+.34*exp(-f*f*11.))*run*(1.+.30*be),k=abs(dx)+abs(y),cut=smoothstep(5.5,9.5,k); // the line opens into a small diamond in the middle of each lane, where the mark on a tile lands
+ float core=exp(-y*y*mix(1.05,.40,hi*fract(1.-abs(f)*1.2)))*mix(cut,1.,hi*.35),glow=exp(-abs(y)*.17)*(.30+.12*be)+exp(-y*y*.0052)*(.085+.05*be),gem=smoothstep(1.35,.25,abs(k-9.))*(.46+.24*be);
+ vec3 ice=mix(vec3(.93,.96,1.),vec3(.74,.89,1.),night),warm=vec3(1.,.77,.58);vec3 c=mix(ice,vec3(1.),.45)*(core*lvl*1.05+gem*.9)+ice*glow*lvl;
+ float fl=exp(-dx*dx*.0016); // a good tap: the line warms, and light rises off it
+ c+=hi*(mix(warm,vec3(1.),.4)*core*.45+warm*fl*(exp(-abs(y)*.13)*.34+exp(min(y,0.)*.030)*smoothstep(16.,-10.,y)*.26));
+ float shade=(.30*exp(-y*y*.0065)+.22*exp(-y*y*.05))*(1.-.45*night)*(1.-hi*.6),cov=clamp(core*lvl*.85+gem*.5,0.,1.),a=max(shade,cov);vec3 ink2=vec3(.045,.060,.135)*shade*(1.-cov);
+ float g=S.w<0.?0.:(int(S.w)==l?fract(S.w):0.);float up=smoothstep(0.,16.,p.y+26.)*smoothstep(R.w+26.,R.w+8.,p.y);return vec4(c+ink2,a)*ends*S.z*(1.-g*smoothstep(.5,.485,abs(f)))*up;}
+void main(){if(S.x>2.5){o=beam();return;}vec2 hf=R.zw*.5;float gp=1.6,rad=min(16.,min(hf.x,hf.y));float hit=C.x,hold=C.y,miss=C.z;vec2 q=p-hf;vec2 bx=hf-gp+hit*6.;rad+=hit*6.;float d=box(q,bx,rad),aa=clamp(.5-d,0.,1.);
  float sh=exp(-max(box(q-vec2(0,5),bx,rad),0.)*.13)*.30*(1.-hit),ha=(hit*.60+hold*.46)*exp(-max(d,0.)*.12);vec4 outer=vec4(mix(vec3(.72,.88,1.),vec3(1.,.74,.87),hold)*ha,sh+ha*.15)*C.w;if(aa<=0.){o=outer;return;}
  vec2 e=vec2(.6,0);vec2 n=normalize(vec2(box(q+e.xy,bx,rad)-box(q-e.xy,bx,rad),box(q+e.yx,bx,rad)-box(q-e.yx,bx,rad))+1e-5);
  float ed=clamp(1.+d/20.,0.,1.);float lens=ed*ed*ed;vec2 sp=R.xy+p;vec2 u=(sp-n*lens*30.)/res;vec2 ab=n*lens*2.6/res;u.y=1.-u.y;vec2 abf=vec2(ab.x,-ab.y);
@@ -64,6 +75,7 @@ void main(){vec2 hf=R.zw*.5;float gp=1.6,rad=min(16.,min(hf.x,hf.y));float hit=C
   float cap=length(vec2(cx,p.y-ty));body+=(smoothstep(1.4,0.,abs(cap-6.)-.6))*vec3(.80,.90,1.)*.55;float dt=length(vec2(cx,p.y-by));float pu=.5+.5*sin(t*4.4);body+=(1.-hold)*(smoothstep(1.5,0.,abs(dt-17.-pu*2.)-.9)*.75+smoothstep(1.5,0.,dt-8.5))*vec3(.92,.96,1.);
   float fy=S.z;if(hold>0.){float wv=sin(p.x*.13+t*6.)*1.8+sin(p.x*.31-t*9.)*.8;float in1=smoothstep(-1.2,1.2,p.y-fy-wv);float dp=(p.y-fy)/unit;vec3 lt=mix(vec3(1.,.80,.92),vec3(1.,.42,.68),smoothstep(-.1,1.5,dp));lt=mix(lt,vec3(.52,.40,1.),smoothstep(1.2,3.4,dp)*.80);
    float ca=pow(.5+.5*sin(p.x*.15+sin(p.y*.040+t*2.2)*2.2+t*1.5)*sin(p.y*.036-t*2.1+p.x*.030),3.);vec3 liq=lt*(.92+.08*sin(p.y*.05-t*3.))+g*.10+vec3(1.,.93,.97)*(ca*.42+exp(-max(dp,0.)*4.2)*.50);body=mix(body,liq,in1*hold*.90);body+=exp(-abs(p.y-fy-wv)*.20)*vec3(1.,.97,1.)*hold*.95;}}
+ if(S.x<1.5){vec2 m=vec2(max(abs(q.x)-R.z*.28,0.),p.y-R.w+unit*.5);float md=length(m),on=(1.-hold)*(1.-miss)*(1.-min(1.,hit*3.));body+=on*(smoothstep(1.55,.45,md)*.78+exp(-md*.26)*.15)*mix(vec3(1.),vec3(.80,.92,1.),night);}
  vec2 L=normalize(vec2(-.55+sheen.x*.6,-1.+sheen.y*.4));float nl=dot(n,L);float rim=smoothstep(2.3,.2,abs(d+1.1));body+=rim*(pow(clamp(nl,0.,1.),1.6)*1.15+pow(clamp(-nl,0.,1.),2.2)*.50+.13)*mix(vec3(1.,.96,1.),vec3(.72,.88,1.),night)*(1.-hit);body+=lens*lens*(.5+.5*nl)*vec3(.10,.12,.15);
  body=mix(body,vec3(.74,.040,.10)*(.8+.5*lum)+rim*.4,miss);body=mix(body,vec3(.90,.96,1.),clamp(hit*1.5,0.,1.));body+=(h1(gl_FragCoord.xy)-.5)/255.;
  float al=aa*C.w;o=vec4(enc(clamp(body,0.,1.))*al,al)+outer*(1.-aa);}`;
@@ -114,7 +126,9 @@ precision highp float;in vec2 p;flat in vec4 S,C;out vec4 o;void main(){float a=
   function flush(pr, add) { if (!ni) return; gl.useProgram(pr.p); gl.bindVertexArray(inst); gl.bindBuffer(gl.ARRAY_BUFFER, instBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, ni * 12); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, ni); ni = 0; }
   const SEQ = ['k0', 'k1', 'k2', 'k3', 'k4'], near = i => { for (let d = 0; d < 5; d++) for (const s of [i - d, i + d]) if (T[SEQ[s]]) return T[SEQ[s]]; };
   let auFrame = 0, odd = 0, prevT = 0, avg = 16;
-  // s: {t, tod 0..4, lant, petal, tilt:[x,y], dof, veil, lanes, top, lit[4], flash, shoot, sh, tiles(fn), parts(fn), ink, night}
+  // s: {t, tod 0..4, lant, petal, tilt:[x,y], dof, veil, lanes, top, lit[4], flash, shoot, sh, tiles(fn), parts(fn), ink, night, unit, line, beat 0..1, hits[4] 0..1}
+  const LUP = 104, NONE = [0, 0, 0, 0]; let start = -1; const pushTile = (...v) => { if (v[4] === 2 && v[11] > .01) start = Math.round(v[0] / (W / 4)) + Math.min(.99, v[11]); push(...v); };
+  function pushLine(s) { const l = s.line || 0, h = s.hits || NONE; if (!l || !(s.lanes > .002)) return; push(0, l - LUP, W, LUP + 44, 3, s.beat || 0, s.lanes, start < 0 ? -1 : start, h[0], h[1], h[2], h[3]); }
   function draw(s) {
     if (!gl || lost || gl.isContextLost() || !ready || !F.bg) return; pace(); gl.disable(gl.BLEND); gl.bindVertexArray(quad); const cus = custom && T.custom;
     const i0 = clamp(Math.floor(s.tod), 0, 4), ab = s.tod - i0, stars = cus ? 0 : sstep(.75, 1.7, s.tod) * (1 - sstep(2.35, 3.05, s.tod)), aur = cus ? 0 : sstep(1.25, 2, s.tod) * (1 - sstep(2.15, 2.95, s.tod));
@@ -126,7 +140,7 @@ precision highp float;in vec2 p;flat in vec4 S,C;out vec4 o;void main(){float a=
     bl(F.bg, F.b1, 1, 1); bl(F.b1, F.b2, 1, -1); bl(F.b2, F.b3, 1, 0); bl(F.b3, F.b4, 0, 1); bl(F.b4, F.b3, 2, 0); bl(F.b3, F.b4, 0, 2); }
     target(null); { const u = P.comp.u; gl.useProgram(P.comp.p); bind(u.A, 0, F.bg.t); bind(u.B, 1, F.b4.t); gl.uniform1f(u.dof, s.dof || 0); gl.uniform1f(u.veil, s.veil); gl.uniform1f(u.lanes, s.lanes); gl.uniform1f(u.t, s.t); gl.uniform1f(u.top, s.top || 0); gl.uniform1f(u.flash, s.flash || 0); gl.uniform1f(u.night, s.night); gl.uniform2f(u.res, W, H); gl.uniform4f(u.lit, ...s.lit); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (s.top) { gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, cv.width, Math.round((H - s.top) * D)); }
-    s.tiles(push); if (ni) { const u = P.tile.u; gl.useProgram(P.tile.p); bind(u.A, 0, F.bg.t); bind(u.B, 1, F.b4.t); gl.uniform2f(u.res, W, H); gl.uniform2f(u.sheen, s.tilt[0], s.tilt[1]); gl.uniform1f(u.t, s.t); gl.uniform1f(u.night, s.night); gl.uniform1f(u.unit, s.unit || 150); gl.uniform3f(u.ink, ...s.ink); flush(P.tile); }
+    start = -1; s.tiles(pushTile); pushLine(s); if (ni) { const u = P.tile.u; gl.useProgram(P.tile.p); bind(u.A, 0, F.bg.t); bind(u.B, 1, F.b4.t); gl.uniform2f(u.res, W, H); gl.uniform2f(u.sheen, s.tilt[0], s.tilt[1]); gl.uniform1f(u.t, s.t); gl.uniform1f(u.night, s.night); gl.uniform1f(u.unit, s.unit || 150); gl.uniform3f(u.ink, ...s.ink); flush(P.tile); }
     s.parts(push); if (ni) { gl.useProgram(P.part.p); gl.uniform2f(P.part.u.res, W, H); flush(P.part); } gl.disable(gl.SCISSOR_TEST);
   }
   return { init, setImage, size, draw, get w() { return W; }, get h() { return H; }, get ok() { return ready && !!gl; }, get q() { return q; }, get dev() { return { gl, P, T, F, BG, VS, VSF, prog, quad, imgs }; }, set q(v) { q = clamp(v, 0, CAP.length - 1); settled = true; size(); }, custom(on) { custom = on; }, drop(k) { delete imgs[k]; if (T[k]) { gl.deleteTexture(T[k]); delete T[k]; } } };
