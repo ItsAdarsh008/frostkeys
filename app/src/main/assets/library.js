@@ -7,7 +7,8 @@ async function asset(p) { if (window.__inline) return Uint8Array.from(atob(windo
 const assetUrl = p => window.__inline ? `data:${p.endsWith('webp') ? 'image/webp' : 'image/jpeg'};base64,${window.__inline[p]}` : p;
 const kv = { get(k, d) { try { const v = N ? N.kvGet(k) : localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { const s = JSON.stringify(v); N ? N.kvPut(k, s) : localStorage.setItem(k, s); } catch (e) { } }, del(k) { try { N ? N.kvDel(k) : localStorage.removeItem(k); } catch (e) { } } };
 const settings = Object.assign({ relax: false, piano: true, vibrate: true, tilt: true, lyrics: true, offset: 0, offs: {}, pno: {}, line: true, diff: 'normal', sky: -1, photo: false }, kv.get('settings2', {}));
-if (!settings.ln) { settings.ln = 1; settings.line = true; } // the line is on from 3.1, also where an older version had saved it as off
+if (!settings.ln) settings.line = true; // the line is on from 3.1, also where an older version had saved it as off
+if (!(settings.ln > 1)) { settings.ln = 2; settings.lag = 0; } // until 3.2 a low hand was taken for a late one
 const buzz = ms => { if (settings.vibrate && N) N.buzz(ms); };
 let songs = kv.get('songs2', []).map(s => { if (s.live && s.bv !== 2) { s.bpm = 0; s.bv = 2; } return s; }), best = kv.get('best2', {});
 for (const b of Object.values(best)) for (const o of Object.values(b)) o.score = Math.round(o.score);
