@@ -3,9 +3,28 @@ const WORLD = { lant: [.44, 1, 1.25, .58, .06], base: [.03, .15, .26, .08, 0], a
 const at5 = (a, t) => { t = ((t % 5) + 5) % 5; const i = Math.floor(t), j = (i + 1) % 5, f = t - i; return Array.isArray(a[0]) ? a[i].map((v, k) => mix(v, a[j][k], f)) : mix(a[i], a[j], f); };
 const nightPath = p => p < .10 ? 0 : p < .24 ? sstep(.10, .24, p) : p < .40 ? 1 + sstep(.24, .40, p) : p < .74 ? 2 : p < .88 ? 2 + sstep(.74, .88, p) : 3 + sstep(.88, 1, p);
 const clockTod = () => { const d = new Date(), h = d.getHours() + d.getMinutes() / 60; return h < 5.5 ? 2 : h < 7.2 ? 2 + (h - 5.5) / 1.7 : h < 8.6 ? 3 + (h - 7.2) / 1.4 : h < 14.5 ? 4 : h < 16 ? 4 + (h - 14.5) / 1.5 : h < 17.2 ? 0 : h < 18.4 ? (h - 17.2) / 1.2 : h < 20 ? 1 + (h - 18.4) / 1.6 : 2; };
+// Where the hand rests. A tile crosses the line on its beat, so the line belongs under the fingers: it slides to the height they keep landing on.
+// Someone who aims for the line itself would chase it down the screen for ever, so after each move it looks whether the fingers stayed or came along; what comes along is only their aim.
+function Hand(y, aim = 0, save = () => { }) {
+  let to = 0, ys = [], since = 0, was = null; const of = a => { const m = a.reduce((s, v) => s + v, 0) / a.length; return { m, sd: Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / a.length) }; };
+  return {
+    get y() { return y; }, get aim() { return aim; }, get to() { return to; },
+    tap(v, row, lo, hi) { // a finger landed at v; row is the height of a tile, lo and hi how far the line may go
+      if (to) return; ys.push(v); since++; if (ys.length > 24) ys.shift();
+      if (since > 8) { const b = of(ys.slice(0, -5)), e = of(ys.slice(-5)); if (Math.abs(e.m - b.m) > Math.max(.3 * row, 1.3 * b.sd, 1.4 * e.sd)) ys = ys.slice(-5); } // the hand has moved: what it did before no longer counts
+      if (was) { if (since < (Math.abs(y - was.y) > .5 * row ? 4 : 8)) return; const e = of(ys.slice(-since)), r = (e.m - was.m) / (y - was.y); if (r > .5) { ys = ys.slice(-since); if (r < 1.5) aim = clamp((e.m - y) / row, -.5, .5); } else if (r < .3) aim = 0; was = null; save(y, aim); }
+      const n = ys.length, { m, sd } = of(ys), goal = clamp(m - aim * row, lo, hi), d = Math.abs(goal - y); if (n < 3 || d < Math.max((n > 7 ? .2 : .5) * row, 2.5 * sd / Math.sqrt(n))) return; // off the tile altogether: at once; still on it: only when sure
+      was = { m, y }; to = goal; since = 0; save(to, aim);
+    },
+    move(dt, v) { // v is how fast the tiles fall: the line never goes faster than a part of that, or they would seem to jump
+      if (!to) return; const d = to - y, s = Math.min(Math.abs(d), Math.max(8, Math.min(Math.abs(d) * 2.6, v * .18)) * dt); y += Math.sign(d) * s; if (Math.abs(to - y) < .5) { y = to; to = 0; }
+    }
+  };
+}
 const Game = (() => {
-  let G = null, last = 0, T = 0; const V = { tod: clockTod(), beat: 0, hit: [0, 0, 0, 0], near: [0, 0, 0, 0], ahead: .035, pulse: 0, sway: 0, lanes: 0, dof: 0, tilt: [0, 0], tt: [0, 0], lit: [0, 0, 0, 0], flash: 0, shoot: 0, sh: [0, 0, 1, 0], next: 6, shake: 0, lift: 0 }, parts = [], reds = [];
-  const geo = () => { const W = Stage.w, H = Stage.h, top = G ? G.top : 0, f = H - top, rowH = clamp(f / 4.7, 84, W / 4 * 1.85), line = top + f * (settings.line ? .5 : .69); return { W, H, top, lw: W / 4, rowH, line, yb: line + rowH / 2 }; }; // the middle of a tile's first row crosses the line on its beat
+  let G = null, hand = null, last = 0, T = 0; const V = { tod: clockTod(), beat: 0, hit: [0, 0, 0, 0], near: [0, 0, 0, 0], ahead: .035, pulse: 0, sway: 0, lanes: 0, dof: 0, tilt: [0, 0], tt: [0, 0], lit: [0, 0, 0, 0], flash: 0, shoot: 0, sh: [0, 0, 1, 0], next: 6, shake: 0, lift: 0, slide: 0 }, parts = [], reds = [];
+  const geo = () => { const W = Stage.w, H = Stage.h, top = G ? G.top : 0, f = H - top, rowH = clamp(f / 4.7, 84, W / 4 * 1.85), line = hand ? hand.y : top + f * (settings.line ? .5 : .69); return { W, H, top, lw: W / 4, rowH, line, yb: line + rowH / 2 }; }; // the middle of a tile's first row crosses the line on its beat
+  const span = g => [g.top + g.rowH * 1.7, g.H - g.rowH], keep = (y, aim) => { settings.hand = Math.round(y / Stage.h * 1000) / 1000; settings.aim = Math.round(aim * 1000) / 1000; kv.set('settings2', settings); };
   // ---- light and petals
   const rnd = (a, b) => a + Math.random() * (b - a);
   const drift = Array.from({ length: 54 }, (_, i) => ({ k: i < 30 ? 0 : 1, x: Math.random(), y: Math.random(), z: rnd(.45, 1.25), r: rnd(0, 6.3), f: rnd(0, 6.3), s: rnd(.6, 1.4) }));
@@ -14,6 +33,7 @@ const Game = (() => {
   // ---- game state
   function open(src, o = {}) { // shows the lanes with a start tile
     const n0 = src.first(); G = { src, o, st: 'ready', u: -1, tiles: [], head: 0, got: 0, score: 0, hits: 0, perfect: 0, streak: 0, best: 0, run: 0, stars: 0, crowns: 0, hold: new Map(), top: o.top || 0, conts: 0, relax: settings.relax, t0: 0, lastLane: -1, lastT: 0, el: 0, lag: settings.lag || 0, flow: 1, listen: !!o.listen };
+    hand = null; { const g = geo(); hand = Hand(clamp(settings.hand ? settings.hand * g.H : g.line, ...span(g)), settings.aim || 0, keep); }
     if (G.listen) { reds.length = 0; hud.reset(G, 0, 0); begin(); return G; } // only the song, the words and the lake
     G.start = { r: -1, len: 1, lane: n0 === undefined ? 1 : [0, 1, 2, 3].filter(l => l !== n0)[Math.floor(Math.random() * 3)], st: 0, kind: 2, seed: .3, th: 0, n: { ev: [] } }; G.tiles.push(G.start); fill(); reds.length = 0; const g = geo(); hud.reset(G, (G.start.lane + .5) * g.lw, g.line); return G;
   }
@@ -25,11 +45,11 @@ const Game = (() => {
     if (G.st === 'ready') { if (lane === G.start.lane && y > visTop(G.start, g) - 20 && y < visBot(G.start, g) + 30) begin(G.start); return; } if (G.st !== 'play') return;
     let first = null, hit = null, over = false; const reach = settings.line ? Math.max(.34, G.src.rowDur() * 1.15) : 9;
     for (let i = G.head; i < G.tiles.length; i++) { const t = G.tiles[i], a = visTop(t, g), b = visBot(t, g); if (b < g.top + 14) break; if (t.st === 0) { if (!first) first = t; if (!hit && t.lane === lane && t.r <= first.r + 1.01) hit = t; if (t.lane === lane && y > a - 8 && y < b + 8) over = true; } else if (t.lane === lane && y > a - 12 && y < b + 12 && T - t.th < 1.2) over = true; }
-    if (hit) { const late = G.src.late(hit.r, at); if (late > -reach) return tap(hit, id, x, y, g, late); V.lit[lane] = Math.max(V.lit[lane], .4); if (T - G.lastT > .25) hud.word('Early', 0, 'dim'); return; } // too far above the line to count yet
+    if (hit) { const late = G.src.late(hit.r, at); if (late > -reach || (y > visTop(hit, g) - 12 && y < visBot(hit, g) + 12)) return tap(hit, id, x, y, g, late); V.lit[lane] = Math.max(V.lit[lane], .4); if (T - G.lastT > .25) hud.word('Early', 0, 'dim'); return; } // too far above the line to count yet
     if (!first || over || (lane === G.lastLane && T - G.lastT < .13)) { V.lit[lane] = Math.max(V.lit[lane], .4); return; } wrong(lane, y, g);
   }
   function tap(t, id, x, y, g, late) {
-    t.th = T; G.lastLane = t.lane; G.lastT = T; const d = G.src.rowDur(), off = late - G.lag, P = Math.abs(off) < .055, near = Math.abs(off) < .11; G.lag = clamp(G.lag + (clamp(late, -.16, .16) - G.lag) * (G.hits < 12 ? .10 : .05), -.09, .09); G.hits++; G.got += t.len; G.streak++; G.best = Math.max(G.best, G.streak); if (P) { G.perfect++; G.run++; } else G.run = 0; // each phone and each player is a little early or late every time: that much is allowed for
+    t.th = T; G.lastLane = t.lane; G.lastT = T; const d = G.src.rowDur(), off = late - G.lag, P = Math.abs(off) < .055, near = Math.abs(off) < .11; if (!hand.to && Math.abs(y - hand.aim * g.rowH - g.line) < g.rowH * .3) G.lag = clamp(G.lag + (clamp(late, -.16, .16) - G.lag) * (G.hits < 12 ? .10 : .05), -.09, .09); hand.tap(y, g.rowH, ...span(g)); G.hits++; G.got += t.len; G.streak++; G.best = Math.max(G.best, G.streak); if (P) { G.perfect++; G.run++; } else G.run = 0; // each phone and each player is a little early or late every time: that much is allowed for
     G.score += P && settings.line ? 2 : 1; hud.score(G.score); if (settings.line) hud.word(P ? 'Perfect' : near ? 'Great' : off < 0 ? 'Early' : 'Late', G.run, P ? '' : near ? 'ok' : 'dim'); const cx = (t.lane + .5) * g.lw, cy = clamp(y, visTop(t, g) + 24, visBot(t, g) - 24), col = at5(WORLD.petal, V.tod);
     V.hit[t.lane] = P ? 1 : near ? .6 : .25; V.lit[t.lane] = 1; V.pulse = Math.min(1.6, V.pulse + (t.kind === 1 ? .62 : .46)); glow(cx, cy, g.lw * 1.05, .55); ring(cx, P && settings.line ? g.line : cy, g.lw * .34, P ? .95 : .55); spark(cx, cy, P ? 6 : 3, col); buzz(t.kind === 1 ? 14 : 8); G.flow = 1;
     if (!G.src.cue) t.snd = G.src.play(t, late < 0 && late > -.12 ? Heard.at(performance.now() / 1000 - late) : 0, d); else if (t.cued && !t.snd) t.snd = G.src.play(t, 0, d);
@@ -58,6 +78,7 @@ const Game = (() => {
   function resume() { if (!G || G.st !== 'pause') return; G.st = 'count'; count(() => { G.st = 'play'; G.src.begin(); }); }
   function close() { if (G) { if (G.hits > 20) { settings.lag = Math.round(G.lag * 1000) / 1000; kv.set('settings2', settings); } G.src.stop(true); G.src.end && G.src.end(); hushAll(.2); G = null; } }
   function step(dt) {
+    if (hand.to) { const g = geo(); hand.move(dt, g.rowH / Math.max(.1, G.src.rowDur())); if (settings.line && Math.random() < dt * 46) parts.push({ k: 1, x: rnd(g.W * .08, g.W * .92), y: g.line + rnd(-3, 3), vx: rnd(-14, 14), vy: rnd(-10, 34), r: 0, vr: 0, f: 0, z: rnd(1.6, 3.6), a: .85, l: rnd(.5, 1.1), c: [.90, .93, 1], b: 1 }); } // glints fall from the string while it slides
     const g = geo(); G.el += dt; const u = G.src.u(dt, V.ahead); if (u !== null) G.u = u; fill(); cue(); if (G.src.R) { const b = Math.floor(G.u / G.src.R + .04); if (G.src.live && !G.src.locked ? G.src.thump : b !== G.bt) { V.pulse = Math.max(V.pulse, .44); V.beat = 1; } G.bt = b; } // the lake keeps time with the song
     while (G.head < G.tiles.length && G.tiles[G.head].st >= 2 && visTop(G.tiles[G.head], g) > g.H + 30) G.head++;
     for (let i = G.head; i < G.tiles.length; i++) { const t = G.tiles[i]; if (visBot(t, g) < 0) break; if (t.st === 0 && visBot(t, g) - g.rowH > g.H) { miss(t); if (G.st !== 'play') return; } }
@@ -69,11 +90,11 @@ const Game = (() => {
     requestAnimationFrame(frame); const dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts; T += dt; V.ahead += (clamp(dt * 2.4 + .004, .014, .05) - V.ahead) * .04; Heard.tick(); if (!Stage.ok) return; if (G && G.st === 'play') step(dt);
     if (G && G.st === 'fail') G.u = mix(G.uf, G.ub, sstep(.12, .62, T - G.tf)); const g = geo(), inG = !!G;
     let want = inG ? (() => { const p = G.src.progress(); return p ? p.lap * 5 + nightPath(p.p) : 0; })() : clockTod(); if (settings.sky >= 0 && !inG) want = settings.sky; let d = ((want - V.tod) % 5 + 7.5) % 5 - 2.5; V.tod = ((V.tod + clamp(d * (1 - Math.exp(-dt * 1.1)), -dt * .9, dt * .9)) % 5 + 5) % 5;
-    V.pulse *= Math.exp(-dt * 2.7); V.beat *= Math.exp(-dt * 6); V.hit = V.hit.map(v => v * Math.exp(-dt * 5)); V.flash *= Math.exp(-dt * 5); V.shake *= Math.exp(-dt * 8); V.lit = V.lit.map(v => v * Math.exp(-dt * 6)); V.lanes += ((inG ? G.st === 'over' || G.listen ? 0 : G.st === 'pause' ? .35 : 1 : 0) - V.lanes) * (1 - Math.exp(-dt * 4)); const stop = G && (G.st === 'pause' || G.st === 'over'); V.dof += ((stop ? .92 : inG ? .10 : V.blur || 0) - V.dof) * (1 - Math.exp(-dt * 5)); V.tilt[0] += (V.tt[0] - V.tilt[0]) * (1 - Math.exp(-dt * 5)); V.tilt[1] += (V.tt[1] - V.tilt[1]) * (1 - Math.exp(-dt * 5)); if (!Number.isFinite(V.tilt[0] + V.tilt[1])) { V.tilt = [0, 0]; V.tt = [0, 0]; }
+    V.pulse *= Math.exp(-dt * 2.7); V.beat *= Math.exp(-dt * 6); V.hit = V.hit.map(v => v * Math.exp(-dt * 5)); V.slide += ((G && G.st === 'play' && hand.to ? 1 : 0) - V.slide) * (1 - Math.exp(-dt * 6)); V.flash *= Math.exp(-dt * 5); V.shake *= Math.exp(-dt * 8); V.lit = V.lit.map(v => v * Math.exp(-dt * 6)); V.lanes += ((inG ? G.st === 'over' || G.listen ? 0 : G.st === 'pause' ? .35 : 1 : 0) - V.lanes) * (1 - Math.exp(-dt * 4)); const stop = G && (G.st === 'pause' || G.st === 'over'); V.dof += ((stop ? .92 : inG ? .10 : V.blur || 0) - V.dof) * (1 - Math.exp(-dt * 5)); V.tilt[0] += (V.tt[0] - V.tilt[0]) * (1 - Math.exp(-dt * 5)); V.tilt[1] += (V.tt[1] - V.tilt[1]) * (1 - Math.exp(-dt * 5)); if (!Number.isFinite(V.tilt[0] + V.tilt[1])) { V.tilt = [0, 0]; V.tt = [0, 0]; }
     if ((V.next -= dt) < 0) { V.shoot = .001; V.next = rnd(7, 19); const s = Math.random() < .5 ? 1 : -1; V.sh = [-s * rnd(.02, .24), rnd(.42, .66), s * rnd(.7, 1), -rnd(.35, .6)]; } if (V.shoot > 0) { V.shoot += dt * 1.5; if (V.shoot >= 1) V.shoot = 0; }
     V.near = [0, 0, 0, 0]; if (G && (G.st === 'play' || G.st === 'count')) { const d = G.src.rowDur(); for (let i = G.head; i < G.tiles.length; i++) { const t = G.tiles[i], q = (t.r - G.u) * d; if (q > .5) break; if (t.st === 0) V.near[t.lane] = Math.max(V.near[t.lane], Math.exp(-((q / (q > 0 ? .17 : .09)) ** 2))); else if (t.st === 1) V.near[t.lane] = .7; } } // the string swells as a tile comes to it, most of all on the beat
     const breathe = inG ? 0 : .10 + .10 * Math.sin(T * .8), petal = at5(WORLD.base, V.tod) + (V.pulse + breathe * at5(WORLD.night, V.tod)) * at5(WORLD.amp, V.tod), sx = V.shake > .02 ? Math.sin(T * 62) * 7 * V.shake : 0, pc = at5(WORLD.petal, V.tod), nt = at5(WORLD.night, V.tod);
-    Stage.draw({ t: T, tod: V.tod, lant: at5(WORLD.lant, V.tod), petal, tilt: V.tilt, dof: V.dof, veil: .55, lanes: V.lanes, top: G ? G.top : 0, lit: V.lit, flash: V.flash, shoot: V.shoot, sh: V.sh, night: nt, ink: at5(WORLD.ink, V.tod), unit: g.rowH, line: inG && settings.line && !G.listen ? g.line : 0, beat: V.beat, hits: V.hit, near: V.near,
+    Stage.draw({ t: T, tod: V.tod, lant: at5(WORLD.lant, V.tod), petal, tilt: V.tilt, dof: V.dof, veil: .55, lanes: V.lanes, top: G ? G.top : 0, lit: V.lit, flash: V.flash, shoot: V.shoot, sh: V.sh, night: nt, ink: at5(WORLD.ink, V.tod), unit: g.rowH, line: inG && settings.line && !G.listen ? g.line : 0, beat: Math.max(V.beat, V.slide), hits: V.hit, near: V.near,
       tiles: push => {
         if (!G) return; for (const r of reds) { const a = G.st === 'play' ? Math.exp(-(T - r.t) * 3) : .5 + .5 * Math.cos((T - r.t) * 17); if (a > .02) push(r.lane * g.lw + sx, g.yb + (G.u - r.r - 1) * g.rowH, g.lw, g.rowH, 0, 0, 0, .1, 0, 0, 1, Math.min(1, a) * .95); }
         for (let i = G.tiles.length - 1; i >= G.head; i--) { const t = G.tiles[i], y = visTop(t, g), h = t.len * g.rowH; if (y > g.H + 40 || y + h < g.top - 40) continue; let hit = 0, hold = 0, ms = 0, a = 1, fy = 0; const e = T - t.th;
@@ -90,7 +111,7 @@ const Game = (() => {
   }
   const cv = document.getElementById('cv'); cv.addEventListener('pointerdown', e => { e.preventDefault(); down(e.pointerId, e.clientX, e.clientY, e.timeStamp > 0 && Math.abs(performance.now() - e.timeStamp) < 400 ? e.timeStamp / 1000 : undefined); }, { passive: false }); addEventListener('pointerup', e => lift(e.pointerId)); addEventListener('pointercancel', e => lift(e.pointerId)); cv.addEventListener('contextmenu', e => e.preventDefault());
   let g0 = null; addEventListener('deviceorientation', e => { if (!settings.tilt || !Number.isFinite(e.beta) || !Number.isFinite(e.gamma)) return; const b = clamp(e.beta, -80, 80), c = clamp(e.gamma, -60, 60); if (!g0) g0 = [c, b]; g0[0] += (c - g0[0]) * .012; g0[1] += (b - g0[1]) * .012; V.tt = [clamp((c - g0[0]) / 22, -1, 1), clamp((b - g0[1]) / 26, -1, 1)]; });
-  return { open, pause, resume, again, close, V, frame, start: () => requestAnimationFrame(frame), get g() { return G; }, press: down, lift };
+  return { open, pause, resume, again, close, V, frame, start: () => requestAnimationFrame(frame), get g() { return G; }, get line() { return geo().line; }, get row() { return geo().rowH; }, press: down, lift };
 })();
 // ---- A written piece: the scroll runs on its own clock and your taps make the music.
 function PieceSource(chart, speed) {
