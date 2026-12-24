@@ -1,0 +1,3 @@
++ timeout 45 /usr/local/lib/android/sdk/platform-tools/adb install -r out/Frostkeys.apk
+Performing Streamed Install
+Success

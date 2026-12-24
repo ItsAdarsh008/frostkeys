@@ -1,0 +1,8 @@
++ timeout 45 /usr/local/lib/android/sdk/platform-tools/adb shell am start -W -n app.frostkeys/.MainActivity
+Starting: Intent { cmp=app.frostkeys/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.frostkeys/.MainActivity
+TotalTime: 2901
+WaitTime: 2908
+Complete

@@ -1,0 +1,5 @@
+home pid=3130
+spotify pid=3130
+youtube pid=3130
+basic pid=4548
+music pid=5010
